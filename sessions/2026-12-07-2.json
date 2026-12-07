@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07",
+  "minutes": 15,
+  "mode": "home",
+  "topic": "AI 활용과 영어 세션 진행 방식",
+  "reviews": { "ing": "O" },
+  "mistakes": [
+    { "pattern": "keep-ing", "rule": "keep 뒤에는 동사+ing를 쓴다", "cat": "grammar", "wrong": "I am keep arguing with you.", "right": "I keep arguing with you.", "ko": "나는 너와 계속 논쟁하고 있다." },
+    { "pattern": "keep-ing", "rule": "keep 뒤에는 동사+ing를 쓴다", "cat": "grammar", "wrong": "I'm keep speaking English.", "right": "I keep speaking English.", "ko": "나는 영어로 계속 말하고 있다." },
+    { "pattern": "article", "rule": "셀 수 있는 명사 하나 앞엔 a를 쓴다", "cat": "grammar", "wrong": "I hope there is time limit.", "right": "I hope there is a time limit.", "ko": "시간 제한이 있으면 좋겠다." },
+    { "pattern": "expression", "rule": "문법적으로 좋지 않다는 grammatically correct를 쓴다", "cat": "expression", "wrong": "My speaking is not grammarly not good in grammar.", "right": "My speaking is not grammatically correct.", "ko": "내 말하기는 문법적으로 정확하지 않다." }
+  ],
+  "used": [],
+  "weak": { "practicing": "I'm practicing English라고 말함" },
+  "check": null,
+  "summary": "AI 활용과 세션 진행 방식을 영어로 길게 이야기했다. 패턴을 하루 하나씩만 할 필요는 없고, 세션에 시간 제한을 두고, 말하는 동안 바로 교정받아 따라 말하는 방식을 원한다고 했다. 진행 방식이 맞지 않아 세션을 마치고 대화를 Claude에게 검토받겠다고 했다.",
+  "next": "시간 제한을 정하고, 말하는 동안 바로 교정해 따라 말하게 하기"
+}
