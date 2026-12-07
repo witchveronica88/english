@@ -9,7 +9,7 @@
 |---|---|---|
 | 뮤즈 (엄마 채널) | 회화 세션, 세션 기록 저장 (`MUSE.md` 안내대로) | `sessions/*.json` 새 파일만 |
 | 뮤즈 (아이 채널) | 아이 회화 세션, 기록 저장 (`kid/MUSE.md` 안내대로) | `kid/sessions/*.json` 새 파일만 |
-| Claude | 매일 아침 정리, 자료, 코치 노트, 페이지·규칙 관리 | `data/*.json`, `kid/data/*.json`, `index.html`, `core.js`, `MUSE.md`, `kid/MUSE.md`, `CLAUDE.md` |
+| Claude | 매일 아침 정리, 자료, 코치 노트, 페이지·규칙 관리 | `data/*.json`, `kid/data/*.json`, `index.html`, `kid/index.html`, `core.js`, `MUSE.md`, `kid/MUSE.md`, `CLAUDE.md` |
 | GitHub Actions | 계산, 브리프 생성, 페이지 배포 | `brief.txt`, `kid/brief.txt` (자동 커밋) |
 
 뮤즈에게 바라는 것이 바뀌면 `MUSE.md`(진행·기록 형식)나 `data/config.json`의 `rules`(브리프 맨 아래 운영 규칙)를 고친다. 아이 쪽은 `kid/` 아래 같은 이름의 파일. 엄마 채널 뮤즈는 `brief.txt`, 아이 채널 뮤즈는 `kid/brief.txt`를 세션마다 읽는다.
@@ -22,11 +22,12 @@
 | `data/patterns.json` | 패턴 목록 (id, rule, cat, tip, aliases, drills: 같은 규칙의 연습 문장) |
 | `data/materials.json` | 날짜별 자료 (표현 3개와 예문, 오늘 질문과 예시 답) |
 | `data/notes.json` | 코치 노트 (date, title, body) |
-| `kid/` | 아이 몫. `MUSE.md`, `data/*.json`, `sessions/*.json`, `brief.txt`가 위와 같은 구조. `kid/data/config.json`은 `kid: true`, 목표 없음, `reviewCap` 2, 페이지 제목·색·안내 파일·기록 폴더를 정한다 |
+| `kid/` | 아이 몫. `MUSE.md`, `data/*.json`, `sessions/*.json`, `brief.txt`가 위와 같은 구조. `kid/data/config.json`은 `kid: true`, 목표 없음, `reviewCap` 2, 안내 파일·기록 폴더를 정한다 |
 | `core.js` | 복습 단계·다음 복습일·통계·브리프 계산. 빌드와 페이지가 같이 쓴다 |
 | `scripts/build.js` | 엄마 몫은 `_site/`, 아이 몫은 `_site/kid/`에 페이지, `data/bundle.json`, `brief.txt` 생성 |
 | `brief.txt`, `kid/brief.txt` | 생성 파일. 손으로 고치지 않는다 |
-| `index.html` | 두 페이지가 같이 쓴다. 오늘(세션 전: 오늘 말할 문장 / 세션 후: 고친 문장과 다음 복습) · 노트(쌓인 문장) · 기록(진행, 뮤즈 연결). 차이는 각자의 `config.json`으로 정한다 |
+| `index.html` | 엄마 페이지. 오늘(세션 전: 오늘 말할 문장 / 세션 후: 고친 문장과 다음 복습) · 노트(쌓인 문장) · 기록(진행, 뮤즈 연결) |
+| `kid/index.html` | 아이 페이지. 글을 줄이고 그림 기호로 쓰는 단순한 화면: ☀️ 오늘(낱말 카드: 한국어 뜻 → 👀 영어 → 🔊 듣기, 🐢 천천히) · ⭐ 모음(스티커, 쌓인 문장, 코치 노트) · ⚙️ 어른용(뮤즈 연결, 기록 붙여넣기, 세션 목록). 계산은 같은 `core.js` |
 | `.github/workflows/pages.yml` | main에 push될 때와 매일 00:07(KST) 빌드·배포·브리프 커밋 |
 
 ## 지킬 것
@@ -60,5 +61,6 @@
 6. 아이 몫(`kid/`)도 2~4를 같은 방식으로 한다. 다른 점:
    - `learned`에 `ko`가 빠졌으면 채운다. 이름·학교·학원이 적혀 있으면 지운다.
    - 자료는 아이 수준(짧은 문장은 말하고 쉬운 대화를 조금 이어 가는 정도)으로. 표현 3개 모두 일상 대화 표현이고, 주제는 학교, 친구, 간식, 게임, 주말, 방학처럼 아이 생활. 뉴스는 쓰지 않는다.
-   - 코치 노트는 월요일에 지난주 아이 세션이 있었을 때만 쓴다. 아이가 읽을 수 있게 짧고 다정하게, 잘한 점 하나와 다음에 해 볼 것 하나. 횟수 목표는 쓰지 않는다.
+   - 코치 노트는 월요일에 지난주 아이 세션이 있었을 때만 쓴다. 아이 페이지 ⭐ 모음의 앵무새 말풍선에 나오니 반말로 짧고 다정하게, 잘한 점 하나와 다음에 해 볼 것 하나. 횟수 목표는 쓰지 않는다.
+   - 새 패턴의 `tip`은 규칙이 보이는 짧은 영어 예 2~3개로 쓴다(예: `I went, I played`). 아이 페이지에 💡 힌트로 나온다.
 7. `node scripts/build.js`로 다시 확인 → 바뀐 게 있으면 커밋(`아침 정리 YYYY-MM-DD`) → `git pull --rebase origin main` → `git push origin main`. 바뀐 게 없으면 커밋하지 않는다.

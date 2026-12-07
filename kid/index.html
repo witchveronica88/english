@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3faf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1913" media="(prefers-color-scheme: dark)">
+<title>My English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* 아이 페이지. 엄마 페이지(맨 위 index.html)와 따로 만든 단순한 화면이고, 계산은 같은 core.js가 한다.
+   VOICE 초록 앵무새 친구가 반말로 짧게 말을 건다. 글은 줄이고 나머지는 그림 기호로.
+   IDEA 낱말 카드: 한국어 뜻을 보고 영어로 말해 본 다음 👀로 뒤집어 확인하고 🔊로 듣고 따라 한다.
+   PICTURE 앵무새 말풍선, 낱말 카드, 스티커 판.
+   COLOUR 연두 바탕, 초록(앵무새·버튼), 해바라기 노랑(형광펜·힌트·메달), 빨강은 틀렸던 낱말에만.
+   TYPE Jua(제목·한국어 문장) + Gowun Dodum(작은 글) + Nunito(영어).
+   LAYOUT 한 단 560px. 아래 탭 2개(☀️ 오늘, ⭐ 모음), 위 ⚙️는 어른용 화면. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3faf5,#0f1913);--card:light-dark(#fff,#18261d);--sf:light-dark(#e8f5ed,#1f3227);
+  --ink:light-dark(#1d2b22,#e8f3ec);--mute:light-dark(#5b7064,#9db4a6);--line:light-dark(#d8eadf,#2a4134);
+  --green:light-dark(#1d8752,#62d49c);--greenbg:light-dark(#d7f1e1,#1b3a29);--edge:light-dark(#b9e0c8,#0a1d12);
+  --pill:light-dark(#cdeed9,#2c4d39);--mark:light-dark(#ffe17a,#6a5416);--sunbg:light-dark(#fff1c4,#3a3217);--sunink:light-dark(#7a5300,#ffd86b);
+  --red:light-dark(#d4473b,#f28b80);--redbg:light-dark(#fde8e6,#3b1f1c);--shadow:light-dark(rgba(29,80,50,.08),rgba(0,0,0,.35))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+h1,h2,.ko,.big,.tabs a,.more summary{font-family:Jua,"Gowun Dodum",system-ui,sans-serif;font-weight:400}
+[lang=en]{font-family:Nunito,system-ui,sans-serif}
+/* 위: 앵무새와 ⚙️ */
+.top{position:sticky;top:0;z-index:10;background:var(--bg)}
+.top-in{max-width:560px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:800 19px/1 Nunito,system-ui,sans-serif}
+.brand svg{width:36px;height:36px}
+.gear{margin-left:auto;position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:21px;background:var(--card);box-shadow:0 2px 0 var(--line)}
+.gear.dot::after{content:"";position:absolute;top:4px;right:4px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
+.gear[aria-current=page]{background:var(--greenbg)}
+/* 아래 탭 */
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:10;display:flex;gap:6px;width:min(360px,calc(100% - 24px));background:var(--card);border-radius:26px;padding:6px;box-shadow:0 2px 0 var(--line),0 10px 30px var(--shadow)}
+.tabs a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:20px;text-decoration:none;color:var(--mute);font-size:19px}
+.tabs .ic{font-size:26px;line-height:1}
+.tabs a[aria-current=page]{background:var(--greenbg);color:var(--green)}
+main{max-width:560px;margin:0 auto;padding:0 16px 24px}
+.date{color:var(--mute);font-size:14px;margin:10px 4px 0}
+/* 앵무새 말풍선 */
+.hello{display:flex;align-items:flex-end;gap:12px;margin:8px 0 4px}
+.bird{flex:none;width:86px;height:86px}
+.bird svg{width:100%;height:100%;display:block}
+.bubble{position:relative;flex:1;background:var(--card);border-radius:22px;padding:14px 16px;margin-bottom:16px;box-shadow:0 3px 0 var(--line),0 8px 20px var(--shadow)}
+.bubble::before{content:"";position:absolute;left:-8px;bottom:18px;width:18px;height:18px;background:var(--card);transform:rotate(45deg);border-radius:3px}
+.big{margin:0;font-size:24px;line-height:1.3}
+.bubble .sub{margin:6px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
+.bubble.long .big{font-size:18px;line-height:1.55}
+@keyframes hop{0%,100%{transform:none}30%{transform:translateY(-7px) rotate(-5deg)}65%{transform:rotate(4deg)}}
+.talk .brand svg,.talk .view:not([hidden]) .bird svg{animation:hop .55s ease-in-out 2}
+/* 묶음 제목 */
+.sec{display:flex;align-items:center;gap:8px;font-size:21px;line-height:1.3;margin:26px 4px 10px}
+.sec .ic{font-size:24px;line-height:1}
+.sec .n{font:800 14px/1 Nunito,system-ui,sans-serif;background:var(--greenbg);color:var(--green);border-radius:99px;padding:5px 10px}
+/* 낱말 카드 */
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.card{background:var(--card);border-radius:24px;padding:16px 18px 14px;box-shadow:0 3px 0 var(--line),0 8px 20px var(--shadow)}
+.chip{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:0 0 8px;font-size:14px;line-height:1.4;background:var(--sunbg);color:var(--sunink);border-radius:12px;padding:4px 11px}
+.chip b{font-weight:800;font-size:15px}
+.chip .ok{color:var(--green)}
+.ko{margin:0;font-size:21px;line-height:1.45}
+.mask{display:flex;flex-wrap:wrap;gap:8px 7px;width:100%;margin:10px 0 0;padding:8px 0 4px;border:0;background:none}
+.mask i{display:block;height:15px;border-radius:99px;background:var(--pill)}
+.en{margin:8px 0 0;font:800 22px/1.4 Nunito,system-ui,sans-serif;overflow-wrap:anywhere}
+strong,mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;font-weight:800}
+.was{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.was span{font:700 16px/1.45 Nunito,system-ui,sans-serif}
+del{color:var(--red);text-decoration-thickness:2px}
+.card:not(.open) .en,.card:not(.open) .was,.card.open .mask{display:none}
+.card.open .en{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.card.q .en{margin:0;font-size:21px}
+.card.q .ko2{margin:4px 0 0;color:var(--mute);font-size:16px}
+.card.q .chip{margin:12px 0 0}
+.btns{display:flex;gap:10px;margin-top:12px}
+.b{width:54px;height:54px;border-radius:18px;border:0;padding:0;background:var(--sf);font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:0 3px 0 var(--edge);transition:transform .08s,box-shadow .08s}
+.b:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.b.eye{background:var(--greenbg)}
+.card.open .eye .o,.card:not(.open) .eye .c{display:none}
+.more summary{list-style:none;cursor:pointer;width:max-content;max-width:100%;margin:12px auto 0;font-size:17px;background:var(--card);border-radius:99px;padding:8px 18px;box-shadow:0 2px 0 var(--line)}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary{display:none}
+.more > .cards{margin-top:12px}
+.foot{margin:22px 4px 0;text-align:center;color:var(--mute);font-size:15px}
+/* 스티커 판 */
+.board{background:var(--card);border-radius:24px;padding:16px 14px 14px;box-shadow:0 3px 0 var(--line),0 8px 20px var(--shadow)}
+.stk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:12px 6px}
+.st{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.st .e{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:30px;line-height:1;background:var(--sf);box-shadow:0 3px 0 var(--edge)}
+.st.gold .e{background:var(--sunbg);box-shadow:inset 0 0 0 3px #ffc83d,0 3px 0 #e0a800}
+.st .medal{position:absolute;top:-6px;right:calc(50% - 36px);font-size:20px;line-height:1}
+.st .d{font:700 12px/1.2 Nunito,system-ui,sans-serif;color:var(--mute)}
+.st.next .e{background:none;border:2.5px dashed var(--line);box-shadow:none;color:var(--mute);font:800 24px/1 Nunito,system-ui,sans-serif}
+.legend{margin:12px 4px 0;font-size:15px;color:var(--mute);text-align:center}
+.letter{background:var(--card);border-radius:18px;padding:12px 16px;margin-top:10px}
+.letter p{margin:0}
+/* 어른용 */
+.pt{font-size:28px;line-height:1.2;margin:4px 4px 2px}
+.panel{background:var(--card);border-radius:20px;padding:16px 18px;margin-top:14px;box-shadow:0 2px 0 var(--line)}
+.panel h2{font-size:19px;margin:0 0 6px}
+.panel ul{padding-left:20px;margin:8px 0}
+.panel li{margin:5px 0}
+.meta{color:var(--mute);font-size:14px;margin:4px 0}
+.note{background:var(--sf);border-radius:14px;padding:12px 14px;font-size:15px;margin:8px 0 0}
+.warn{background:var(--redbg);color:var(--red);border-radius:14px;padding:12px 14px;font-size:15px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:14px;border:0;background:var(--sf);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;text-align:center;line-height:1.3}
+.btn.pri{background:var(--green);color:var(--card)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.d{margin-top:10px}
+.d summary{cursor:pointer;font-weight:700;font-size:15px;padding:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:13px;border-radius:12px;padding:2px 10px;background:var(--sf);color:var(--mute)}
+.tag.o{background:var(--greenbg);color:var(--green)}
+.tag.x{background:var(--redbg);color:var(--red)}
+.sess{padding:12px 0;border-top:1px solid var(--line)}
+.sess:first-of-type{border-top:0;padding-top:4px}
+.sess h3{margin:0;font-size:16px}
+.sess p{margin:4px 0 0;font-size:15px}
+.fixes{list-style:none;padding:0;margin:6px 0 0}
+.fixes li{padding:8px 0;border-top:1px solid var(--line)}
+.fixes li:first-child{border-top:0}
+.fixes p{margin:0}
+.pen{font:700 16px/1.45 Nunito,system-ui,sans-serif}
+textarea{width:100%;min-height:150px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:12px;padding:12px;margin:8px 0 0;max-height:360px;overflow:auto}
+.fx{display:grid;gap:6px;margin:10px 0;padding:0;list-style:none}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.card.open .en,.talk .brand svg,.talk .view:not([hidden]) .bird svg{animation:none}.b,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#today" id="brand"></a>
+  <a class="gear" href="#parent" id="gear" aria-label="어른용 화면"><span aria-hidden="true">⚙️</span></a>
+</div></header>
+<main>
+  <section class="view" id="v-today"></section>
+  <section class="view" id="v-box" hidden></section>
+  <section class="view" id="v-parent" hidden></section>
+</main>
+<nav class="tabs" id="tabs" aria-label="화면">
+  <a href="#today" data-v="today"><span class="ic" aria-hidden="true">☀️</span>오늘</a>
+  <a href="#box" data-v="box"><span class="ic" aria-hidden="true">⭐</span>모음</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module">
+import { compile, checkSession, parseLoose, makeBrief, nextFile, sentence, localToday, md, wd, short, addDays } from '../core.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const VIEWS = ['today', 'box', 'parent'], OLD = { note: 'box', log: 'parent' };
+const STICKERS = ['⭐', '🍓', '🐣', '🌈', '🍀', '🎈', '🍩', '🐳', '🌻', '🚀', '🦄', '🍉'];
+const ASK = 'witchveronica88/english 저장소의 kid/MUSE.md를 읽고, 이 채널의 영어 세션은 앞으로 이 안내대로 해 줘.';
+const qd = new URLSearchParams(location.search).get('today');
+const T = /^\d{4}-\d{2}-\d{2}$/.test(qd || '') ? qd : localToday();
+let B, C, pasted = null;
+
+// 초록 앵무새: 따라 말하기 친구
+const BIRD = `<svg viewBox="0 0 100 100" aria-hidden="true">
+  <ellipse cx="43" cy="15" rx="4.5" ry="10" transform="rotate(-28 43 15)" fill="#23a160"/><ellipse cx="51" cy="11" rx="4.5" ry="11" fill="#2bb26c"/><ellipse cx="59" cy="15" rx="4.5" ry="10" transform="rotate(28 59 15)" fill="#23a160"/>
+  <path d="M40 84 33 98 50 91 67 98 60 84Z" fill="#1f9459"/>
+  <ellipse cx="40" cy="92" rx="6.5" ry="3.5" fill="#ff9f1c"/><ellipse cx="60" cy="92" rx="6.5" ry="3.5" fill="#ff9f1c"/>
+  <ellipse cx="50" cy="56" rx="33" ry="35" fill="#3cc47c"/>
+  <ellipse cx="50" cy="71" rx="20" ry="18" fill="#c8f2d9"/>
+  <ellipse cx="19" cy="64" rx="8" ry="15" transform="rotate(16 19 64)" fill="#27a865"/><ellipse cx="81" cy="64" rx="8" ry="15" transform="rotate(-16 81 64)" fill="#27a865"/>
+  <circle cx="36.5" cy="47" r="6.5" fill="#1d2a22"/><circle cx="34.3" cy="44.6" r="2.3" fill="#fff"/>
+  <circle cx="63.5" cy="47" r="6.5" fill="#1d2a22"/><circle cx="61.3" cy="44.6" r="2.3" fill="#fff"/>
+  <ellipse cx="27" cy="57" rx="5.5" ry="3.6" fill="#ff8fa3" opacity=".8"/><ellipse cx="73" cy="57" rx="5.5" ry="3.6" fill="#ff8fa3" opacity=".8"/>
+  <path d="M43 52Q50 47 57 52Q57 60 50 65Q43 60 43 52Z" fill="#ffb627"/><path d="M45.5 59Q50 61.5 54.5 59Q53 63.5 50 65Q47 63.5 45.5 59Z" fill="#ef8a00"/>
+</svg>`;
+
+// 틀린 문장과 고친 문장을 단어 단위로 비교: 빠진 곳은 빨간 줄, 고친 곳은 노란 형광펜
+const words = s => s.split(/\s+/).filter(Boolean);
+const bare = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+function diff(a, b) {
+  const A = words(a), Z = words(b), n = A.length, m = Z.length;
+  const L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = bare(A[i]) === bare(Z[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const ka = new Set(), kz = new Set();
+  for (let i = 0, j = 0; i < n && j < m;) {
+    if (bare(A[i]) === bare(Z[j])) { ka.add(i); kz.add(j); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
+  }
+  return { w: A.map((t, i) => ka.has(i) ? esc(t) : `<del>${esc(t)}</del>`).join(' '), r: Z.map((t, j) => kz.has(j) ? esc(t) : `<mark>${esc(t)}</mark>`).join(' ') };
+}
+// 표시용 문장: 첫 글자 대문자, 끝에 마침표 (**표현** 굵게 표시는 남긴다)
+function whole(v) { const t = String(v ?? '').trim(); if (!t) return t; const u = t[0].toUpperCase() + t.slice(1); return /[.?!…"')]$/.test(u.replace(/\*+$/, '')) ? u : u + '.'; }
+
+const hello = (big, sub = '', long = false) => `<div class="hello"><div class="bird">${BIRD}</div><div class="bubble${long ? ' long' : ''}"><p class="big">${big}</p>${sub ? `<p class="sub">${sub}</p>` : ''}</div></div>`;
+const sec = (ic, title, n) => `<h2 class="sec"><span class="ic" aria-hidden="true">${ic}</span>${title}${n ? `<span class="n">${n}</span>` : ''}</h2>`;
+const sayBtns = s => `<button class="b" type="button" data-say="${s}" aria-label="듣기">🔊</button><button class="b" type="button" data-say="${s}" data-slow aria-label="천천히 듣기">🐢</button>`;
+// 힌트: 그 규칙이 보이는 짧은 영어 예 (패턴의 tip). 한국어 설명이면 아이 화면에는 내지 않는다.
+const tipOf = id => { const p = C.patterns.find(x => x.id === C.idOf(id)); return p?.tip && !/[가-힣]/.test(p.tip) ? `💡 <span lang="en">${esc(p.tip)}</span>` : ''; };
+const exprChip = e => `<b lang="en">${esc(e.term)}</b><span>${esc(e.meaning)}</span>${e.used ? '<span class="ok">✅ 써 봤어</span>' : ''}`;
+
+// 낱말 카드: 한국어 뜻 → 가려진 영어(낱말 수만큼 동그란 칸) → 👀 뒤집기, 🔊 듣기, 🐢 천천히. 한국어 뜻이 없으면 처음부터 영어.
+function card(it) {
+  let en = bold(whole(it.en)), was = '';
+  if (it.wrong) { const d = diff(sentence(it.wrong), sentence(it.en)); en = d.r; was = `<p class="was"><span aria-hidden="true">✏️</span> <span lang="en">${d.w}</span></p>`; }
+  const s = esc(sentence(it.en)), flip = !!it.ko;
+  const pills = words(sentence(it.en)).map(w => `<i style="width:${(Math.min(w.length, 10) * 0.55 + 0.7).toFixed(2)}em"></i>`).join('');
+  return `<li class="card${flip ? '' : ' open'}">${it.chip ? `<p class="chip">${it.chip}</p>` : ''}${flip ? `<p class="ko">${esc(it.ko)}</p>
+    <button class="mask" type="button" data-flip aria-label="영어 보기">${pills}</button>` : ''}
+    <p class="en" lang="en">${en}</p>${was}
+    <div class="btns">${flip ? '<button class="b eye" type="button" data-flip aria-label="영어 보기"><span class="o">👀</span><span class="c">🙈</span></button>' : ''}${sayBtns(s)}</div></li>`;
+}
+// 오늘 질문: 뮤즈가 영어로 물어보니 영어를 먼저
+const qcard = q => `<li class="card open q"><p class="en" lang="en">${bold(whole(q.en))}</p>${q.ko ? `<p class="ko2">${esc(q.ko)}</p>` : ''}${q.hint ? `<p class="chip">💡 ${esc(q.hint)}</p>` : ''}<div class="btns">${sayBtns(esc(sentence(q.en)))}</div></li>`;
+// 카드 목록: 길면 앞의 n개만 보이고 나머지는 '더 보기'
+const list = (a, n = a.length) => `<ol class="cards">${a.slice(0, n).map(card).join('')}</ol>${a.length > n ? `<details class="more"><summary>➕ ${a.length - n}개 더 보기</summary><ol class="cards">${a.slice(n).map(card).join('')}</ol></details>` : ''}`;
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800); }
+async function copy(text, msg = '복사했어요') {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast(msg);
+}
+function say(text, slow) {
+  if (!('speechSynthesis' in window)) { toast('여기서는 소리를 낼 수 없어 😢'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = slow ? 0.6 : 0.9;
+  const vs = speechSynthesis.getVoices().filter(v => /^en[-_]US/i.test(v.lang));
+  const v = vs.find(v => /Samantha|Google US English|Aria|Jenny/i.test(v.name)) || vs[0];
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+  // 소리 내는 동안 앵무새가 콩콩
+  document.body.classList.remove('talk'); void document.body.offsetWidth; document.body.classList.add('talk');
+  clearTimeout(say.h); say.h = setTimeout(() => document.body.classList.remove('talk'), 1200);
+}
+
+/* ── ☀️ 오늘 ── */
+function drawToday() {
+  const c = C, m = c.material, q = m?.question;
+  const date = `<p class="date">${md(T)} ${wd(T)}요일</p>`;
+  if (c.todaySessions.length) {
+    // 세션을 한 뒤: 칭찬 → 잘 말한 문장 → 새로 배운 문장 → 고친 문장 → 다음 세션
+    const min = c.todaySessions.reduce((a, s) => a + (s.minutes || 0), 0), tr = c.todayReviews, ok = tr.filter(r => r.r === 'O').length;
+    const good = c.todayGood.map(x => ({ en: x }));
+    const learned = c.todayLearned.map(l => ({ ko: l.ko, en: l.en }));
+    const fixes = c.todayFixes.map(f => ({ chip: tipOf(f.pattern), ko: f.ko, en: f.right, wrong: f.wrong }));
+    const nrv = compile(B, addDays(T, 1)).due.length;
+    const sub = [c.todaySessions.some(s => s.askedFirst) && '먼저 하자고 했지? 최고야 🏅', tr.length && (ok ? `🔁 ${tr.length}개 중 ${ok}개 성공!` : `🔁 ${tr.length}개 다시 해 봤어`)].filter(Boolean);
+    if (!sub.length && good.length + learned.length + fixes.length) sub.push('🔊 듣고 한 번 더 따라 해 봐!');
+    $('v-today').innerHTML = `${date}${hello(`오늘 ${min}분 했어! 🎉`, sub.join('<br>'))}
+      ${good.length ? sec('👍', '잘 말한 문장', good.length) + list(good) : ''}
+      ${learned.length ? sec('🌱', '새로 배운 문장', learned.length) + list(learned) : ''}
+      ${fixes.length ? sec('✏️', '고친 문장', fixes.length) + list(fixes) : ''}
+      <p class="foot">${nrv ? `다음엔 🔁 ${nrv}개 다시 해 보자!<br>` : ''}✨ 새 표현은 내일 아침에 와</p>`;
+    return;
+  }
+  // 세션 전: 오늘 말할 문장. 뮤즈도 이 순서로 물어본다.
+  const rv = c.items.filter(i => i.kind === 'review').map(it => ({ ...it, chip: tipOf(it.id) }));
+  const ex = (m?.expressions || []).map(e => ({ chip: exprChip(e), ko: e.ko, en: e.en || e.term }));
+  const n = rv.length + ex.length + (q?.en ? 1 : 0);
+  $('v-today').innerHTML = `${date}${n ? hello(`오늘은 문장 ${n}개야!`, '말해 보고 👀 눌러 봐. 🔊 듣고 따라 해!') : hello('오늘은 쉬는 날!')}
+    ${rv.length ? sec('🔁', '다시 해 보기', rv.length) + list(rv) : ''}
+    ${ex.length ? sec('✨', '새 표현', ex.length) + list(ex) : ''}
+    ${q?.en ? `${sec('💬', '오늘 질문')}<ol class="cards">${qcard(q)}${q.answer ? card({ chip: '🔑 막히면 이렇게', ko: q.answer.ko, en: q.answer.en }) : ''}</ol>` : ''}`;
+}
+
+/* ── ⭐ 모음: 스티커와 쌓인 문장 ── */
+function drawBox() {
+  const c = C, n = c.notes[0];
+  const good = c.sessions.flatMap(s => s.good.map(x => ({ en: x }))).reverse();
+  const mine = c.patterns.flatMap(p => p.examples.map(e => ({ chip: e.wrong ? tipOf(p.id) : '', ko: e.ko, en: e.right, wrong: e.wrong, date: e.date })))
+    .sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0));
+  const ex = c.materials.flatMap(mt => mt.expressions.map(e => ({ chip: exprChip(e), ko: e.ko, en: e.en || e.term })));
+  const st = c.sessions.map((s, i) => `<li class="st${s.askedFirst ? ' gold' : ''}" title="${s.date}"><span class="e" aria-hidden="true">${STICKERS[i % STICKERS.length]}</span>${s.askedFirst ? '<span class="medal" role="img" aria-label="먼저 하자고 한 날">🏅</span>' : ''}<span class="d">${short(s.date)}</span></li>`).join('');
+  const legend = !c.sessions.length ? '뮤즈랑 영어 하면 스티커가 생겨!' : c.asked ? `🏅 먼저 하자고 한 날 ${c.asked}번!` : '먼저 하자고 하면 🏅를 받아!';
+  $('v-box').innerHTML = `${n ? hello(esc(n.body), '', true) : hello('모은 것들이야!')}
+    ${sec('⭐', '스티커', c.sessions.length)}
+    <div class="board"><ol class="stk">${st}<li class="st next" title="다음 스티커"><span class="e" aria-hidden="true">?</span><span class="d">다음</span></li></ol><p class="legend">${legend}</p></div>
+    ${good.length ? sec('👍', '잘 말한 문장', good.length) + list(good, 5) : ''}
+    ${mine.length ? sec('🌱', '내 문장', mine.length) + list(mine, 5) : ''}
+    ${ex.length ? sec('✨', '배운 표현', ex.length) + list(ex, 5) : ''}
+    ${c.notes.length > 1 ? `<details class="more"><summary>💌 지난 쪽지 ${c.notes.length - 1}개</summary>${c.notes.slice(1).map(x => `<div class="letter"><p class="meta">${short(x.date)}</p><p>${esc(x.body)}</p></div>`).join('')}</details>` : ''}`;
+}
+
+/* ── ⚙️ 어른용: 뮤즈 연결, 기록 붙여넣기, 세션 목록 ── */
+function drawParent() {
+  const c = C, cfg = c.cfg, last = c.sessions.at(-1), m = c.material;
+  const brief = (cfg.guide || 'kid/MUSE.md').replace(/MUSE\.md$/, 'brief.txt');
+  const sess = c.sessions.slice().reverse().map(s => `<div class="sess"><h3>${md(s.date)} ${wd(s.date)}요일 · ${s.minutes}분${s.askedFirst ? ' · 먼저 하자고 함' : ''}</h3>
+    ${s.topic ? `<p>${esc(s.topic)}</p>` : ''}${s.summary ? `<p class="meta">${esc(s.summary)}</p>` : ''}
+    ${Object.keys(s.reviews).length || s.used.length ? `<div class="tags">${Object.entries(s.reviews).map(([k, r]) => `<span class="tag ${r === 'O' ? 'o' : 'x'}">복습 ${esc(c.patterns.find(p => p.id === c.idOf(k))?.rule || k)} ${r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}${s.used.map(u => `<span class="tag o">${esc(u)} 씀</span>`).join('')}</div>` : ''}
+    ${s.mistakes.length ? `<details class="d"><summary>고친 문장 ${s.mistakes.length}개</summary><ul class="fixes">${s.mistakes.map(x => { const d = diff(sentence(x.wrong), sentence(x.right)); return `<li><p class="was"><span lang="en">${d.w}</span></p><p class="pen" lang="en">${d.r}</p></li>`; }).join('')}</ul></details>` : ''}
+    ${s.learned.length ? `<details class="d"><summary>영어로 배운 문장 ${s.learned.length}개</summary><ul class="fixes">${s.learned.map(l => `<li><p class="pen" lang="en">${esc(sentence(l.en))}</p>${l.ko ? `<p class="meta">${esc(l.ko)}</p>` : ''}</li>`).join('')}</ul></details>` : ''}
+    ${s.good.length ? `<details class="d"><summary>잘 말한 문장 ${s.good.length}개</summary><ul class="fixes">${s.good.map(x => `<li><p class="pen" lang="en">${esc(sentence(x))}</p></li>`).join('')}</ul></details>` : ''}</div>`).join('');
+  const rules = (cfg.rules || []).map(r => `<li><b>${esc(r.t)}</b> · ${esc(r.d)}</li>`).join('');
+  $('v-parent').innerHTML = `<p class="date"><a href="#today">← 아이 화면으로</a></p>
+    <h1 class="pt">어른용</h1>
+    <p class="meta">${md(c.start)} 시작 · 세션 ${c.sessions.length}회 · ${c.minutes}분 · 먼저 하자고 한 날 ${c.asked}회</p>
+    ${c.problems.length ? `<div class="warn">읽지 못한 기록 파일이 있어요. 내일 아침 Claude가 고쳐요.${c.problems.map(p => `<br><b>${esc(p.file)}</b> · ${esc(p.err.join(' / '))}`).join('')}</div>` : ''}
+    <div class="panel"><h2>뮤즈 연결</h2>
+      <p class="meta">뮤즈는 세션마다 ${esc(brief)}를 읽고, 끝나면 ${esc(cfg.sessionsDir || 'kid/sessions')}에 기록을 저장해요. Claude는 매일 아침 5시 43분에 기록을 정리하고, 세션이 있었으면 새 문장을 만들어요.</p>
+      <div class="tags"><span class="tag${last ? ' o' : ''}">최근 기록 ${last ? short(last.date) : '없음'}</span><span class="tag${m && m.date === T ? ' o' : ''}">${m && m.date === T ? '오늘 자료 준비됨' : `최근 자료 ${m ? short(m.date) : '없음'}`}</span></div>
+      <details class="d"><summary>처음 한 번: 뮤즈에게 할 말</summary><p class="note">${esc(cfg.ask || ASK)}</p><div class="row"><button class="btn" type="button" data-copy="ask">이 말 복사</button><a class="btn" href="https://github.com/${esc(cfg.repo)}/blob/${esc(cfg.branch || 'main')}/${esc(cfg.guide || 'kid/MUSE.md')}" target="_blank" rel="noopener">MUSE.md 보기</a></div></details>
+      <details class="d"><summary>오늘 브리프 (뮤즈가 읽는 글)</summary><div class="row"><button class="btn" type="button" data-copy="brief">브리프 복사</button><a class="btn" href="brief.txt" target="_blank" rel="noopener">열어 보기</a></div><pre>${esc(makeBrief(c, T, nextFile(B, T)))}</pre></details>
+      <details class="d"${pasted ? ' open' : ''}><summary>뮤즈가 저장을 못 했을 때</summary><p class="meta">뮤즈가 보여 준 JSON을 그대로 붙여넣어요. 앞뒤 말이 섞여 있어도 괜찮아요.</p>
+        <label class="meta" for="logIn">세션 기록</label><textarea id="logIn" spellcheck="false" placeholder='{ "date": "${T}", "minutes": 10, ... }'>${esc(pasted || '')}</textarea>
+        <button class="btn pri" type="button" id="logCheck" style="width:100%;margin-top:10px">확인하기</button><div id="logOut"></div></details>
+      <details class="d"><summary>운영 규칙</summary><ul>${rules}</ul></details></div>
+    <div class="panel"><h2>세션 ${c.sessions.length}회 · ${c.minutes}분</h2>${sess || '<p class="meta">아직 없어요.</p>'}</div>`;
+  if (pasted) drawPaste();
+}
+function drawPaste() {
+  const out = $('logOut'), t = pasted;
+  if (!t.trim()) { out.innerHTML = ''; return; }
+  let raw;
+  try { raw = parseLoose(t); } catch (e) { out.innerHTML = `<div class="warn">${esc(e.message)}</div>`; return; }
+  const { err, warn, s } = checkSession(raw);
+  if (err.length) { out.innerHTML = `<div class="warn">이대로는 저장할 수 없어요.<br>${err.map(esc).join('<br>')}</div>`; return; }
+  const file = nextFile(B, s.date); s.file = file;
+  const after = compile({ ...B, sessions: [...B.sessions, s] }, s.date > T ? s.date : T);
+  const touched = [...new Set([...Object.keys(s.reviews), ...s.mistakes.map(x => x.pattern), ...(s.learned.length ? ['say'] : [])].map(after.idOf))];
+  const fx = touched.map(id => {
+    const p = after.patterns.find(x => x.id === id), r = Object.entries(s.reviews).find(([k]) => after.idOf(k) === id)?.[1];
+    if (!p) return '';
+    const mis = s.mistakes.filter(x => after.idOf(x.pattern) === id).length, lrn = after.idOf('say') === id ? s.learned.length : 0;
+    return `<li><b>${esc(p.rule)}</b> ${r ? (r === 'O' ? '맞힘' : '틀림') : ''}${mis ? ` 실수 ${mis}` : ''}${lrn ? ` 배운 문장 ${lrn}` : ''}${C.known.includes(id) ? '' : ' · 새 패턴'} → ${p.graduated ? '익힘' : `다음 복습 ${md(p.next)}`}</li>`;
+  }).join('');
+  const json = JSON.stringify(raw, null, 2) + '\n';
+  const name = file.split('/').pop(), dir = file.slice(0, -name.length - 1);
+  const gh = `https://github.com/${C.cfg.repo}/new/${C.cfg.branch || 'main'}/${dir}?filename=${encodeURIComponent(name)}&value=${encodeURIComponent(json)}`;
+  out.innerHTML = `<div style="margin-top:14px"><h2>${md(s.date)} · ${s.minutes}분${s.askedFirst ? ' · 먼저 하자고 함' : ''}</h2>
+    ${s.topic ? `<p>${esc(s.topic)}</p>` : ''}${fx ? `<ul class="fx">${fx}</ul>` : ''}
+    ${warn.length ? `<p class="meta">참고: ${warn.map(esc).join(' / ')}</p>` : ''}
+    <div class="row"><a class="btn pri" href="${esc(gh)}" target="_blank" rel="noopener">깃허브에 저장</a><button class="btn" type="button" id="logCopy">JSON 복사</button></div>
+    <p class="meta">파일 이름 ${esc(file)} · 깃허브에서 Commit changes를 누르면 1~2분 뒤 반영돼요.</p></div>`;
+  $('logCopy').onclick = () => copy(json, 'JSON을 복사했어요');
+}
+
+/* ── 화면 전환·이벤트 ── */
+function route() {
+  const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : OLD[h] || 'today';
+  VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
+  document.querySelectorAll('#tabs a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v === 'parent') $('gear').setAttribute('aria-current', 'page'); else $('gear').removeAttribute('aria-current');
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,a');
+  if (!t) return;
+  if (t.hasAttribute('data-flip')) {
+    const cd = t.closest('.card'), open = cd.classList.toggle('open'), eye = cd.querySelector('.eye');
+    eye.setAttribute('aria-label', open ? '영어 가리기' : '영어 보기');
+    if (t !== eye) eye.focus();
+  }
+  else if (t.dataset.say) say(t.dataset.say, t.hasAttribute('data-slow'));
+  else if (t.dataset.copy === 'brief') copy(makeBrief(C, T, nextFile(B, T)), '브리프를 복사했어요');
+  else if (t.dataset.copy === 'ask') copy(C.cfg.ask || ASK, '복사했어요. 아이 채널 뮤즈에게 보내요');
+  else if (t.id === 'logCheck') { pasted = $('logIn').value; drawPaste(); }
+});
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+
+async function boot() {
+  $('brand').innerHTML = `${BIRD}<span lang="en">My English</span>`;
+  route();
+  if ('speechSynthesis' in window) speechSynthesis.getVoices(); // 목소리 목록을 미리 불러 둔다
+  try {
+    const r = await fetch('data/bundle.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    B = await r.json();
+  } catch (e) {
+    $('v-today').innerHTML = hello('앗, 못 불러왔어 😢', '조금 있다가 다시 열어 줘.');
+    return;
+  }
+  C = compile(B, T);
+  $('gear').classList.toggle('dot', C.problems.length > 0);
+  drawToday(); drawBox(); drawParent();
+}
+boot();
+</script>
+</body>
+</html>

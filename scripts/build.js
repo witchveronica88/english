@@ -1,6 +1,6 @@
 // 사용: node scripts/build.js
 // 엄마(저장소 맨 위)와 아이(kid/) 두 사람 몫을 각각 묶어 _site/ 와 _site/kid/ 에 페이지, data/bundle.json, brief.txt 를 만든다.
-// 두 페이지는 index.html 과 core.js 를 같이 쓰고, 다른 점은 각자의 data/config.json 으로 정한다.
+// 페이지는 각 폴더의 index.html(엄마: 맨 위, 아이: kid/index.html, 따로 만든 단순한 화면)을 쓰고, 계산은 같은 core.js 가 한다.
 // 읽지 못한 세션 파일은 건너뛰고 페이지에 경고로 보여 준다. data/ 파일이 깨지면 빌드를 멈춘다.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,14 +16,12 @@ const LEARNERS = ['', 'kid']; // 저장소 안의 폴더: '' = 맨 위(엄마), 
 // core.js가 바뀌면 브라우저가 옛 파일을 쓰지 않게 주소에 버전을 붙인다
 const core = fs.readFileSync(path.join(root, 'core.js'));
 const ver = createHash('sha1').update(core).digest('hex').slice(0, 8);
-const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'core.js'), core);
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 
-const escHtml = t => String(t).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 for (const dir of LEARNERS) build(dir);
 
 function build(dir) {
@@ -54,10 +52,10 @@ function build(dir) {
   const bundle = { builtAt: new Date().toISOString(), today, config, patterns, materials, notes, sessions, problems };
   const c = compile(bundle, today);
 
-  // 페이지: 제목·색은 빌드 때 넣어서 불러오는 동안 다른 제목이 보이지 않게
-  let html = page.replace("from './core.js'", `from '${dir ? '../' : './'}core.js?v=${ver}'`);
-  if (config.title) html = html.replace('<title>영어 말하기</title>', `<title>${escHtml(config.title)}</title>`).replace('<span id="brandName">영어 말하기</span>', `<span id="brandName">${escHtml(config.title)}</span>`);
-  if (config.look) html = html.replace('<body>', `<body class="${escHtml(config.look)}">`).replace('<meta name="theme-color" content="#23347f">', `<meta name="theme-color" content="${escHtml(config.themeColor || '#23347f')}">`);
+  // 페이지: 그 폴더의 index.html (없으면 맨 위 것). core.js 주소에는 버전을 붙인다.
+  const tpl = fs.existsSync(path.join(base, 'index.html')) ? path.join(base, 'index.html') : path.join(root, 'index.html');
+  const html = fs.readFileSync(tpl, 'utf8').replace(/from '\.\.?\/core\.js'/, `from '${dir ? '../' : './'}core.js?v=${ver}'`);
+  if (!html.includes(`core.js?v=${ver}`)) throw new Error(`${path.relative(root, tpl)}: core.js를 불러오는 줄(from './core.js')을 찾지 못했어요`);
   fs.mkdirSync(path.join(dst, 'data'), { recursive: true });
   fs.writeFileSync(path.join(dst, 'index.html'), html);
   fs.writeFileSync(path.join(dst, 'data/bundle.json'), JSON.stringify(bundle));
