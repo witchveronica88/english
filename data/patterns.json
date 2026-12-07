@@ -1,0 +1,7 @@
+[
+  { "id": "ing", "rule": "전치사·love 뒤에는 동사+ing", "cat": "grammar", "tip": "by practicing, I love watching" },
+  { "id": "gonna", "rule": "gonna 뒤에는 동사원형 (be를 붙이지 않는다)", "cat": "grammar", "tip": "gonna go, gonna happen" },
+  { "id": "s3", "rule": "she·he·it 뒤 현재형 동사엔 -s", "cat": "grammar", "tip": "she needs, it really needs" },
+  { "id": "my", "rule": "day·time 앞에 my를 빠뜨리지 않는다", "cat": "expression", "tip": "my day, my free time" },
+  { "id": "dreams", "rule": "'꿈에서나 있는 일' = That only happens in my dreams.", "cat": "expression" }
+]

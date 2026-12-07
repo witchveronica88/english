@@ -1,0 +1,202 @@
+// 영어 말하기 기록 계산. 빌드(scripts/build.js)와 페이지(index.html)가 같이 쓴다.
+// sessions/*.json 은 쌓기만 하고, 복습 단계·다음 복습일·통계는 매번 처음부터 다시 계산한다.
+
+export const DAY = 864e5;
+const pad = n => String(n).padStart(2, '0');
+export const dn = s => { const [y, m, d] = String(s).split('-').map(Number); return Date.UTC(y, m - 1, d) / DAY; };
+export const ds = n => new Date(n * DAY).toISOString().slice(0, 10);
+export const addDays = (s, k) => ds(dn(s) + k);
+export const localToday = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+export const kstToday = () => ds(Math.floor((Date.now() + 9 * 36e5) / DAY));
+export const wd = s => '일월화수목금토'[new Date(dn(s) * DAY).getUTCDay()];
+export const md = s => `${+s.slice(5, 7)}월 ${+s.slice(8, 10)}일`;
+export const short = s => `${+s.slice(5, 7)}/${+s.slice(8, 10)}`;
+export const monday = s => addDays(s, -((new Date(dn(s) * DAY).getUTCDay() + 6) % 7));
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const MODES = ['drive', 'home', 'quick'];
+const str = v => (v == null ? '' : String(v).trim());
+const key = v => str(v).toLowerCase();
+const num = v => (v === '' || v == null || isNaN(+v) ? null : +v);
+const FILL = /\b(?:u+m+|u+h+|e+r+m*|h+m+)\b/gi;
+
+// 뮤즈가 준 글에서 JSON 기록만 꺼낸다 (```json 울타리, 앞뒤 말, 끝 쉼표, 둥근 따옴표 허용)
+export function parseLoose(text) {
+  const t = String(text || '');
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b < a) throw new Error('{ … } 로 된 JSON 기록을 찾지 못했어요');
+  const body = t.slice(a, b + 1);
+  try { return JSON.parse(body); } catch (e) {
+    try { return JSON.parse(body.replace(/[“”]/g, '"').replace(/,\s*([}\]])/g, '$1')); }
+    catch { throw new Error(`JSON 형식 오류: ${e.message}`); }
+  }
+}
+
+// 세션 기록 한 개 검사 → { err, warn, s(정리된 기록) }
+export function checkSession(raw, file = '') {
+  const err = [], warn = [];
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { err: ['JSON 객체가 아니에요'], warn, s: null };
+  const s = {
+    file, date: str(raw.date), minutes: num(raw.minutes) || 0, mode: raw.mode ? key(raw.mode) : null,
+    learner: key(raw.learner) === 'kid' ? 'kid' : 'me', askedFirst: raw.askedFirst === true,
+    topic: str(raw.topic), summary: str(raw.summary), next: str(raw.next),
+    reviews: {}, mistakes: [], used: [], weak: {}, check: null,
+  };
+  if (!DATE.test(s.date) || isNaN(dn(s.date))) err.push('date는 2026-12-07 같은 형식이어야 해요');
+  if (!s.minutes) warn.push('minutes(분)가 없어요');
+  if (s.mode && !MODES.includes(s.mode)) warn.push(`mode는 drive·home·quick 중 하나예요 (지금: ${s.mode})`);
+  const rv = raw.reviews ?? {};
+  if (typeof rv !== 'object' || Array.isArray(rv)) err.push('reviews는 {"ing": "O"} 형식이에요');
+  else for (const [k, v] of Object.entries(rv)) {
+    const r = str(v).toUpperCase();
+    if (r === 'O' || r === 'X') s.reviews[key(k)] = r; else err.push(`reviews.${k} 값은 O 또는 X예요 (지금: ${v})`);
+  }
+  if (raw.mistakes != null && !Array.isArray(raw.mistakes)) err.push('mistakes는 [ ] 목록이에요');
+  (Array.isArray(raw.mistakes) ? raw.mistakes : []).forEach((m, i) => {
+    if (!m || !str(m.pattern) || !str(m.wrong) || !str(m.right)) { err.push(`mistakes ${i + 1}번째에 pattern·wrong·right가 다 있어야 해요`); return; }
+    s.mistakes.push({ pattern: key(m.pattern), wrong: str(m.wrong), right: str(m.right), rule: str(m.rule), cat: key(m.cat) });
+  });
+  s.used = (Array.isArray(raw.used) ? raw.used : []).map(str).filter(Boolean);
+  if (raw.weak && typeof raw.weak === 'object') for (const [k, v] of Object.entries(raw.weak)) if (str(v)) s.weak[key(k)] = str(v);
+  if (raw.check && typeof raw.check === 'object') {
+    const c = raw.check, e = {};
+    if (c.errors && typeof c.errors === 'object') for (const [k, v] of Object.entries(c.errors)) e[key(k)] = num(v) || 0;
+    s.check = { question: str(c.question), transcript: str(c.transcript), seconds: num(c.seconds) || 60, pauses: num(c.pauses), korean: num(c.korean), errors: e };
+    if (!s.check.transcript) warn.push('check에 transcript(들은 그대로)가 없어요');
+  }
+  return { err, warn, s: err.length ? null : s };
+}
+
+// 묶음(bundle) → 오늘 기준 계산 결과
+export function compile(b, today) {
+  const cfg = b.config || {}, IV = cfg.intervals || [1, 3, 7, 14], cap = cfg.reviewCap || 3, focus = cfg.focus || [];
+  const alias = new Map(), P = new Map();
+  const blank = p => ({ ...p, examples: (p.examples || []).map(e => ({ ...e })), stage: 0, next: null, first: null, last: null, count: 0, hits: 0, misses: 0, graduated: false, history: [] });
+  for (const p of b.patterns || []) { P.set(p.id, blank(p)); for (const a of [p.id, ...(p.aliases || [])]) alias.set(key(a), p.id); }
+  const idOf = k => alias.get(key(k)) || key(k);
+  const get = (k, m = {}) => {
+    const id = idOf(k);
+    if (!P.has(id)) P.set(id, blank({ id, rule: m.rule || id, cat: m.cat || 'grammar', provisional: true }));
+    return P.get(id);
+  };
+  const order = (x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : str(x.file) < str(y.file) ? -1 : 1);
+  const all = (b.sessions || []).slice().sort(order);
+  const me = all.filter(s => s.learner !== 'kid'), kid = all.filter(s => s.learner === 'kid');
+
+  // 복습 간격: 맞히면 다음 단계, 틀리면 1일로. 마지막 단계에서 맞히면 졸업. 같은 실수를 다시 하면 1일로.
+  for (const s of me) {
+    for (const [k, r] of Object.entries(s.reviews || {})) {
+      const p = get(k); p.first ||= s.date;
+      if (r === 'O') { p.hits++; if (p.stage >= IV.length - 1) { p.graduated = true; p.next = null; } else { p.stage++; p.next = addDays(s.date, IV[p.stage]); } }
+      else { p.misses++; p.stage = 0; p.graduated = false; p.next = addDays(s.date, IV[0]); }
+      p.history.push({ date: s.date, r });
+    }
+    for (const m of s.mistakes || []) {
+      const p = get(m.pattern, m); p.first ||= s.date; p.last = s.date; p.count++;
+      if (!p.examples.some(e => e.wrong === m.wrong)) p.examples.push({ wrong: m.wrong, right: m.right, date: s.date });
+      p.stage = 0; p.graduated = false; p.next = addDays(s.date, IV[0]);
+      p.history.push({ date: s.date, r: 'mistake' });
+    }
+  }
+
+  const seen = [...P.values()].filter(p => p.first);
+  const active = seen.filter(p => !p.graduated), grads = seen.filter(p => p.graduated);
+  const isF = p => (focus.includes(p.id) ? 1 : 0);
+  // 오늘 복습 순서: 집중 패턴 → 오래 밀린 것 → 실수 많은 것 → 낮은 단계
+  const rank = (x, y) => isF(y) - isF(x) || dn(x.next) - dn(y.next) || y.count - x.count || x.stage - y.stage;
+  const dueAll = active.filter(p => p.next <= today).sort(rank);
+  const upcoming = active.filter(p => p.next > today).sort((x, y) => dn(x.next) - dn(y.next));
+
+  const sum = (a, f) => a.reduce((n, x) => n + (f(x) || 0), 0);
+  const minutes = sum(me, s => s.minutes);
+  const avgMin = me.length ? Math.round(minutes / me.length) : 15;
+  const wk = monday(today);
+  const week = [...Array(7)].map((_, i) => { const d = addDays(wk, i); return { date: d, n: me.filter(s => s.date === d).length }; });
+  const weekCount = sum(week, d => d.n);
+
+  const g = cfg.goal || { until: addDays(today, 28), sessions: 9, perWeek: 3 };
+  const start = cfg.startDate || me[0]?.date || today;
+  const inGoal = me.filter(s => s.date >= start && s.date <= g.until);
+  const weeksLeft = today > g.until ? 0 : Math.ceil((dn(g.until) - dn(wk) + 1) / 7);
+  const done = inGoal.length, gMin = sum(inGoal, s => s.minutes);
+  const projected = weeksLeft ? done + Math.max(0, g.perWeek - weekCount) + g.perWeek * (weeksLeft - 1) : done;
+  const left = Math.max(0, g.sessions - done);
+  const goal = { ...g, start, done, minutes: gMin, left, weeksLeft, projected, projectedMin: gMin + (projected - done) * avgMin,
+    perWeekNeeded: weeksLeft ? Math.ceil(left / weeksLeft) : null, daysLeft: Math.max(0, dn(g.until) - dn(today)) };
+
+  // 주별 집중 패턴 실수 (4주 점검: 줄고 있는지)
+  const weeks = [];
+  if (me.length) for (let w = monday(me[0].date); w <= wk; w = addDays(w, 7)) {
+    const ss = me.filter(s => s.date >= w && s.date <= addDays(w, 6));
+    const by = Object.fromEntries(focus.map(f => [f, 0]));
+    ss.forEach(s => s.mistakes.forEach(m => { const id = idOf(m.pattern); if (id in by) by[id]++; }));
+    const n = sum(Object.values(by), x => x);
+    weeks.push({ from: w, sessions: ss.length, by, n, per: ss.length ? n / ss.length : null });
+  }
+
+  const checks = me.filter(s => s.check).map(s => {
+    const c = s.check, t = c.transcript || '';
+    const fillers = (t.match(FILL) || []).length;
+    const words = (t.replace(FILL, ' ').replace(/\(pause\)/gi, ' ').match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || []).length;
+    const pauses = c.pauses ?? ((t.match(/\(pause\)/gi) || []).length || null);
+    return { date: s.date, ...c, pauses, words, fillers, wpm: c.seconds ? Math.round(words * 60 / c.seconds) : null,
+      focusErrors: sum(focus, f => c.errors?.[f]) };
+  });
+  const lastCheck = checks.at(-1);
+  const checkDue = !lastCheck || dn(today) - dn(lastCheck.date) >= (cfg.checkEvery || 28);
+
+  const weak = (cfg.weaknesses || []).map(w => ({ ...w, log: me.filter(s => s.weak?.[w.id]).map(s => {
+    const note = s.weak[w.id], f = note.match(/^\s*(\d+)\s*\/\s*(\d+)/);
+    return { date: s.date, note, score: f ? [+f[1], +f[2]] : null };
+  }) }));
+
+  const mats = (b.materials || []).slice().sort((x, y) => (x.date < y.date ? -1 : 1));
+  const material = mats.filter(m => m.date <= today).pop() || mats[0] || null;
+
+  return {
+    today, cfg, idOf, known: [...P.keys()],
+    patterns: seen, active, grads, dueAll, due: dueAll.slice(0, cap), later: dueAll.slice(cap), upcoming,
+    sessions: me, kid, minutes, avgMin, week, weekCount, goal, weeks, checks, checkDue, weak, material,
+    notes: (b.notes || []).slice().sort((x, y) => (x.date < y.date ? 1 : -1)), problems: b.problems || [],
+  };
+}
+
+// 같은 날 두 번째 세션이면 -2, -3 …
+export function nextFile(b, date) {
+  const used = new Set([...(b.sessions || []).map(s => s.file), ...(b.problems || []).map(p => p.file)]);
+  let f = `sessions/${date}.json`;
+  for (let i = 2; used.has(f); i++) f = `sessions/${date}-${i}.json`;
+  return f;
+}
+
+// 뮤즈가 세션 시작 때 읽는 브리프 (brief.txt, 페이지의 '브리프 복사')
+export function makeBrief(c, today, file) {
+  const L = [], cfg = c.cfg, last = c.sessions.at(-1), m = c.material;
+  L.push(`[영어 세션 브리프] ${today} (${wd(today)}) 기준`);
+  L.push(last ? `지난 세션 ${last.date} · ${last.minutes}분 / 지금까지 ${c.sessions.length}회 · ${c.minutes}분 / 이번 주 ${c.weekCount}/${c.goal.perWeek}회` : '아직 세션 기록 없음');
+  L.push('', `■ 오늘 복습 (이 순서로, 최대 ${cfg.reviewCap || 3}개)`);
+  if (!c.due.length) L.push(`- 없음${c.upcoming[0] ? ` (다음 복습 ${c.upcoming[0].next}: ${c.upcoming[0].id})` : ''}`);
+  c.due.forEach((p, i) => {
+    L.push(`${i + 1}. [${p.id}] ${p.rule}`);
+    p.examples.slice(-2).forEach(e => L.push(`   ✗ ${e.wrong}  →  ✓ ${e.right}`));
+  });
+  if (c.later.length) L.push(`(다음 세션으로 넘김: ${c.later.map(p => p.id).join(', ')} · 단계는 그대로)`);
+  L.push('', '■ 약점 (복습 목록과 따로)');
+  c.weak.forEach(w => { const l = w.log.at(-1); L.push(`- [${w.id}] ${w.label}: ${w.how}${l ? ` (최근 ${l.date}: ${l.note})` : ''}`); });
+  if (m) {
+    L.push('', `■ 오늘 자료 (${m.date})`);
+    (m.expressions || []).forEach(e => L.push(`- ${e.term} : ${e.meaning}`));
+    if (m.question) L.push(`질문: ${m.question}`);
+    if (m.passage) L.push('읽기 글 (** 단어에 강세):', m.passage.body);
+  }
+  L.push('', '■ 월간 점검');
+  const lc = c.checks.at(-1);
+  if (lc) L.push(`최근 ${lc.date}: ${lc.words}단어 · 분당 ${lc.wpm} · 멈춤 ${lc.pauses ?? '-'} · 한국어 ${lc.korean ?? '-'}`);
+  L.push(c.checkDue ? `이번 세션 끝에 1분 답을 받아 check에 적는다: "${cfg.monthlyQuestion}"` : '이번 세션은 없음');
+  L.push('', '■ 세션 끝에 할 일');
+  L.push(`MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: ${file || `sessions/${today}.json`}`);
+  L.push(`알려진 패턴 id: ${c.known.join(', ')}`);
+  L.push('새 실수는 짧은 영어 id(소문자)와 rule(한국어 한 줄)을 함께 적는다.');
+  if ((cfg.rules || []).length) { L.push('', '■ 운영 규칙'); cfg.rules.forEach(r => L.push(`- ${r.t}: ${r.d}`)); }
+  return L.join('\n') + '\n';
+}

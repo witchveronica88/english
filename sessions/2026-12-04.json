@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04",
+  "minutes": 15,
+  "mode": null,
+  "topic": "오늘 하루 · 운전하며 딸 픽업, 넷플릭스 드라마",
+  "reviews": {},
+  "mistakes": [
+    { "pattern": "ing", "wrong": "by practice every day", "right": "by practicing every day" },
+    { "pattern": "ing", "wrong": "I love to watching it", "right": "I love watching it" },
+    { "pattern": "gonna", "wrong": "she's gonna be go", "right": "she's gonna go" },
+    { "pattern": "gonna", "wrong": "It's gonna be happen", "right": "It's gonna happen" },
+    { "pattern": "s3", "wrong": "she need to be better", "right": "she needs to improve" },
+    { "pattern": "my", "wrong": "Let's talk about day", "right": "Let's talk about my day" },
+    { "pattern": "my", "wrong": "the left time", "right": "my free time" },
+    { "pattern": "dreams", "wrong": "It's gonna be happen on my dreams", "right": "That only happens in my dreams." }
+  ],
+  "used": [],
+  "weak": { "rl": "집중 연습 (점수 기록 없음)", "practicing": "집중 연습" },
+  "check": null,
+  "summary": "첫 음성 세션. 듣기는 편하지만 말하기가 어렵고, 긴 문장은 채팅을 보지 않으면 따라 말하기 힘들어 짧은 문장 교정 → 섀도잉 핑퐁으로 진행하기로 함. practicing 발음과 r/l 구분 집중 연습.",
+  "next": "복습 패턴 -ing, gonna, -s부터 최대 3개. 세션 끝에 월간 점검 기준 답(1분) 받기."
+}
