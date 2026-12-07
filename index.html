@@ -95,6 +95,17 @@ del{color:var(--red);text-decoration-thickness:2px}
 .peek{display:none;flex:1;align-items:center;justify-content:center;border:1.5px dashed var(--line);background:none;border-radius:12px;min-height:44px;color:var(--pen);font-weight:600;font-size:14px}
 body.hide-en .it:not(.open):not(.keep) .sen,body.hide-en .it:not(.open):not(.keep) .was,body.hide-en .it:not(.open):not(.keep) .say{display:none}
 body.hide-en .it:not(.open):not(.keep) .peek{display:flex}
+/* 더 나은 영어로: 뮤즈의 말 → 내 말 → 다듬은 문장 → 이유. 영어 가리기를 켜면 내 말만 보고 다시 말해 본다 */
+.rw .q,.rw .said{margin:0;font-size:13px;color:var(--mute)}
+.rw .q span{font:400 15px/1.45 "IBM Plex Serif",serif}
+.rw .said{margin-top:3px}
+.rw .said span{font:italic 400 16px/1.45 "IBM Plex Serif",serif}
+.why{margin:6px 0 0;font-size:14px;color:var(--mute)}
+body.hide-en .it:not(.open):not(.keep) .why{display:none}
+.tips{margin:6px 0 0;padding-left:20px}.tips li{margin:3px 0}
+.note+.sheet{margin-top:10px}
+.sub{font-size:14px;color:var(--mute);margin:0 2px 8px}
+details.rwd{margin-top:14px}
 /* 기록 */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal .h{font-size:13px;color:var(--mute);text-align:center}
@@ -198,6 +209,19 @@ function row(it) {
 // 표시용 문장: 첫 글자 대문자, 끝에 마침표 (**표현** 굵게 표시는 남긴다)
 function whole(v) { const t = String(v ?? '').trim(); if (!t) return t; const u = t[0].toUpperCase() + t.slice(1); return /[.?!…"')]$/.test(u.replace(/\*+$/, '')) ? u : u + '.'; }
 const sheet = list => `<ol class="sheet">${list.map(row).join('')}</ol>`;
+// 더 나은 영어로 한 줄: 뮤즈의 말 → 내 말 → 다듬은 문장(가리기 가능) → 이유
+function rrow(x, lab = true) {
+  return `<li class="it rw">${lab && x.key ? '<p class="lab">꼭 익힐 말</p>' : ''}${x.q ? `<p class="q">뮤즈 <span>${esc(x.q)}</span></p>` : ''}${x.said ? `<p class="said">내 말 <span>${esc(x.said)}</span></p>` : ''}
+    <div class="enr"><p class="sen">${bold(x.better)}</p><button class="peek" type="button">눌러서 다듬은 문장 보기</button>${sayBtn(x.better)}</div>${x.why ? `<p class="why">${esc(x.why)}</p>` : ''}</li>`;
+}
+const rsheet = (list, lab) => `<ol class="sheet">${list.map(x => rrow(x, lab)).join('')}</ol>`;
+const tipsBox = r => r.tips.length ? `<div class="note"><p><b>여러 번 나온 것</b></p><ul class="tips">${r.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '';
+// 오늘 화면에는 꼭 익힐 말만 (표시가 없으면 앞의 5개), 전부는 노트에
+function rwPart(r, title) {
+  const k = r.items.filter(x => x.key), list = k.length ? k : r.items.slice(0, 5), cut = list.length < r.items.length;
+  return `<h2 class="sec">${title}<span>${cut ? `${k.length ? '꼭 익힐 말' : '앞의'} ${list.length}개 · 모두 ${r.items.length}개` : `${list.length}개`}</span></h2>${rsheet(list, false)}
+    ${cut ? `<p class="small"><a href="#note">노트에서 ${r.items.length}개 모두 보기</a></p>` : ''}`;
+}
 const tools = () => `<div class="tools">
   <div class="seg" role="group" aria-label="영어 가리기">${[[false, '다 보기'], [true, '영어 가리기']].map(([v, l]) => `<button type="button" data-hide="${v}" aria-pressed="${!!ui.hide === v}">${l}</button>`).join('')}</div>
   <div class="seg" role="group" aria-label="듣기 속도">${[[1, '보통'], [0.75, '천천히']].map(([r, l]) => `<button type="button" data-rate="${r}" aria-pressed="${(ui.rate || 1) === r}">${l}</button>`).join('')}</div></div>`;
@@ -240,6 +264,7 @@ function drawToday() {
     const learned = c.todayLearned.map(l => ({ ko: l.ko, en: l.en })), good = c.todayGood.map(x => ({ en: x }));
     const prac = fixes.length + learned.length, askedNow = c.todaySessions.some(s => s.askedFirst);
     const nd = addDays(T, 1), cn = compile(B, nd), nrv = pick(cn, 'review');
+    const rwT = c.rewrites.find(r => r.date === T), saidT = c.waiting.filter(s => s.date === T).reduce((a, s) => a + s.said.length, 0);
     $('v-today').innerHTML = `${head}
       <h1 class="vt">오늘 세션 끝 · ${min}분</h1>
       <p class="lead">${askedNow ? '오늘은 먼저 하자고 했어요. ' : ''}${tr.length ? `복습 ${tr.length}개 중 ${tr.filter(r => r.r === 'O').length}개 맞힘. ` : ''}${prac ? `아래 문장 ${prac}개를 듣고 소리 내어 따라 해 보세요.` : '오늘은 고친 문장이 없어요.'}</p>
@@ -248,15 +273,17 @@ function drawToday() {
       ${good.length ? `<h2 class="sec">잘 말한 문장<span>${good.length}개</span></h2>${sheet(good)}` : ''}
       ${learned.length ? `<h2 class="sec">오늘 영어로 배운 문장<span>${learned.length}개</span></h2>${sheet(learned)}` : ''}
       ${fixes.length ? `<h2 class="sec">오늘 고친 문장<span>${fixes.length}개</span></h2>${sheet(fixes)}` : ''}
+      ${rwT ? rwPart(rwT, '오늘 한 말, 더 나은 영어로') : ''}
       <h2 class="sec">다음 세션<span>${md(nd)}에 하면</span></h2>
       <div class="note">${nrv.length ? `복습 ${nrv.length}개<ol class="next">${nrv.map(r => `<li>${esc(r.label)}</li>`).join('')}</ol>` : `<p>복습할 문장이 없어요.${cn.upcoming[0] ? ` 다음 복습은 ${md(cn.upcoming[0].next)}.` : ''}</p>`}
-        <p>새 표현과 질문은 내일 아침에 올라와요. 문장은 그날 이 화면에서 볼 수 있어요.</p></div>
+        <p>새 표현과 질문은 내일 아침에 올라와요.${saidT ? ` 오늘 한 말 ${saidT}개도 내일 아침 Claude가 더 나은 영어로 다듬어 올려요.` : ''} 문장은 그날 이 화면에서 볼 수 있어요.</p></div>
       ${foot}`;
     return;
   }
   // 세션 전: 오늘 말할 문장
   const ex = pick(c, 'expr').map(e => ({ ...e, label: e.label + (e.used ? ' · 세션에서 씀' : '') }));
   const q = [...pick(c, 'q'), ...pick(c, 'ans')];
+  const rw = c.rewrites[0], waitDays = [...new Set(c.waiting.map(s => short(s.date)))];
   $('v-today').innerHTML = `${head}
     <h1 class="vt">오늘 말할 문장 ${pick(c, 'review').length + ex.length + pick(c, 'q').length}개</h1>
     <p class="lead">뮤즈가 이 순서로 물어봐요. 한국어 뜻을 보고 영어로 말해 본 다음, 듣고 따라 하세요.</p>
@@ -264,6 +291,8 @@ function drawToday() {
     ${reviews(c, '복습', '')}
     ${ex.length ? `<h2 class="sec">새 표현<span>${ex.length}개${m && m.date < T ? ` · ${short(m.date)} 자료` : ''}</span></h2>${sheet(ex)}` : ''}
     ${q.length ? `<h2 class="sec">오늘 질문<span>뮤즈가 이 질문으로 대화를 시작해요</span></h2>${sheet(q)}` : ''}
+    ${rw ? rwPart(rw, `${rw.date === addDays(T, -1) ? '어제' : short(rw.date)} 한 말, 더 나은 영어로`) : ''}
+    ${waitDays.length ? `<p class="note" style="margin-top:14px">${waitDays.join(', ')} 세션에서 한 말은 아침 정리 때 Claude가 더 나은 영어로 다듬어 올려요.</p>` : ''}
     ${foot}`;
 }
 
@@ -276,10 +305,15 @@ function drawNote() {
   const exprs = c.materials.flatMap(m => m.expressions.map(e => ({ label: `${e.term} · ${e.meaning} · ${short(m.date)}${e.used ? ' · 세션에서 씀' : ''}`, ko: e.ko, en: e.en || e.term })));
   const pat = p => `<h2 class="sec">${esc(p.rule)}<span>${p.examples.length && p.examples.every(e => !e.wrong) ? `문장 ${p.examples.length}개` : `실수 ${p.count}회`} · ${p.graduated ? '익힘' : p.next <= T ? '오늘 복습' : `다음 복습 ${short(p.next)}`}</span></h2>
     ${sheet(p.examples.length ? p.examples.slice().reverse().map(e => ({ ko: e.ko, en: e.right, wrong: e.wrong })) : p.drills.map(d => ({ ko: d.ko, en: d.en })))}`;
+  const rws = c.rewrites, nRw = rws.reduce((a, r) => a + r.items.length, 0), waitDays = [...new Set(c.waiting.map(s => short(s.date)))];
+  const rwBlock = rws.length || waitDays.length ? `<h2 class="sec">더 나은 영어로<span>세션에서 한 말을 Claude가 다듬었어요 · 최근 순</span></h2>
+    ${waitDays.length ? `<p class="note" style="margin-bottom:10px">${waitDays.join(', ')} 세션에서 한 말은 아침 정리 때 다듬어 올려요.</p>` : ''}
+    ${rws.map((r, i) => { const body = `${tipsBox(r)}${rsheet(r.items)}`; return i ? `<details class="rwd"><summary>${md(r.date)} 세션 · ${r.items.length}개</summary>${body}</details>` : `<p class="sub">${md(r.date)} 세션 · ${r.items.length}개</p>${body}`; }).join('')}` : '';
   const weak = c.weak.map(w => { const l = w.log.at(-1); return `<li><b>${esc(w.label)}</b> · ${esc(w.how)}${l ? `<br><span class="meta">최근 ${short(l.date)}: ${esc(l.note)}</span>` : ''}</li>`; }).join('');
   $('v-note').innerHTML = `<p class="date">쌓인 문장</p><h1 class="vt">내 문장 노트</h1>
-    <p class="lead">고친 문장 ${nFix}개${nLearn ? `, 영어로 배운 문장 ${nLearn}개` : ''}, 배운 표현 ${exprs.length}개. 다음 복습이 가까운 순서예요.</p>
+    <p class="lead">고친 문장 ${nFix}개${nLearn ? `, 영어로 배운 문장 ${nLearn}개` : ''}${nRw ? `, 다듬은 말 ${nRw}개` : ''}, 배운 표현 ${exprs.length}개. 패턴은 다음 복습이 가까운 순서예요.</p>
     ${tools()}
+    ${rwBlock}
     ${[...c.dueAll, ...c.upcoming, ...c.grads].map(pat).join('') || '<p class="note">아직 쌓인 문장이 없어요.</p>'}
     ${exprs.length ? `<h2 class="sec">배운 표현<span>${exprs.length}개 · 최근 순</span></h2>${sheet(exprs)}` : ''}
     ${good.length ? `<h2 class="sec">잘 말한 문장<span>${good.length}개 · 최근 순</span></h2>${sheet(good)}` : ''}
@@ -302,9 +336,10 @@ function drawLog() {
   const maxPer = Math.max(1, ...c.weeks.map(w => w.per || 0));
   const names = focus.map(f => c.patterns.find(p => p.id === f)?.rule || f);
   const bars = focus.length && c.weeks.filter(w => w.sessions).length > 1 ? `<div class="card"><h2>집중 패턴 실수, 주마다</h2><p class="meta">${names.map(esc).join(' / ')}. 세션당 횟수가 줄면 4주 점검 통과예요.</p><div class="bars">${c.weeks.map(w => `<div class="bar"><span>${short(w.from)}주</span><span class="t"><i style="width:${w.per == null ? 0 : Math.round(w.per / maxPer * 100)}%"></i></span><span class="v">${w.sessions ? `${w.n}회 · 세션당 ${w.per.toFixed(1)}` : '세션 없음'}</span></div>`).join('')}</div></div>` : '';
+  const rwFiles = new Set(c.rewrites.flatMap(r => r.files));
   const sess = c.sessions.slice().reverse().map(s => `<div class="sess"><h3>${md(s.date)} ${wd(s.date)}요일 · ${s.minutes}분${s.mode ? ` · ${MODE[s.mode] || esc(s.mode)}` : ''}</h3>
     ${s.topic ? `<p>${esc(s.topic)}</p>` : ''}${s.summary ? `<p class="meta">${esc(s.summary)}</p>` : ''}
-    ${Object.keys(s.reviews).length || s.used.length || s.askedFirst ? `<div class="tags">${s.askedFirst ? '<span class="tag o">먼저 하자고 함</span>' : ''}${Object.entries(s.reviews).map(([k, r]) => `<span class="tag ${r === 'O' ? 'o' : 'x'}">복습 ${esc(c.patterns.find(p => p.id === c.idOf(k))?.rule || k)} ${r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}${s.used.map(u => `<span class="tag o">${esc(u)} 씀</span>`).join('')}</div>` : ''}
+    ${Object.keys(s.reviews).length || s.used.length || s.askedFirst || s.said.length || rwFiles.has(s.file) ? `<div class="tags">${s.askedFirst ? '<span class="tag o">먼저 하자고 함</span>' : ''}${rwFiles.has(s.file) ? '<span class="tag o">더 나은 영어로 다듬음</span>' : s.said.length ? `<span class="tag">한 말 ${s.said.length}개 · 아침에 다듬어요</span>` : ''}${Object.entries(s.reviews).map(([k, r]) => `<span class="tag ${r === 'O' ? 'o' : 'x'}">복습 ${esc(c.patterns.find(p => p.id === c.idOf(k))?.rule || k)} ${r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}${s.used.map(u => `<span class="tag o">${esc(u)} 씀</span>`).join('')}</div>` : ''}
     ${s.mistakes.length ? `<details><summary>고친 문장 ${s.mistakes.length}개</summary><ul class="fixes">${s.mistakes.map(m => { const d = diff(sentence(m.wrong), sentence(m.right)); return `<li><p class="was"><span>${d.w}</span></p><p class="en">${d.r}</p></li>`; }).join('')}</ul></details>` : ''}
     ${s.learned.length ? `<details><summary>영어로 배운 문장 ${s.learned.length}개</summary><ul class="fixes">${s.learned.map(l => `<li><p class="en">${esc(sentence(l.en))}</p>${l.ko ? `<p class="was">${esc(l.ko)}</p>` : ''}</li>`).join('')}</ul></details>` : ''}
     ${s.good.length ? `<details><summary>잘 말한 문장 ${s.good.length}개</summary><ul class="fixes">${s.good.map(x => `<li><p class="en">${esc(sentence(x))}</p></li>`).join('')}</ul></details>` : ''}</div>`).join('');
@@ -353,16 +388,19 @@ function drawPaste() {
     const p = after.patterns.find(x => x.id === id), r = Object.entries(s.reviews).find(([k]) => after.idOf(k) === id)?.[1];
     const mis = s.mistakes.filter(m => after.idOf(m.pattern) === id).length, lrn = after.idOf('say') === id ? s.learned.length : 0;
     return `<li><b>${esc(p.rule)}</b> ${r ? (r === 'O' ? '맞힘' : '틀림') : ''}${mis ? ` 실수 ${mis}` : ''}${lrn ? ` 배운 문장 ${lrn}` : ''}${C.known.includes(id) ? '' : ' · 새 패턴'} → ${p.graduated ? '익힘' : `다음 복습 ${md(p.next)}`}</li>`;
-  }).join('');
+  }).join('') + (s.said.length ? `<li>한 말 ${s.said.length}개 → 다음 날 아침 더 나은 영어로 다듬어요</li>` : '');
   const json = JSON.stringify(raw, null, 2) + '\n';
   const name = file.split('/').pop(), dir = file.slice(0, -name.length - 1);
-  const gh = `https://github.com/${C.cfg.repo}/new/${C.cfg.branch || 'main'}/${dir}?filename=${encodeURIComponent(name)}&value=${encodeURIComponent(json)}`;
+  const base = `https://github.com/${C.cfg.repo}/new/${C.cfg.branch || 'main'}/${dir}?filename=${encodeURIComponent(name)}`;
+  // 한 말(said)이 길면 주소에 다 담기지 않는다: 그때는 버튼을 누르면 JSON을 복사하고, 깃허브 화면에 붙여넣는다
+  const full = `${base}&value=${encodeURIComponent(json)}`, long = full.length > 7000, gh = long ? base : full;
   out.innerHTML = `<div style="margin-top:14px"><h2>${md(s.date)} · ${s.minutes}분${s.mode ? ` · ${MODE[s.mode] || esc(s.mode)}` : ''}${s.askedFirst ? ' · 먼저 하자고 함' : ''}</h2>
     ${s.topic ? `<p>${esc(s.topic)}</p>` : ''}${fx ? `<ul class="fx">${fx}</ul>` : ''}
     ${warn.length ? `<p class="meta">참고: ${warn.map(esc).join(' / ')}</p>` : ''}
-    <div class="row"><a class="btn pri" href="${esc(gh)}" target="_blank" rel="noopener">깃허브에 저장</a><button class="btn" type="button" id="logCopy">JSON 복사</button></div>
-    <p class="meta">파일 이름 ${esc(file)} · 깃허브에서 Commit changes를 누르면 1~2분 뒤 반영돼요.</p></div>`;
+    <div class="row"><a class="btn pri" id="logSave" href="${esc(gh)}" target="_blank" rel="noopener">깃허브에 저장</a><button class="btn" type="button" id="logCopy">JSON 복사</button></div>
+    <p class="meta">파일 이름 ${esc(file)} · ${long ? '기록이 길어서 저장 버튼을 누르면 JSON이 복사돼요. 깃허브 화면의 빈칸에 붙여넣고 ' : '깃허브에서 '}Commit changes를 누르면 1~2분 뒤 반영돼요.</p></div>`;
   $('logCopy').onclick = () => copy(json, 'JSON을 복사했어요');
+  if (long) $('logSave').onclick = () => copy(json, 'JSON을 복사했어요. 깃허브 빈칸에 붙여넣어요');
 }
 
 /* ── 화면 전환·이벤트 ── */

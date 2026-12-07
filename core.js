@@ -45,7 +45,7 @@ export function checkSession(raw, file = '') {
     file, date: str(raw.date), minutes: num(raw.minutes) || 0, mode: raw.mode ? key(raw.mode) : null,
     topic: str(raw.topic), summary: str(raw.summary), next: str(raw.next),
     reviews: {}, mistakes: [], used: [], weak: {}, check: null,
-    askedFirst: raw.askedFirst === true, learned: [], good: [],
+    askedFirst: raw.askedFirst === true, learned: [], good: [], said: [],
   };
   if (!DATE.test(s.date) || isNaN(dn(s.date))) err.push('date는 2026-12-07 같은 형식이어야 해요');
   if (!s.minutes) warn.push('minutes(분)가 없어요');
@@ -73,6 +73,9 @@ export function checkSession(raw, file = '') {
   });
   // good: 잘 말한 문장 (말한 그대로)
   s.good = (Array.isArray(raw.good) ? raw.good : []).map(str).filter(Boolean);
+  // said: 사용자가 한 말을 순서대로 { q: 바로 앞 뮤즈의 말, t: 사용자가 한 말 }. 다음 날 Claude가 더 나은 영어로 다듬는다(rewrites).
+  if (raw.said != null && !Array.isArray(raw.said)) warn.push('said는 [ ] 목록이에요');
+  (Array.isArray(raw.said) ? raw.said : []).forEach(x => { const t = str(typeof x === 'string' ? x : x?.t); if (t) s.said.push({ q: typeof x === 'string' ? '' : str(x?.q), t }); });
   if (raw.weak && typeof raw.weak === 'object') for (const [k, v] of Object.entries(raw.weak)) if (str(v)) s.weak[key(k)] = str(v);
   if (raw.check && typeof raw.check === 'object') {
     const c = raw.check, e = {};
@@ -184,6 +187,13 @@ export function compile(b, today) {
   const mats = (b.materials || []).map(normMat).sort((x, y) => (x.date < y.date ? -1 : 1));
   mats.forEach(m => m.expressions.forEach(e => { const t = bareExpr(e.term); e.used = !!t && usedSet.some(u => u === t || u.includes(t) || (u.length >= 6 && t.includes(u))); }));
   const material = mats.filter(m => m.date <= today).pop() || mats[0] || null;
+
+  // 더 나은 영어로: 세션에서 한 말(said)을 Claude가 다듬은 것. 최근 날짜부터. 아직 다듬지 않은 세션은 waiting.
+  const rewrites = (b.rewrites || []).map(r => ({ date: str(r.date), files: (r.files || []).map(str), tips: (r.tips || []).map(str).filter(Boolean),
+    items: (r.items || []).map(x => ({ q: str(x.q), said: str(x.said), better: str(x.better), why: str(x.why), key: !!x.key })).filter(x => x.better) }))
+    .filter(r => DATE.test(r.date) && r.date <= today && r.items.length).sort((x, y) => (x.date < y.date ? 1 : -1));
+  const covered = new Set(rewrites.flatMap(r => r.files));
+  const waiting = me.filter(s => s.said.length && !covered.has(s.file));
   const due = dueAll.slice(0, cap);
 
   // 복습 문장 고르기: 실수 직후 첫 복습은 내가 틀렸던 문장, 그다음부터는 같은 규칙의 다른 문장(연습 문장·다른 내 문장)을 돌아가며.
@@ -215,7 +225,7 @@ export function compile(b, today) {
     today, cfg, idOf, known: [...P.keys()].filter(id => !unknown.includes(id)), unknown,
     patterns: seen, active, grads, dueAll, due, later: dueAll.slice(cap), upcoming, items, todaySessions, todayFixes, todayReviews, todayLearned, todayGood,
     sessions: me, minutes, avgMin, week, weekCount, goal, start, asked, weeks, checks, checkDue: !!cfg.monthlyQuestion && checkDue, weak, material,
-    materials: mats.filter(m => m.date <= today).reverse(),
+    materials: mats.filter(m => m.date <= today).reverse(), rewrites, waiting,
     notes: (b.notes || []).slice().sort((x, y) => (x.date < y.date ? 1 : -1)), problems: b.problems || [],
   };
 }
@@ -276,6 +286,7 @@ export function makeBrief(c, today, file) {
   L.push(`${cfg.guide || 'MUSE.md'} 형식의 JSON 기록을 만든다. 파일 이름: ${file || `${cfg.sessionsDir || 'sessions'}/${today}.json`}`);
   L.push(`알려진 패턴 id: ${c.known.join(', ')}`);
   L.push('새 실수는 짧은 영어 id(소문자)와 rule(한국어 한 줄)을 함께 적는다.');
+  if (!cfg.kid) L.push('사용자가 영어로 한 말은 said에 빠짐없이 말한 순서대로 들은 그대로 적는다(따라 말한 문장, Yes·Okay 같은 한두 단어 대답은 뺀다). Claude가 다음 날 아침 더 나은 영어로 다듬어 페이지에 올린다.');
   if ((cfg.rules || []).length) { L.push('', '■ 운영 규칙'); cfg.rules.forEach(r => L.push(`- ${r.t}: ${r.d}`)); }
   return L.join('\n') + '\n';
 }

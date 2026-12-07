@@ -31,6 +31,7 @@ function build(dir) {
   const patterns = readJSON('data/patterns.json');
   const materials = readJSON('data/materials.json');
   const notes = readJSON('data/notes.json');
+  const rewrites = fs.existsSync(path.join(base, 'data/rewrites.json')) ? readJSON('data/rewrites.json') : []; // 세션에서 한 말을 Claude가 다듬은 것 (엄마 몫)
 
   const ids = patterns.flatMap(p => [p.id, ...(p.aliases || [])]);
   const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
@@ -49,7 +50,7 @@ function build(dir) {
     if (warn.length) console.warn(`! ${file}: ${warn.join(' / ')}`);
   }
 
-  const bundle = { builtAt: new Date().toISOString(), today, config, patterns, materials, notes, sessions, problems };
+  const bundle = { builtAt: new Date().toISOString(), today, config, patterns, materials, notes, rewrites, sessions, problems };
   const c = compile(bundle, today);
 
   // 페이지: 그 폴더의 index.html (없으면 맨 위 것). core.js 주소에는 버전을 붙인다.

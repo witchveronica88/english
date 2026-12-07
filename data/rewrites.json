@@ -1,0 +1,194 @@
+[
+  {
+    "date": "2026-12-07",
+    "files": [
+      "sessions/2026-12-07.json",
+      "sessions/2026-12-07-2.json"
+    ],
+    "tips": [
+      "이름과 소유격 앞에는 the를 붙이지 않아요: the my office → my office, the today's → today's, the GitHub → GitHub.",
+      "keep 앞에 am을 붙이지 않아요: I'm keep talking → I keep talking. 지금까지 계속 해 온 일은 I've been ~ing.",
+      "허락과 부탁을 나눠요: Go ahead(그렇게 하세요), Can we ~, please?(부탁). You can do it은 '넌 할 수 있어'라는 응원이에요."
+    ],
+    "items": [
+      {
+        "q": "How's your day going so far?",
+        "said": "Ah it's good. How about you? How are you?",
+        "better": "**It's going well**, thanks. How about you?",
+        "why": "'How's your day going?'에는 'It's going well.'로 답하면 질문과 짝이 맞아요. 'How about you?'와 'How are you?'는 같은 뜻이라 하나만 써요."
+      },
+      {
+        "q": "Did anything nice happen for you today?",
+        "said": "Ah nothing special. Uh today is Monday so I drove my daughter to the school and then I came to the my office and I'm doing I did some stuff.",
+        "better": "Nothing special. It's Monday, so I drove my daughter **to school**, came to the office, and **got a few things done**.",
+        "why": "학교에 데려다줄 땐 the 없이 'to school'. 'the my office'처럼 the와 my를 같이 쓰지 않아요. 'did some stuff'보다 'got a few things done'(일을 좀 해치웠어)이 자연스러워요."
+      },
+      {
+        "said": "I wrote yeah, I wrote diary scheduler for this week. And and I fulfilled the blank section of last week's diary section. Ah, do you understand? I want to make a write sentence sentence, but it's very hard.",
+        "better": "I wrote this week's schedule in my **planner**, and I **filled in** the blanks from last week. Do you know what I mean? I want to get my sentences right, but it's really hard.",
+        "why": "빈칸을 채우는 건 'fill in'이에요('fulfill'은 꿈이나 약속을 이루다). 일정을 적는 다이어리는 'planner'. 'Do you understand?'는 따지는 말처럼 들릴 수 있어서 'Do you know what I mean?'이 부드러워요.",
+        "key": true
+      },
+      {
+        "q": "Want to try saying it once more out loud?",
+        "said": "Are sure. Okay. So I have a sentence sentences here that you just write you just wrote for me. So I'm gonna read it. I cannot I guess I can't memorize, but I can follow the I can shadow sentence. So here here I am.",
+        "better": "Sure. I have the sentences you just wrote for me, so I'm gonna read them. I can't memorize them yet, but I can **shadow** them. **Here goes.**",
+        "why": "문장이 여러 개면 it 대신 them. shadow는 바로 목적어를 받아요(shadow them). '자, 해 볼게요'는 'Here goes.'"
+      },
+      {
+        "q": "Ready to move on, or do you want one more quick repeat?",
+        "said": "Okay, I will do some quick repeat. I paused because the pronunciation is quite difficult for me. So I will try again.",
+        "better": "Okay, one more quick repeat. I paused because that word is **hard for me to pronounce**. **Let me try** again.",
+        "why": "'the pronunciation is difficult'보다 'It's hard for me to pronounce.'가 자연스러워요. 'I will try again'보다 'Let me try again.'"
+      },
+      {
+        "q": "I'll log this session with your improved sentence.",
+        "said": "Okay, so today is it.",
+        "better": "Okay, so **that's it for today**?",
+        "why": "'오늘은 여기까지'는 'That's it for today.' 끝을 올려 말하면 묻는 말이 돼요."
+      },
+      {
+        "q": "One moment.",
+        "said": "Yes, you can do it.",
+        "better": "Sure, **go ahead**.",
+        "why": "'You can do it'은 '넌 할 수 있어'라는 응원으로 들려요. '그렇게 하세요'는 'Go ahead.'",
+        "key": true
+      },
+      {
+        "q": "(한국어로) 다음에 그걸로 시작할게요.",
+        "said": "I wonder how today you can do it today.",
+        "better": "**Can't we** do it today?",
+        "why": "'I wonder how ~'는 '어떻게 ~하는지 궁금하다'라는 뜻이에요. '오늘 하면 안 돼요?'는 'Can't we do it today?' 더 짧게는 'Why not today?'"
+      },
+      {
+        "q": "(한국어로) 좋아요, 오늘 바로 할게요.",
+        "said": "You can speak in English.",
+        "better": "**Can we keep it in English**, please?",
+        "why": "'You can ~'은 '~해도 돼요'라는 허락이에요. 부탁할 땐 'Can we ~, please?' 'keep it in English'는 '영어로만 하자'."
+      },
+      {
+        "q": "Tell me about your typical weekday, using one of those patterns.",
+        "said": "Okay, what is the pattern?",
+        "better": "Okay, what **are** the patterns?",
+        "why": "패턴이 세 개라 복수로 'What are the patterns?'"
+      },
+      {
+        "q": "Today's three patterns are… Just tell me about your typical weekday.",
+        "said": "Okay. I guess that's the today's expressions but I didn't actually read it so so today's first day we speak each speak using GitHub English section. So I don't know about the progress. Do you think I have to read the today's expression first and then talk with you or I just talk and then you are you gonna teach me or something?",
+        "better": "I guess those are today's expressions, but I haven't read them yet. It's our first day using the GitHub English sessions, so I don't know **how it works**. Should I read today's expressions first, or should I just talk and you'll teach me **as we go**?",
+        "why": "'the today's'처럼 the와 소유격을 같이 쓰지 않아요. 진행 방식은 'progress'(진척)가 아니라 'how it works'. '하면서 그때그때'는 'as we go'.",
+        "key": true
+      },
+      {
+        "q": "You don't need to read first. Just talk about your weekday.",
+        "said": "Okay, here's the problem. The I don't know about today's patterns if I don't read.",
+        "better": "Here's the problem. I **won't know** today's patterns if I don't read them first.",
+        "why": "앞으로 생길 일이라 'won't know'. 'know about'(~에 대해 들어서 알다)보다 그냥 'know'. read 뒤에 them을 붙여요."
+      },
+      {
+        "q": "Now try your weekday in your own words.",
+        "said": "Ah. I'm not sure that I can do it. I mean, I can use one pattern if I want, but I'm not sure that I can use the three patterns in just one conversations.",
+        "better": "I'm not sure I can do that. I can use one pattern, but I don't think I can use **all three** in **one conversation**.",
+        "why": "'셋 다'는 'all three'. one 뒤에는 단수라서 'one conversation'."
+      },
+      {
+        "q": "You don't need all three at once. Pick just one.",
+        "said": "Okay, then let's do it one by one. And I hope you do the next next you I hope you do that tomorrow too because I cannot use three patterns in just one conversation. So I will do one by one and you just give me some direction about just one pattern. Then I will do and make some sentence. Does it make sense?",
+        "better": "Okay, then let's do them **one at a time**, and let's do the same tomorrow. I can't use all three in one conversation. Just give me directions for one pattern, and I'll make some sentences with it. **Does that make sense?**",
+        "why": "하나씩 차례로는 'one at a time'. '내가 ~할게'는 'I'll ~'. 방금 한 말을 가리킬 땐 'Does that make sense?'"
+      },
+      {
+        "q": "Can you tell me one thing you love doing?",
+        "said": "Okay, I love these days. I love using AI. The Claude Muse and some Instinct or Pickle. There are lots of AI agent. And I love using them to make my life life better. So this English conversation using GitHub is also the AI project. I speak with you and you just upload the conversation to the GitHub. And then the Claude is gonna analyze and and then he the Claude it makes some review point. And then",
+        "better": "These days, I love using AI tools like Claude and Muse. There are **lots of AI agents**, and I love using them to make my life better. This English practice on GitHub is one of my AI projects, too. I talk with you, you upload our conversation to GitHub, and then Claude analyzes it and **picks out points** for me to review.",
+        "why": "'these days'는 문장 맨 앞이나 끝에 둬요. 'lots of' 뒤에는 복수(agents). GitHub, Claude 같은 이름 앞에는 the를 붙이지 않고, Claude는 he가 아니라 it. '복습할 점을 뽑아 주다'는 'pick out points to review'."
+      },
+      {
+        "q": "You kept the ing pattern going with 'I love using'.",
+        "said": "Okay, we can do it. But the one thing that I want to say is that I just said long sentence but I know that my my speaking is not grammarly not good in grammar. I don't keep that grammar that much. And I I may give you some intention. I mean, my stop to you, but using the word I don't use the English word smartly. So one thing I want you to do for me is that the. corrections.",
+        "better": "Okay. But there's one thing I want to say. I just said a long sentence, and I know **my grammar isn't good**. I can **get my meaning across**, but I don't choose my words well. So what I want from you is corrections.",
+        "why": "'grammarly'라는 말은 없어요. 'My grammar isn't good.' '뜻은 전달할 수 있다'는 'I can get my meaning across.' '단어를 잘 못 고른다'는 'I don't choose my words well.'",
+        "key": true
+      },
+      {
+        "q": "I'll give you just one correction at a time.",
+        "said": "Uh no no no no no. I mean I I understand that I use I love using Claude that that is perfect sentence I know that but The others I mean, the description that I just made is not okay and I want to improve my English by correct by",
+        "better": "No, no. I know 'I love using Claude' is a perfect sentence. But **the rest of what I said** wasn't okay, and I want to improve my English **by getting corrections**.",
+        "why": "'내가 한 나머지 말'은 'the rest of what I said'. by 뒤에는 -ing(by getting). 'I understand that I use'처럼 돌려 말하지 말고 'I know ~'로 짧게."
+      },
+      {
+        "q": "Tomorrow we'll take the next pattern.",
+        "said": "I don't know why you just keep saying tomorrow.",
+        "better": "**Why do you keep saying** 'tomorrow'?",
+        "why": "맞는 문장이에요. keep 뒤에 -ing를 잘 썼어요. 바로 물을 땐 'Why do you keep saying ~?'가 더 짧아요."
+      },
+      {
+        "q": "We agreed to take it one pattern a day.",
+        "said": "No no no. I don't have to practice just one pattern a day.",
+        "better": "No, we don't have to **stick to** one pattern a day.",
+        "why": "맞는 문장이에요. 'stick to'(그것만 고수하다)를 쓰면 '하루 한 패턴만 할 필요 없어'라는 뜻이 더 잘 살아요."
+      },
+      {
+        "q": "How about we try two patterns today?",
+        "said": "What I want is the time limit. I want to speak with you every day with 50 minutes maybe. Not every day that when I start English with you, I want to do it 50 minutes. So and then you can cut it. I mean, we can just talk about just one patterns or we can do the 10 patterns. It doesn't matter. I just want it to I just there there there. I hope there is time limit.",
+        "better": "What I want is **a time limit**. When I start a session with you, I want it to **last** about 15 minutes, and then you can stop. We can do one pattern or ten patterns. It doesn't matter.",
+        "why": "처음 말하는 '시간 제한'은 'a time limit'(the 아님). '~분 동안 하다'는 'last 15 minutes'. 기록에는 fifty(50)로 적혔어요. 15분이면 fif-TEEN처럼 뒤에 힘을 줘요."
+      },
+      {
+        "q": "From now on, each session will have a clear time limit.",
+        "said": "Okay. So what time? How how many minutes? The.",
+        "better": "Okay, so **how long**?",
+        "why": "얼마 동안인지는 'how long'. 'What time?'은 몇 시냐고 묻는 말이에요."
+      },
+      {
+        "q": "Let's set it at 15 minutes for today, starting now.",
+        "said": "We already did some work. I don't know how many minutes.",
+        "better": "We've already done some. I'm not sure **how many minutes it's been**.",
+        "why": "지금까지 한 일은 'We've already done ~'. '몇 분 지났는지'는 'how many minutes it's been'."
+      },
+      {
+        "q": "Tell me about your weekday again, using any pattern.",
+        "said": "Okay, the pattern that you just said is that the same pattern that we just speak about the practicing or I love ING.",
+        "better": "Okay. Is that the same pattern **we just talked about**, like 'practicing' or 'I love -ing'?",
+        "why": "묻는 말은 'Is that ~?'으로 시작해요. 방금 이야기한 건 지난 일이라 'we just talked about'."
+      },
+      {
+        "q": "Yes, exactly the same one.",
+        "said": "Oh. Are you already used the love ING so … So I will have to choose practice. So right now I'm practicing English.",
+        "better": "Oh, **I already used** 'love -ing', so I'll **go with** 'practicing'. Right now, I'm practicing English.",
+        "why": "'Are you already used'는 묻는 말이 돼요. 내가 이미 쓴 건 'I already used'. '그걸로 할게'는 'I'll go with ~'."
+      },
+      {
+        "q": "Keep talking about your weekday. I'll give you one quick tip.",
+        "said": "Okay, basically you want me to talk by myself for 15 minutes, but what I want is that your corrections. Because if I just said English by myself, I don't know how to improve my English. I mean I have to be followed and then maybe shadow or I have to repeat after you. That's what I was expecting. studying with you studying English with you.",
+        "better": "So basically, you want me to talk by myself for 15 minutes. But what I want is **your corrections**. If I just speak English by myself, I can't tell how to improve. I need feedback, and then I can shadow you or **repeat after you**. That's what I expected from studying English with you.",
+        "why": "'what I want is that your corrections'에서 that은 빼요. 지금 일은 'if I just speak'. '따라 말하다'는 'repeat after you'(맞게 썼어요)."
+      },
+      {
+        "q": "You say a sentence, and I'll give you one model back.",
+        "said": "Okay, but I already keep said keep speaking.",
+        "better": "Okay, but **I've been speaking** this whole time.",
+        "why": "'지금까지 계속 ~해 왔다'는 'I've been ~ing'. 'keep said'처럼 keep 뒤에 과거형을 쓰지 않아요.",
+        "key": true
+      },
+      {
+        "q": "Say a sentence about your day, and repeat it after me.",
+        "said": "I have no idea what you are doing. I'm I'm keep saying. And while I'm speaking English, I believe you can point out a bunch of things. But you didn't do anything. You just keep talk. You just keep talking.",
+        "better": "I have no idea what you're doing. **I keep talking**, and while I'm speaking, you **could** point out a bunch of things. But you're not doing that. You just keep talking.",
+        "why": "'I'm keep saying'은 틀려요. keep 앞에 am을 붙이지 않아요(I keep talking). '해 줄 수 있잖아'는 'you could ~'. 'You just keep talking.'은 맞게 고쳐 말했어요."
+      },
+      {
+        "q": "Say one sentence about your day.",
+        "said": "Oh, can you just remember that I just said before I mean, I am keep arguing with you and during that arguing, I'm keep speaking English and we don't have to stick to the just patterns or days. What I want is that you just give me some advice.",
+        "better": "Can you remember what I said before? **I've been arguing** with you, and the whole time, I've been speaking English. We don't have to stick to patterns or days. **I just want you to** give me advice.",
+        "why": "'I am keep arguing'은 틀려요. 계속 해 온 일은 'I've been arguing'(세션에서 뮤즈가 알려 준 'I'm keep arguing'도 틀린 문장이에요). 'What I want is that you ~'보다 'I just want you to ~'. advice는 셀 수 없어서 'an advice'라고 하지 않아요."
+      },
+      {
+        "q": "Here's one thing to try.",
+        "said": "I think I I gave you some wrong directions. I mean, I believe we are not communicating very well. So I'm gonna finish this session and then I will give it my our conversation to the cloud and then and then I ask it to what to be improved.",
+        "better": "I think I gave you the wrong directions. We're **not communicating very well**. So I'm gonna end this session, give our conversation to Claude, and **ask what I can improve**.",
+        "why": "할 일 여러 개는 쉼표와 and로 이어요(end, give, and ask). '뭘 고치면 좋을지 묻다'는 'ask what I can improve'('what to be improved'는 틀린 형태)."
+      }
+    ]
+  }
+]
