@@ -38,7 +38,6 @@ export function checkSession(raw, file = '') {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { err: ['JSON 객체가 아니에요'], warn, s: null };
   const s = {
     file, date: str(raw.date), minutes: num(raw.minutes) || 0, mode: raw.mode ? key(raw.mode) : null,
-    learner: key(raw.learner) === 'kid' ? 'kid' : 'me', askedFirst: raw.askedFirst === true,
     topic: str(raw.topic), summary: str(raw.summary), next: str(raw.next),
     reviews: {}, mistakes: [], used: [], weak: {}, check: null,
   };
@@ -81,7 +80,7 @@ export function compile(b, today) {
   };
   const order = (x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : str(x.file) < str(y.file) ? -1 : 1);
   const all = (b.sessions || []).slice().sort(order);
-  const me = all.filter(s => s.learner !== 'kid'), kid = all.filter(s => s.learner === 'kid');
+  const me = all;
 
   // 복습 간격: 맞히면 다음 단계, 틀리면 1일로. 마지막 단계에서 맞히면 졸업. 같은 실수를 다시 하면 1일로.
   for (const s of me) {
@@ -156,7 +155,7 @@ export function compile(b, today) {
   return {
     today, cfg, idOf, known: [...P.keys()],
     patterns: seen, active, grads, dueAll, due: dueAll.slice(0, cap), later: dueAll.slice(cap), upcoming,
-    sessions: me, kid, minutes, avgMin, week, weekCount, goal, weeks, checks, checkDue, weak, material,
+    sessions: me, minutes, avgMin, week, weekCount, goal, weeks, checks, checkDue, weak, material,
     notes: (b.notes || []).slice().sort((x, y) => (x.date < y.date ? 1 : -1)), problems: b.problems || [],
   };
 }
