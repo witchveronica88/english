@@ -9,18 +9,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE 매일 15분, 차분한 말하기 공부 도구. 뮤즈와 말하고, 기록은 여기 쌓인다.
-   IDEA 첨삭 노트: 파란 공책에 내가 한 말을 적고 빨간 펜으로 그은 뒤 고친 문장을 다시 쓴다.
-   PICTURE 오늘 복습할 문장 카드(그은 틀린 말 + 고친 말 + 듣기), 기록 탭은 4주 달력에 채워지는 세션 칸.
-   COLOUR 흰 종이, 먹 검정, 공책 파랑(큰 면·주색), 첨삭 빨강(틀린 말·여백선).
+/* VOICE 매일 15분, 차분한 말하기 공부 도구. 한 화면에 한 가지 일만.
+   IDEA 문장 노트: 빨간 여백선이 있는 공책에 한국어 뜻과 영어 문장을 한 줄씩. 고친 곳은 파란 펜, 틀렸던 곳은 빨간 줄.
+   PICTURE 오늘 말할 문장 목록 자체. 기록 탭은 4주 달력.
+   COLOUR 흰 종이, 먹 검정, 공책 파랑(고친 곳·버튼), 첨삭 빨강(여백선·틀린 곳).
    TYPE IBM Plex Serif(영어 문장) + IBM Plex Sans KR(화면 글).
-   LAYOUT 폰은 얇은 앱바와 아래 아이콘 탭, 넓은 화면은 위 탭과 2단. */
+   LAYOUT 한 단, 읽기 폭 720px. 폰은 얇은 앱바와 아래 탭 3개, 넓은 화면은 위 탭. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#fff,#111318);--sf:light-dark(#f2f3f7,#1b1e25);--sf2:light-dark(#e4e7ef,#2a2e38);
-  --ink:light-dark(#16181d,#eceef3);--mute:light-dark(#5b6170,#a5abb8);--line:light-dark(#e0e3ea,#333743);
+  --bg:light-dark(#fff,#111318);--sf:light-dark(#f2f3f7,#1b1e25);--sf2:light-dark(#e4e7ef,#2a2e38);--paper:light-dark(#fff,#171a21);
+  --ink:light-dark(#16181d,#eceef3);--mute:light-dark(#5b6170,#a5abb8);--line:light-dark(#e3e5eb,#2f333e);
   --pen:light-dark(#2b3f9e,#9aacf7);--penbg:light-dark(#e8ecf9,#1d2442);
   --red:light-dark(#c4352b,#f2877b);--redbg:light-dark(#fbe9e7,#3b1f1c);
-  --cover:light-dark(#23347f,#1c2a6b);--on:#f4f6fc;--onmute:#c2cbec;--strike:#ff9b8d}
+  --cover:light-dark(#23347f,#2c3d8f);--strike:#f08a7c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -33,7 +33,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .en{font-family:"IBM Plex Serif",Georgia,serif}
 /* 앱바·탭 */
 .appbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-.ab-in{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px);height:56px;display:flex;align-items:center;gap:14px}
+.ab-in{max-width:720px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:17px}
 .logo{width:30px;height:30px;border-radius:7px;background:var(--cover);color:#fff;display:grid;place-items:center;font:600 14px/1 "IBM Plex Serif",serif;box-shadow:inset 4px 0 0 var(--strike)}
 .tabs{display:flex;gap:2px;margin-left:auto}
@@ -51,88 +51,48 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 }
 /* 공통 */
-main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+main{max-width:720px;margin:0 auto;padding:0 16px 48px}
 .date{color:var(--mute);font-size:14px;margin:22px 0 0}
 .vt{font-size:32px;line-height:1.2;letter-spacing:-.02em;margin:2px 0 6px;font-weight:700}
-.lead{color:var(--mute);font-size:15px;margin:0 0 18px}
-.lbl{color:var(--mute);font-size:13px;font-weight:600;margin:0 0 8px}
+.lead{color:var(--mute);font-size:15px;margin:0 0 16px}
+.small{font-size:14px;color:var(--mute);margin:10px 2px 0}
 .meta{color:var(--mute);font-size:14px;margin:4px 0}
 .note{background:var(--sf);border-radius:14px;padding:12px 14px;font-size:15px}
-.note b{display:block;font-size:14px;color:var(--pen)}
 .warn{background:var(--redbg);color:var(--red);border-radius:14px;padding:12px 14px;font-size:15px;margin:16px 0 0}
-.card{background:var(--sf);border-radius:20px;padding:18px 20px}
-.card h2{font-size:17px;line-height:1.35;margin:0 0 8px}
+.card{background:var(--sf);border-radius:18px;padding:16px 18px;margin-top:14px}
+.card h2{font-size:17px;line-height:1.35;margin:0 0 6px}
 .card p{margin:8px 0}
-.card ul,.card ol{padding-left:20px;margin:8px 0}
+.card ul{padding-left:20px;margin:8px 0}
 .card li{margin:5px 0}
-.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.hrow h2{margin:0}
-.cols{display:grid;gap:14px}
-@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:20px}}
-.col{display:grid;gap:14px;align-content:start}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 18px;border-radius:14px;border:0;background:var(--sf2);color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;text-align:center;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--sf2);color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;text-align:center;line-height:1.3}
 .btn.pri{background:var(--cover);color:#fff}
-.btn.sm{min-height:40px;font-size:14px;padding:0 14px;border-radius:12px}
-.btn:disabled{opacity:.45;cursor:default}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--sf);border-radius:14px;padding:4px;gap:4px}
-.seg button{border:0;background:none;border-radius:10px;min-height:44px;padding:6px 8px;font-size:14px;line-height:1.25;color:var(--mute)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--sf);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:none;border-radius:9px;min-height:36px;padding:4px 12px;font-size:14px;line-height:1.25;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.card .seg{background:var(--sf2)}
-.seg.sm button{min-height:34px;font-size:13px;padding:4px 10px}
-/* 첨삭 카드 */
-.cover{background:var(--cover);color:var(--on);border-radius:22px;padding:18px 20px 18px 34px;position:relative;overflow:hidden}
-.cover::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--strike);opacity:.75}
-.cover .lbl{color:var(--onmute)}
-.fix{padding:12px 0;border-top:1px solid rgba(255,255,255,.15)}
-.fix:first-of-type{border-top:0;padding-top:2px}
-.rule{font-size:14px;color:var(--onmute);margin:0 0 4px;line-height:1.45}
-.rule b{color:var(--on);font-weight:600;margin-right:8px}
-.wr{margin:0;font:italic 400 17px/1.45 "IBM Plex Serif",serif;color:var(--onmute)}
-.wr s{text-decoration-color:var(--strike);text-decoration-thickness:2px}
-.rt{margin:2px 0 0;display:flex;align-items:flex-start;gap:12px;font:500 22px/1.35 "IBM Plex Serif",serif}
-.rt span{flex:1;padding-top:3px}
-.later{margin:12px 0 0;font-size:14px;color:var(--onmute)}
-.say{border:0;background:rgba(255,255,255,.14);color:var(--on);width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;padding:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+details{margin-top:10px}
+details summary{cursor:pointer;font-weight:600;font-size:15px;padding:6px 0}
+/* 문장 노트 */
+.sec{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:18px;line-height:1.35;margin:28px 2px 10px}
+.sec span{font-size:14px;color:var(--mute);font-weight:400}
+.sheet{list-style:none;margin:0;padding:0 16px 0 38px;background:var(--paper);border:1px solid var(--line);border-radius:18px;position:relative}
+.sheet::before{content:"";position:absolute;left:20px;top:0;bottom:0;width:2px;background:var(--strike);opacity:.6}
+.it{padding:14px 0;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.lab{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--mute)}
+.ko{margin:0;font-size:16px}
+.enr{display:flex;gap:12px;align-items:flex-start;margin-top:4px}
+.sen{flex:1;margin:0;font:500 21px/1.4 "IBM Plex Serif",serif;padding-top:3px}
+mark,.sen strong{background:none;color:var(--pen);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.was{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.was span{font:italic 400 16px/1.45 "IBM Plex Serif",serif}
+del{color:var(--red);text-decoration-thickness:2px}
+.say{border:0;background:var(--sf);color:var(--pen);width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;padding:0}
 .say svg{width:20px;height:20px}
-.card .say,.flash .say{background:var(--sf2);color:var(--pen)}
-/* 이번 주 */
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
-.day{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--mute)}
-.dot{width:100%;max-width:44px;aspect-ratio:1;border-radius:50%;border:1.5px dashed var(--mute);display:grid;place-items:center;font-weight:600;font-variant-numeric:tabular-nums;opacity:.8}
-.dot.on{background:var(--cover);border:0;color:#fff;opacity:1}
-.dot.today{border:2px solid var(--pen);opacity:1;color:var(--pen)}
-.dot.on.today{color:#fff}
-/* 자료 */
-.ex{display:grid;gap:1px;padding:10px 0;border-top:1px solid var(--line)}
-.ex:first-of-type{border-top:0;padding-top:2px}
-.ex b{font:600 18px/1.35 "IBM Plex Serif",serif}
-.ex span{font-size:14px;color:var(--mute)}
-.qrow{display:flex;gap:12px;align-items:flex-start}
-.qq{flex:1;font:500 20px/1.4 "IBM Plex Serif",serif;margin:0}
-.pass{margin:10px 0 0;padding:0;list-style:none}
-.card .pass{padding:0}
-.pass li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;margin:0;border-top:1px solid var(--line)}
-.pass li:first-child{border-top:0}
-.pass p{flex:1;margin:0;font:400 17px/1.55 "IBM Plex Serif",serif}
-.pass strong{font-weight:600;color:var(--pen);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-/* 연습 카드 */
-.flash{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:24px 20px;min-height:280px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
-.fl-k{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
-.fl-q{margin:0;font-size:clamp(22px,5.5vw,28px);line-height:1.35;font-weight:600}
-.fl-q.en{font-weight:500}
-.fl-q s{text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--mute);font-size:.75em}
-.fl-a{margin:0;font:600 clamp(22px,5.5vw,28px)/1.35 "IBM Plex Serif",serif;color:var(--pen)}
-.fl-n{margin:6px 0 0;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
-.prow:first-of-type{border-top:0}
-.prow .r{font-weight:600;font-size:15px;line-height:1.4}
-.prow .r small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.stage{display:flex;gap:4px}
-.stage i{width:9px;height:9px;border-radius:50%;background:var(--sf2)}
-.stage i.f{background:var(--pen)}
-.prow .n{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.prow .n b{color:var(--red)}
+.peek{display:none;flex:1;align-items:center;justify-content:center;border:1.5px dashed var(--line);background:none;border-radius:12px;min-height:44px;color:var(--pen);font-weight:600;font-size:14px}
+body.hide-en .it:not(.open) .sen,body.hide-en .it:not(.open) .was,body.hide-en .it:not(.open) .say{display:none}
+body.hide-en .it:not(.open) .peek{display:flex}
 /* 기록 */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal .h{font-size:13px;color:var(--mute);text-align:center}
@@ -144,10 +104,6 @@ main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 .cell.goal{border:2px dashed var(--red)}
 .cell.goal b{color:var(--red)}
 .cell.on.goal b{color:#fff}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.fig{background:var(--sf);border-radius:14px;padding:12px 14px}
-.fig b{display:block;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.fig span{font-size:13px;color:var(--mute)}
 .bars{display:grid;gap:10px;margin-top:10px}
 .bar{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
 .bar .t{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}
@@ -157,6 +113,11 @@ main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 .sess:first-of-type{border-top:0;padding-top:4px}
 .sess h3{margin:0;font-size:15px}
 .sess p{margin:4px 0 0;font-size:15px}
+.fixes{list-style:none;padding:0;margin:6px 0 0}
+.fixes li{margin:0;padding:8px 0;border-top:1px solid var(--line)}
+.fixes li:first-child{border-top:0}
+.fixes p{margin:0}
+.fixes .en{font-size:17px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tag{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--bg);color:var(--mute)}
 .tag.o{background:var(--penbg);color:var(--pen)}
@@ -166,16 +127,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--mute);font-weight:600;font-size:13px}
-details summary{cursor:pointer;font-weight:600;font-size:15px;padding:4px 0}
-/* 뮤즈 */
-.step{display:flex;gap:10px;align-items:baseline}
-.step i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--cover);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600;transform:translateY(4px)}
-textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea{width:100%;min-height:150px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:12px;padding:12px;margin:8px 0 0;max-height:360px;overflow:auto}
-.url{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:12px;padding:6px 6px 6px 12px;font-size:14px}
-.url span{flex:1;overflow-wrap:anywhere}
 .fx{display:grid;gap:6px;margin:10px 0;padding:0;list-style:none}
-.fx li{margin:0;font-size:15px}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .toast.show{opacity:1}
 @media(min-width:900px){.toast{bottom:24px}}
@@ -188,38 +142,60 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menl
   <span class="chip" id="chip"></span>
   <nav class="tabs" id="tabs" aria-label="화면">
     <a href="#today" data-v="today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>오늘</span></a>
-    <a href="#practice" data-v="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><span>연습</span></a>
+    <a href="#note" data-v="note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg><span>노트</span></a>
     <a href="#log" data-v="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/></svg><span>기록</span></a>
-    <a href="#muse" data-v="muse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>뮤즈</span></a>
   </nav>
 </div></header>
 <main>
   <section class="view" id="v-today"><p class="date">불러오는 중…</p></section>
-  <section class="view" id="v-practice" hidden></section>
+  <section class="view" id="v-note" hidden></section>
   <section class="view" id="v-log" hidden></section>
-  <section class="view" id="v-muse" hidden></section>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
-import { compile, checkSession, parseLoose, makeBrief, nextFile, localToday, md, wd, short, monday, addDays } from './core.js';
+import { compile, checkSession, parseLoose, makeBrief, nextFile, sentence, localToday, md, wd, short, monday, addDays } from './core.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-const plain = s => String(s ?? '').replace(/\*\*/g, '');
 const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const SAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-const sayBtn = t => `<button class="say" type="button" data-say="${esc(plain(t))}" aria-label="듣기">${SAY}</button>`;
+const sayBtn = t => `<button class="say" type="button" data-say="${esc(sentence(t))}" aria-label="듣기">${SAY}</button>`;
 const MODE = { drive: '운전', home: '집', quick: '퀵 3분' };
-const VIEWS = ['today', 'practice', 'log', 'muse'];
+const VIEWS = ['today', 'note', 'log'], OLD = { practice: 'note', muse: 'log' };
 const ASK = 'witchveronica88/english 저장소의 MUSE.md를 읽고, 영어 회화 세션은 앞으로 이 안내대로 해 줘.';
 const qd = new URLSearchParams(location.search).get('today');
 const T = /^\d{4}-\d{2}-\d{2}$/.test(qd || '') ? qd : localToday();
 const ui = (() => { try { return JSON.parse(localStorage.getItem('en.ui')) || {}; } catch { return {}; } })();
 const saveUi = () => { try { localStorage.setItem('en.ui', JSON.stringify(ui)); } catch {} };
-let B, C, pi = 0, shown = false, pasted = null;
+let B, C, pasted = null;
 
-const rateSeg = () => `<div class="seg sm" role="group" aria-label="읽기 속도">${[[1, '보통'], [0.75, '천천히']].map(([r, l]) => `<button type="button" data-rate="${r}" aria-pressed="${(ui.rate || 1) === r}">${l}</button>`).join('')}</div>`;
-const problemsBox = () => C.problems.length ? `<div class="warn">읽지 못한 기록 파일이 있어요. ${C.problems.map(p => `<br><b>${esc(p.file)}</b> · ${esc(p.err.join(' / '))}`).join('')}</div>` : '';
+// 틀린 문장과 고친 문장을 단어 단위로 비교: 빠진 곳은 빨간 줄, 고친 곳은 파란 밑줄
+const words = s => s.split(/\s+/).filter(Boolean);
+const bare = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+function diff(a, b) {
+  const A = words(a), Z = words(b), n = A.length, m = Z.length;
+  const L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = bare(A[i]) === bare(Z[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const ka = new Set(), kz = new Set();
+  for (let i = 0, j = 0; i < n && j < m;) {
+    if (bare(A[i]) === bare(Z[j])) { ka.add(i); kz.add(j); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
+  }
+  return { w: A.map((t, i) => ka.has(i) ? esc(t) : `<del>${esc(t)}</del>`).join(' '), r: Z.map((t, j) => kz.has(j) ? esc(t) : `<mark>${esc(t)}</mark>`).join(' ') };
+}
+// 문장 한 줄: 라벨 → 한국어 뜻 → 영어(가리기 가능) → 전에 한 말
+function row(it) {
+  let en = bold(whole(it.en)), was = '';
+  if (it.wrong) { const d = diff(sentence(it.wrong), sentence(it.en)); en = d.r; was = `<p class="was">전에 한 말 <span>${d.w}</span></p>`; }
+  return `<li class="it">${it.label ? `<p class="lab">${esc(it.label)}</p>` : ''}${it.ko ? `<p class="ko">${esc(it.ko)}</p>` : ''}
+    <div class="enr"><p class="sen">${en}</p><button class="peek" type="button">눌러서 영어 보기</button>${sayBtn(it.en)}</div>${was}</li>`;
+}
+// 표시용 문장: 첫 글자 대문자, 끝에 마침표 (**표현** 굵게 표시는 남긴다)
+function whole(v) { const t = String(v ?? '').trim(); if (!t) return t; const u = t[0].toUpperCase() + t.slice(1); return /[.?!…"')]$/.test(u.replace(/\*+$/, '')) ? u : u + '.'; }
+const sheet = list => `<ol class="sheet">${list.map(row).join('')}</ol>`;
+const tools = () => `<div class="tools">
+  <div class="seg" role="group" aria-label="영어 가리기">${[[false, '다 보기'], [true, '영어 가리기']].map(([v, l]) => `<button type="button" data-hide="${v}" aria-pressed="${!!ui.hide === v}">${l}</button>`).join('')}</div>
+  <div class="seg" role="group" aria-label="듣기 속도">${[[1, '보통'], [0.75, '천천히']].map(([r, l]) => `<button type="button" data-rate="${r}" aria-pressed="${(ui.rate || 1) === r}">${l}</button>`).join('')}</div></div>`;
+const problemsBox = () => C.problems.length ? `<div class="warn">읽지 못한 기록 파일이 있어요. 내일 아침 Claude가 고쳐요.${C.problems.map(p => `<br><b>${esc(p.file)}</b> · ${esc(p.err.join(' / '))}`).join('')}</div>` : '';
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800); }
 async function copy(text, msg = '복사했어요') {
@@ -237,79 +213,43 @@ function say(text) {
   speechSynthesis.speak(u);
 }
 
-/* ── 오늘 ── */
+/* ── 오늘: 오늘 말할 문장 하나의 목록 ── */
 function drawToday() {
-  const c = C, m = c.material, last = c.sessions.at(-1), g = c.goal, nx = c.upcoming[0];
-  const fixes = c.due.map(p => {
-    const e = p.examples.at(-1) || {};
-    return `<div class="fix"><p class="rule"><b>${esc(p.id)}</b>${esc(p.rule)}</p>${e.wrong ? `<p class="wr"><s>${esc(e.wrong)}</s></p>` : ''}${e.right ? `<p class="rt"><span>${esc(e.right)}</span>${sayBtn(e.right)}</p>` : ''}</div>`;
-  }).join('');
-  const cover = `<section class="cover" aria-label="오늘 복습">
-    <p class="lbl">세션 처음에 뮤즈와 복습 · 순서대로</p>
-    ${fixes || `<p class="rt"><span>오늘은 복습할 패턴이 없어요. 대화부터 시작해요.</span></p>${nx ? `<p class="later">다음 복습 ${md(nx.next)} · ${esc(nx.id)}</p>` : ''}`}
-    ${c.later.length ? `<p class="later">다음 세션으로 넘김: ${c.later.map(p => esc(p.id)).join(', ')} · 단계는 그대로</p>` : ''}
-  </section>`;
-  const week = `<div class="card"><div class="hrow"><h2>이번 주 ${c.weekCount}/${g.perWeek}회</h2><span class="meta">${md(g.until)} 점검까지 ${g.done}/${g.sessions}회</span></div>
-    <div class="week">${c.week.map(d => `<div class="day"><span>${wd(d.date)}</span><span class="dot${d.n ? ' on' : ''}${d.date === T ? ' today' : ''}">${+d.date.slice(8)}</span></div>`).join('')}</div></div>`;
-  const mat = m ? `<div class="card"><p class="lbl">오늘 자료 · ${short(m.date)}${m.date < T ? ' (가장 최근 자료)' : ''}</p>
-    <h2>표현 ${m.expressions.length}개</h2>${m.expressions.map(e => `<div class="ex"><b>${esc(e.term)}</b><span>${esc(e.meaning)}</span></div>`).join('')}
-    <p class="lbl" style="margin-top:16px">질문</p><div class="qrow"><p class="qq">${esc(m.question)}</p>${sayBtn(m.question)}</div></div>` : '';
-  const pass = m?.passage ? `<div class="card"><div class="hrow"><h2>읽기 글</h2>${rateSeg()}</div><p class="meta">${esc(m.passage.title)} · 밑줄 단어에 힘을 줘요</p>
-    <ul class="pass">${m.passage.body.split('\n').filter(Boolean).map(l => `<li><p>${bold(l)}</p>${sayBtn(l)}</li>`).join('')}</ul></div>` : '';
-  const n = c.notes[0];
-  const note = n ? `<div class="note"><b>코치 노트 · ${short(n.date)} ${esc(n.title || '')}</b>${esc(n.body)}</div>` : '';
+  const c = C, g = c.goal, m = c.material;
+  const rv = c.items.filter(i => i.kind === 'review'), ex = c.items.filter(i => i.kind === 'expr'), q = c.items.filter(i => i.kind === 'q');
+  const nx = c.upcoming[0];
   $('v-today').innerHTML = `${problemsBox()}
     <p class="date">${md(T)} ${wd(T)}요일</p>
-    <h1 class="vt">${c.due.length ? `오늘 복습 ${c.due.length}개` : '오늘은 대화만'}</h1>
-    <p class="lead">${last ? `지난 세션 ${md(last.date)} · 지금까지 ${c.sessions.length}회 ${c.minutes}분` : '아직 세션 기록이 없어요'}${c.checkDue ? ' · 이번 세션 끝에 1분 답 받기' : ''}</p>
-    <div class="cols"><div class="col">${cover}${week}${note}</div><div class="col">${mat}${pass}</div></div>`;
+    <h1 class="vt">오늘 말할 문장 ${c.items.length}개</h1>
+    <p class="lead">뮤즈가 이 순서로 물어봐요. 한국어 뜻을 보고 영어로 말해 본 다음, 듣고 따라 하세요.</p>
+    ${tools()}
+    <h2 class="sec">복습<span>지난번에 틀린 문장 ${rv.length}개</span></h2>
+    ${rv.length ? sheet(rv) : `<p class="note">오늘은 복습할 문장이 없어요.${nx ? ` 다음 복습은 ${md(nx.next)}.` : ''}</p>`}
+    ${c.later.length ? `<p class="small">다음 세션으로 넘김: ${c.later.map(p => esc(p.rule)).join(' / ')}</p>` : ''}
+    ${ex.length ? `<h2 class="sec">새 표현<span>${ex.length}개${m && m.date < T ? ` · ${short(m.date)} 자료` : ''}</span></h2>${sheet(ex)}` : ''}
+    ${q.length ? `<h2 class="sec">오늘 질문<span>뮤즈가 이 질문으로 대화를 시작해요</span></h2>${sheet(q)}` : ''}
+    <p class="small">이번 주 ${c.weekCount}/${g.perWeek}회 · ${md(g.until)} 점검까지 ${g.done}/${g.sessions}회${c.checkDue ? ' · 이번 세션 끝에 1분 답도 해요' : ''}</p>`;
 }
 
-/* ── 연습 ── */
-function deck() {
-  const d = ui.deck || 'due';
-  if (d === 'expr') return (C.material?.expressions || []).map(e => ({ front: e.meaning, back: e.term, kind: 'expr' }));
-  const ps = d === 'due' ? C.due : [...C.dueAll, ...C.upcoming];
-  return ps.flatMap(p => p.examples.map(e => ({ front: e.wrong, back: e.right, rule: p.rule, id: p.id, kind: 'fix' })));
-}
-function drawFlash() {
-  const cards = deck(), n = cards.length;
-  if (pi >= n) pi = 0;
-  const k = cards[pi];
-  $('flash').innerHTML = !n ? '<p class="meta">이 묶음엔 카드가 없어요.</p>' : `
-    <p class="fl-k">${k.kind === 'fix' ? '틀린 말 · 고쳐서 소리 내어 말해 보세요' : '뜻 · 영어로 말해 보세요'}</p>
-    <p class="fl-q${k.kind === 'fix' ? ' en' : ''}">${shown && k.kind === 'fix' ? `<s>${esc(k.front)}</s>` : esc(k.front)}</p>
-    ${shown ? `<p class="fl-a">${esc(k.back)}</p>${k.rule ? `<p class="meta">${esc(k.id)} · ${esc(k.rule)}</p>` : ''}${sayBtn(k.back)}` : ''}
-    <p class="fl-n">${pi + 1} / ${n}</p>`;
-  $('flBtns').innerHTML = `<button class="btn" type="button" id="flPrev"${n < 2 ? ' disabled' : ''}>이전</button>${shown ? `<button class="btn pri" type="button" id="flNext"${n < 2 ? ' disabled' : ''}>다음</button>` : `<button class="btn pri" type="button" id="flShow"${n ? '' : ' disabled'}>정답 보기</button>`}`;
-}
-function drawPractice() {
-  const c = C, IV = c.cfg.intervals || [1, 3, 7, 14];
-  const d = ui.deck || 'due', counts = { due: 0, all: 0, expr: C.material?.expressions?.length || 0 };
-  counts.due = c.due.reduce((a, p) => a + p.examples.length, 0);
-  counts.all = [...c.dueAll, ...c.upcoming].reduce((a, p) => a + p.examples.length, 0);
-  const prow = p => `<div class="prow"><div class="r">${esc(p.rule)}<small>${esc(p.id)}${p.provisional ? ' · 새 패턴(정리 전)' : ''} · 실수 ${p.count}회${p.hits + p.misses ? ` · 복습 ${p.hits}/${p.hits + p.misses} 맞힘` : ''}</small></div>
-    <div class="stage" aria-label="${p.stage}단계">${IV.map((_, i) => `<i class="${p.graduated || i < p.stage ? 'f' : ''}"></i>`).join('')}</div>
-    <div class="n">${p.graduated ? '졸업' : p.next <= T ? '<b>오늘</b>' : short(p.next)}</div></div>`;
-  const weak = c.weak.map(w => `<div class="sess"><h3>${esc(w.label)}</h3><p class="meta">${esc(w.how)}</p>${w.log.length ? `<div class="tags">${w.log.slice(-4).map(l => `<span class="tag">${short(l.date)} · ${esc(l.note)}</span>`).join('')}</div>` : ''}</div>`).join('');
-  $('v-practice').innerHTML = `<p class="date">혼자 연습</p><h1 class="vt">고친 문장 따라 말하기</h1>
-    <p class="lead">여기서 한 연습은 복습 일정에 넣지 않아요. 일정은 뮤즈 세션 기록으로만 바뀌어요.</p>
-    <div class="cols"><div class="col">
-      <div class="seg" role="group" aria-label="카드 묶음">${[['due', '오늘 복습'], ['all', '전체 패턴'], ['expr', '오늘 표현']].map(([k, l]) => `<button type="button" data-deck="${k}" aria-pressed="${d === k}">${l} ${counts[k]}</button>`).join('')}</div>
-      <div class="flash" id="flash" aria-live="polite"></div>
-      <div class="row" id="flBtns"></div>
-      <div class="hrow"><span class="meta">듣기 속도</span>${rateSeg()}</div>
-    </div><div class="col">
-      <div class="card"><div class="hrow"><h2>패턴 ${c.active.length}개</h2><span class="meta">점: 복습 단계 (${IV.join('·')}일)</span></div>${c.active.slice().sort((a, b) => (a.next < b.next ? -1 : 1)).map(prow).join('') || '<p class="meta">아직 없어요.</p>'}</div>
-      ${c.grads.length ? `<div class="card"><h2>졸업 ${c.grads.length}개</h2>${c.grads.map(prow).join('')}</div>` : ''}
-      <div class="card"><h2>약점</h2><p class="meta">복습 목록과 따로, 세션마다 조금씩 연습해요.</p>${weak}</div>
-    </div></div>`;
-  drawFlash();
+/* ── 노트: 쌓인 문장 ── */
+function drawNote() {
+  const c = C;
+  const nEx = c.patterns.reduce((a, p) => a + p.examples.length, 0);
+  const exprs = c.materials.flatMap(m => m.expressions.map(e => ({ label: `${e.term} · ${e.meaning} · ${short(m.date)}`, ko: e.ko, en: e.en || e.term })));
+  const pat = p => `<h2 class="sec">${esc(p.rule)}<span>실수 ${p.count}회 · ${p.graduated ? '익힘' : p.next <= T ? '오늘 복습' : `다음 복습 ${short(p.next)}`}</span></h2>
+    ${sheet(p.examples.slice().reverse().map(e => ({ ko: e.ko, en: e.right, wrong: e.wrong })))}`;
+  const weak = c.weak.map(w => { const l = w.log.at(-1); return `<li><b>${esc(w.label)}</b> · ${esc(w.how)}${l ? `<br><span class="meta">최근 ${short(l.date)}: ${esc(l.note)}</span>` : ''}</li>`; }).join('');
+  $('v-note').innerHTML = `<p class="date">쌓인 문장</p><h1 class="vt">내 문장 노트</h1>
+    <p class="lead">틀렸던 문장 ${nEx}개, 배운 표현 ${exprs.length}개. 다음 복습이 가까운 순서예요.</p>
+    ${tools()}
+    ${[...c.dueAll, ...c.upcoming, ...c.grads].map(pat).join('') || '<p class="note">아직 쌓인 문장이 없어요.</p>'}
+    ${exprs.length ? `<h2 class="sec">배운 표현<span>${exprs.length}개 · 최근 순</span></h2>${sheet(exprs)}` : ''}
+    ${weak ? `<div class="card"><h2>발음 약점</h2><p class="meta">복습 문장과 따로, 세션마다 조금씩 연습해요.</p><ul>${weak}</ul></div>` : ''}`;
 }
 
-/* ── 기록 ── */
+/* ── 기록: 진행과 뮤즈 연결 ── */
 function drawLog() {
-  const c = C, g = c.goal, focus = c.cfg.focus || [];
+  const c = C, g = c.goal, focus = c.cfg.focus || [], cfg = c.cfg;
   const by = {}; c.sessions.forEach(s => { (by[s.date] ||= []).push(s); });
   const from = monday(g.start), to = addDays(monday(g.until), 6);
   let cells = '';
@@ -319,76 +259,37 @@ function drawLog() {
     cells += `<div class="${cls}" title="${d}"><span>${d === from || day === 1 ? short(d) : day}</span><b>${ss.length ? `${min}분` : d === g.until ? '점검' : ''}</b></div>`;
   }
   const maxPer = Math.max(1, ...c.weeks.map(w => w.per || 0));
-  const bars = c.weeks.map(w => `<div class="bar"><span>${short(w.from)}주</span><span class="t"><i style="width:${w.per == null ? 0 : Math.round(w.per / maxPer * 100)}%"></i></span><span class="v">${w.sessions ? `${w.n}회 · 세션당 ${w.per.toFixed(1)}` : '세션 없음'}</span></div>`).join('');
-  const sess = c.sessions.slice().reverse().map(s => {
-    const rv = Object.entries(s.reviews);
-    return `<div class="sess"><h3>${md(s.date)} ${wd(s.date)}요일 · ${s.minutes}분${s.mode ? ` · ${MODE[s.mode] || esc(s.mode)}` : ''}</h3>
-      ${s.topic ? `<p>${esc(s.topic)}</p>` : ''}${s.summary ? `<p class="meta">${esc(s.summary)}</p>` : ''}
-      <div class="tags">${rv.map(([k, r]) => `<span class="tag ${r === 'O' ? 'o' : 'x'}">${esc(k)} ${r}</span>`).join('')}${s.mistakes.length ? `<span class="tag x">새 실수 ${s.mistakes.length}</span>` : ''}${s.used.map(u => `<span class="tag o">${esc(u)}</span>`).join('')}${s.check ? '<span class="tag o">1분 답</span>' : ''}</div></div>`;
-  }).join('');
+  const names = focus.map(f => c.patterns.find(p => p.id === f)?.rule || f);
+  const bars = c.weeks.filter(w => w.sessions).length > 1 ? `<div class="card"><h2>집중 패턴 실수, 주마다</h2><p class="meta">${names.map(esc).join(' / ')}. 세션당 횟수가 줄면 4주 점검 통과예요.</p><div class="bars">${c.weeks.map(w => `<div class="bar"><span>${short(w.from)}주</span><span class="t"><i style="width:${w.per == null ? 0 : Math.round(w.per / maxPer * 100)}%"></i></span><span class="v">${w.sessions ? `${w.n}회 · 세션당 ${w.per.toFixed(1)}` : '세션 없음'}</span></div>`).join('')}</div></div>` : '';
+  const sess = c.sessions.slice().reverse().map(s => `<div class="sess"><h3>${md(s.date)} ${wd(s.date)}요일 · ${s.minutes}분${s.mode ? ` · ${MODE[s.mode] || esc(s.mode)}` : ''}</h3>
+    ${s.topic ? `<p>${esc(s.topic)}</p>` : ''}${s.summary ? `<p class="meta">${esc(s.summary)}</p>` : ''}
+    ${Object.keys(s.reviews).length || s.used.length ? `<div class="tags">${Object.entries(s.reviews).map(([k, r]) => `<span class="tag ${r === 'O' ? 'o' : 'x'}">복습 ${esc(c.patterns.find(p => p.id === c.idOf(k))?.rule || k)} ${r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}${s.used.map(u => `<span class="tag o">${esc(u)} 씀</span>`).join('')}</div>` : ''}
+    ${s.mistakes.length ? `<details><summary>고친 문장 ${s.mistakes.length}개</summary><ul class="fixes">${s.mistakes.map(m => { const d = diff(sentence(m.wrong), sentence(m.right)); return `<li><p class="was"><span>${d.w}</span></p><p class="en">${d.r}</p></li>`; }).join('')}</ul></details>` : ''}</div>`).join('');
   const ck = c.checks;
-  const checks = `<div class="card"><h2>월간 점검 · 1분 답</h2><div class="qrow"><p class="qq">${esc(c.cfg.monthlyQuestion)}</p>${sayBtn(c.cfg.monthlyQuestion)}</div>
-    ${ck.length ? `<div class="scroll" style="margin-top:12px"><table><thead><tr><th>날짜</th><th>단어</th><th>분당</th><th>멈칫</th><th>군말</th><th>한국어</th><th>${focus.join('·')}</th></tr></thead><tbody>
+  const checks = `<div class="card"><h2>1분 답 (월 1회)</h2><p class="en" style="font-size:18px">${esc(cfg.monthlyQuestion)}</p>
+    ${ck.length ? `<div class="scroll"><table><thead><tr><th>날짜</th><th>단어</th><th>분당</th><th>멈칫</th><th>군말</th><th>한국어</th><th>집중 실수</th></tr></thead><tbody>
       ${ck.map(x => `<tr><td>${short(x.date)}</td><td>${x.words}</td><td>${x.wpm ?? '-'}</td><td>${x.pauses ?? '-'}</td><td>${x.fillers}</td><td>${x.korean ?? '-'}</td><td>${x.focusErrors}</td></tr>`).join('')}</tbody></table></div>`
-      : '<p class="meta">아직 기준 답이 없어요. 다음 세션 끝에 받아요.</p>'}
-    <details><summary>무엇을 재나요</summary><ul>
-      <li>단어 수와 분당 단어: 뮤즈가 들은 그대로 적은 전사에서 자동으로 세요.</li>
-      <li>멈칫: 2초 넘게 멈춘 곳. 뮤즈가 전사에 (pause)로 표시해요.</li>
-      <li>군말: um, uh 같은 말. 전사에서 자동으로 세요.</li>
-      <li>한국어로 바꿔 말한 횟수, ${focus.join('·')} 실수 수.</li></ul>
-      <p class="meta">음성 비서는 전사할 때 군말과 멈춤을 지우는 경우가 많아요. 4주 뒤 정확히 비교하려면 휴대폰 녹음기로도 1분을 녹음해 두세요.</p></details></div>`;
-  const notes = c.notes.length ? `<div class="card"><h2>코치 노트</h2>${c.notes.map(n => `<div class="sess"><h3>${md(n.date)} · ${esc(n.title || '')}</h3><p class="meta">${esc(n.body)}</p></div>`).join('')}</div>` : '';
+      : '<p class="meta">아직 기준 답이 없어요. 다음 세션 끝에 해요. 4주 뒤 같은 질문에 다시 답해서 단어 수, 멈칫한 횟수, 집중 패턴 실수를 비교해요. 휴대폰 녹음기로도 녹음해 두면 정확해요.</p>'}</div>`;
+  const n = c.notes[0];
+  const notes = n ? `<div class="card"><h2>코치 노트 · ${short(n.date)}</h2><p>${esc(n.body)}</p>${c.notes.length > 1 ? `<details><summary>지난 노트 ${c.notes.length - 1}개</summary>${c.notes.slice(1).map(x => `<p><b>${short(x.date)} ${esc(x.title || '')}</b><br>${esc(x.body)}</p>`).join('')}</details>` : ''}</div>` : '';
+  const last = c.sessions.at(-1), m = c.material;
+  const rules = (cfg.rules || []).map(r => `<li><b>${esc(r.t)}</b> · ${esc(r.d)}</li>`).join('');
+  const muse = `<div class="card"><h2>뮤즈 연결</h2>
+    <p class="meta">뮤즈는 세션마다 brief.txt를 읽고, 끝나면 기록을 저장해요. Claude는 매일 아침 5시 43분에 기록을 정리하고 오늘 문장을 만들어요.</p>
+    <div class="tags"><span class="tag${last ? ' o' : ''}">최근 기록 ${last ? short(last.date) : '없음'}</span><span class="tag${m && m.date === T ? ' o' : ''}">${m && m.date === T ? '오늘 자료 준비됨' : `최근 자료 ${m ? short(m.date) : '없음'}`}</span></div>
+    <details><summary>처음 한 번: 뮤즈에게 할 말</summary><p class="note">${esc(ASK)}</p><div class="row"><button class="btn" type="button" data-copy="ask">이 말 복사</button><a class="btn" href="https://github.com/${esc(cfg.repo)}/blob/${esc(cfg.branch || 'main')}/MUSE.md" target="_blank" rel="noopener">MUSE.md 보기</a></div></details>
+    <details><summary>오늘 브리프 (뮤즈가 읽는 글)</summary><div class="row"><button class="btn" type="button" data-copy="brief">브리프 복사</button><a class="btn" href="brief.txt" target="_blank" rel="noopener">열어 보기</a></div><pre>${esc(makeBrief(c, T, nextFile(B, T)))}</pre></details>
+    <details${pasted ? ' open' : ''}><summary>뮤즈가 저장을 못 했을 때</summary><p class="meta">뮤즈가 보여 준 JSON을 그대로 붙여넣어요. 앞뒤 말이 섞여 있어도 괜찮아요.</p>
+      <label class="meta" for="logIn">세션 기록</label><textarea id="logIn" spellcheck="false" placeholder='{ "date": "${T}", "minutes": 15, ... }'>${esc(pasted || '')}</textarea>
+      <button class="btn pri" type="button" id="logCheck" style="width:100%;margin-top:10px">확인하기</button><div id="logOut"></div></details>
+    <details><summary>운영 규칙</summary><ul>${rules}</ul></details></div>`;
   $('v-log').innerHTML = `${problemsBox()}<p class="date">${md(g.start)} 시작 · ${md(g.until)} 점검</p>
     <h1 class="vt">세션 ${g.done}/${g.sessions}회</h1>
-    <p class="lead">${g.left ? `목표까지 ${g.left}회. 남은 ${g.weeksLeft}주 동안 주 ${g.perWeekNeeded}회면 채워요.` : '세션 목표를 채웠어요.'}</p>
-    <div class="cols"><div class="col">
-      <div class="card"><div class="cal">${['월', '화', '수', '목', '금', '토', '일'].map(h => `<span class="h">${h}</span>`).join('')}${cells}</div></div>
-      <div class="figs">
-        <div class="fig"><b>${g.minutes}분</b><span>누적 (평균 ${c.avgMin}분)</span></div>
-        <div class="fig"><b>${c.weekCount}/${g.perWeek}회</b><span>이번 주</span></div>
-        <div class="fig"><b>${g.projected}회</b><span>주 ${g.perWeek}회 지키면 ${short(g.until)}까지</span></div>
-        <div class="fig"><b>${g.projectedMin}분</b><span>그때 누적 (세션당 ${c.avgMin}분)</span></div>
-      </div>
-      <div class="card"><h2>${focus.join('·')} 실수, 주마다</h2><p class="meta">세션당 횟수가 줄면 4주 점검 통과예요.</p><div class="bars">${bars || '<p class="meta">세션이 쌓이면 보여요.</p>'}</div></div>
-    </div><div class="col">
-      <div class="card"><h2>세션 ${c.sessions.length}회</h2>${sess || '<p class="meta">아직 없어요.</p>'}</div>
-      ${checks}${notes}
-    </div></div>`;
-}
-
-/* ── 뮤즈 ── */
-function drawMuse() {
-  const c = C, cfg = c.cfg, brief = makeBrief(c, T, nextFile(B, T));
-  const rules = (cfg.rules || []).map(r => `<li><b>${esc(r.t)}</b> · ${esc(r.d)}</li>`).join('');
-  const last = c.sessions.at(-1), m = c.material;
-  $('v-muse').innerHTML = `<p class="date">뮤즈와 회화</p><h1 class="vt">말하기는 뮤즈, 정리는 Claude</h1>
-    <p class="lead">뮤즈가 brief.txt를 읽고 세션을 하고, 끝나면 기록을 저장소에 저장해요. Claude는 매일 아침 기록을 정리하고 오늘 자료를 만들어요.</p>
-    <div class="cols"><div class="col">
-      <div class="card"><h2>누가 무엇을</h2>
-        <div class="sess"><h3>뮤즈 · 회화</h3><p class="meta">브리프 읽기 → 복습·대화·재도전 → sessions/에 기록 저장. 다른 파일은 건드리지 않아요.</p>
-          <div class="tags"><span class="tag${last ? ' o' : ''}">최근 저장 ${last ? `${short(last.date)} · ${esc(last.file.split('/').pop())}` : '없음'}</span></div></div>
-        <div class="sess"><h3>Claude · 매일 아침 정리</h3><p class="meta">기록 점검, 새 패턴 정리, 오늘 자료(표현·질문·읽기 글), 월요일엔 지난주 코치 노트.</p>
-          <div class="tags"><span class="tag${m && m.date === T ? ' o' : ''}">${m && m.date === T ? '오늘 자료 준비됨' : `최근 자료 ${m ? short(m.date) : '없음'}`}</span></div></div>
-        <div class="sess"><h3>페이지 · 자동 계산</h3><p class="meta">복습 단계, 다음 복습일, 통계, 브리프. 기록이 올라오면 1~2분 뒤 바뀌어요.</p>
-          <div class="tags"><span class="tag">마지막 계산 ${B.builtAt ? new Date(B.builtAt).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-'}</span></div></div></div>
-      <div class="card"><div class="step"><i>1</i><h2>시작: "영어 세션 시작"</h2></div>
-        <p>뮤즈가 저장소의 brief.txt를 읽고 오늘 복습부터 시작해요. 뮤즈가 못 읽으면 복사해서 붙여넣어요.</p>
-        <div class="row"><button class="btn" type="button" data-copy="brief">브리프 복사</button><a class="btn" href="brief.txt" target="_blank" rel="noopener">열어 보기</a></div>
-        <details style="margin-top:10px"><summary>오늘 브리프 미리 보기</summary><pre>${esc(brief)}</pre></details></div>
-      <div class="card"><div class="step"><i>2</i><h2>끝: 뮤즈가 기록 저장</h2></div>
-        <p>뮤즈가 sessions/${esc(nextFile(B, T).split('/').pop())}로 저장하고 알려 줘요. 1~2분 뒤 이 페이지에 반영돼요.</p>
-        <details${pasted ? ' open' : ''}><summary>저장이 안 됐을 때: 직접 붙여넣기</summary>
-          <p class="meta">뮤즈가 보여 준 JSON을 그대로 붙여넣어요. 앞뒤 말이 섞여 있어도 괜찮아요.</p>
-          <label class="meta" for="logIn">세션 기록</label>
-          <textarea id="logIn" spellcheck="false" placeholder='{ "date": "${T}", "minutes": 15, ... }'>${esc(pasted || '')}</textarea>
-          <button class="btn pri" type="button" id="logCheck" style="width:100%;margin-top:10px">확인하기</button>
-          <div id="logOut"></div></details></div>
-    </div><div class="col">
-      <div class="card"><h2>처음 한 번: 뮤즈에게 안내문</h2><p>뮤즈에게 이렇게 말해 두면, 세션 진행과 기록 형식을 매번 설명하지 않아도 돼요.</p>
-        <p class="note">${esc(ASK)}</p>
-        <div class="row"><button class="btn" type="button" data-copy="ask">이 말 복사</button><a class="btn" href="https://github.com/${esc(cfg.repo)}/blob/${esc(cfg.branch || 'main')}/MUSE.md" target="_blank" rel="noopener">MUSE.md 보기</a></div></div>
-      <div class="card"><h2>운영 규칙</h2><p class="meta">브리프 맨 아래에도 들어가요. 바꾸려면 Claude에게 말해 주세요.</p><ul>${rules}</ul></div>
-    </div></div>`;
+    <p class="lead">${g.left ? `목표까지 ${g.left}회. 남은 ${g.weeksLeft}주 동안 주 ${g.perWeekNeeded}회면 채워요. 주 ${g.perWeek}회를 지키면 ${md(g.until)}까지 ${g.projected}회, 약 ${g.projectedMin}분이에요.` : '세션 목표를 채웠어요.'}</p>
+    <div class="card"><div class="cal">${['월', '화', '수', '목', '금', '토', '일'].map(h => `<span class="h">${h}</span>`).join('')}${cells}</div></div>
+    ${bars}
+    <div class="card"><h2>세션 ${c.sessions.length}회 · ${c.minutes}분</h2>${sess || '<p class="meta">아직 없어요.</p>'}</div>
+    ${checks}${notes}${muse}`;
   if (pasted) drawPaste();
 }
 function drawPaste() {
@@ -402,38 +303,41 @@ function drawPaste() {
   const after = compile({ ...B, sessions: [...B.sessions, s] }, s.date > T ? s.date : T);
   const touched = [...new Set([...Object.keys(s.reviews), ...s.mistakes.map(m => m.pattern)].map(after.idOf))];
   const fx = touched.map(id => {
-    const p = after.patterns.find(x => x.id === id), r = s.reviews[id] || Object.entries(s.reviews).find(([k]) => after.idOf(k) === id)?.[1];
-    const mis = s.mistakes.filter(m => after.idOf(m.pattern) === id).length, isNew = !C.known.includes(id);
-    return `<li><b>${esc(id)}</b> ${r ? `복습 ${r}` : ''}${mis ? ` 실수 ${mis}` : ''}${isNew ? ' · 새 패턴' : ''} → ${p.graduated ? '졸업' : `${p.stage}단계 · 다음 복습 ${md(p.next)}`}</li>`;
+    const p = after.patterns.find(x => x.id === id), r = Object.entries(s.reviews).find(([k]) => after.idOf(k) === id)?.[1];
+    const mis = s.mistakes.filter(m => after.idOf(m.pattern) === id).length;
+    return `<li><b>${esc(p.rule)}</b> ${r ? (r === 'O' ? '맞힘' : '틀림') : ''}${mis ? ` 실수 ${mis}` : ''}${C.known.includes(id) ? '' : ' · 새 패턴'} → ${p.graduated ? '익힘' : `다음 복습 ${md(p.next)}`}</li>`;
   }).join('');
   const json = JSON.stringify(raw, null, 2) + '\n';
   const name = file.split('/').pop(), dir = file.slice(0, -name.length - 1);
   const gh = `https://github.com/${C.cfg.repo}/new/${C.cfg.branch || 'main'}/${dir}?filename=${encodeURIComponent(name)}&value=${encodeURIComponent(json)}`;
   out.innerHTML = `<div style="margin-top:14px"><h2>${md(s.date)} · ${s.minutes}분${s.mode ? ` · ${MODE[s.mode] || esc(s.mode)}` : ''}</h2>
-    ${s.topic ? `<p>${esc(s.topic)}</p>` : ''}
-    ${fx ? `<ul class="fx">${fx}</ul>` : ''}
-    ${s.mistakes.length ? `<details><summary>새 실수 ${s.mistakes.length}개</summary><ul>${s.mistakes.map(m => `<li><s>${esc(m.wrong)}</s> → ${esc(m.right)}</li>`).join('')}</ul></details>` : ''}
+    ${s.topic ? `<p>${esc(s.topic)}</p>` : ''}${fx ? `<ul class="fx">${fx}</ul>` : ''}
     ${warn.length ? `<p class="meta">참고: ${warn.map(esc).join(' / ')}</p>` : ''}
-    <div class="row" style="margin-top:10px"><a class="btn pri" href="${esc(gh)}" target="_blank" rel="noopener">깃허브에 저장</a><button class="btn" type="button" id="logCopy">JSON 복사</button></div>
-    <p class="meta">파일 이름 ${esc(file)} · 깃허브에서 Commit changes를 누르면 1~2분 뒤 이 페이지에 반영돼요.</p></div>`;
+    <div class="row"><a class="btn pri" href="${esc(gh)}" target="_blank" rel="noopener">깃허브에 저장</a><button class="btn" type="button" id="logCopy">JSON 복사</button></div>
+    <p class="meta">파일 이름 ${esc(file)} · 깃허브에서 Commit changes를 누르면 1~2분 뒤 반영돼요.</p></div>`;
   $('logCopy').onclick = () => copy(json, 'JSON을 복사했어요');
 }
 
 /* ── 화면 전환·이벤트 ── */
 function route() {
-  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'today';
+  const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : OLD[h] || 'today';
   VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
   document.querySelectorAll('#tabs a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+function setHide(v) {
+  ui.hide = v; saveUi();
+  document.body.classList.toggle('hide-en', v);
+  document.querySelectorAll('.it.open').forEach(x => x.classList.remove('open'));
+  document.querySelectorAll('[data-hide]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hide === String(v))));
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button,a');
   if (!t) return;
   if (t.dataset.say) say(t.dataset.say);
+  else if (t.classList.contains('peek')) t.closest('.it').classList.add('open');
+  else if (t.dataset.hide) setHide(t.dataset.hide === 'true');
   else if (t.dataset.rate) { ui.rate = +t.dataset.rate; saveUi(); document.querySelectorAll('[data-rate]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.rate === ui.rate))); }
-  else if (t.dataset.deck) { ui.deck = t.dataset.deck; saveUi(); pi = 0; shown = false; drawPractice(); }
-  else if (t.id === 'flShow') { shown = true; drawFlash(); }
-  else if (t.id === 'flNext' || t.id === 'flPrev') { const n = deck().length; pi = (pi + (t.id === 'flNext' ? 1 : n - 1)) % Math.max(n, 1); shown = false; drawFlash(); }
-  else if (t.dataset.copy === 'brief') copy(makeBrief(C, T, nextFile(B, T)), '브리프를 복사했어요. 뮤즈에게 붙여넣어요');
+  else if (t.dataset.copy === 'brief') copy(makeBrief(C, T, nextFile(B, T)), '브리프를 복사했어요');
   else if (t.dataset.copy === 'ask') copy(ASK, '복사했어요. 뮤즈에게 보내요');
   else if (t.id === 'logCheck') { pasted = $('logIn').value; drawPaste(); }
 });
@@ -441,6 +345,7 @@ window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); })
 
 async function boot() {
   route();
+  document.body.classList.toggle('hide-en', !!ui.hide);
   try {
     const r = await fetch('data/bundle.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
@@ -451,7 +356,7 @@ async function boot() {
   }
   C = compile(B, T);
   $('chip').textContent = `이번 주 ${C.weekCount}/${C.goal.perWeek}`;
-  drawToday(); drawPractice(); drawLog(); drawMuse();
+  drawToday(); drawNote(); drawLog();
 }
 boot();
 </script>

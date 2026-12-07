@@ -1,15 +1,16 @@
 [
   {
     "date": "2026-12-07",
+    "source": "OECD 한국 성장률 상향 기사",
     "expressions": [
-      { "term": "on the back of", "meaning": "~에 힘입어, ~을 바탕으로" },
-      { "term": "last through", "meaning": "~까지 계속 이어지다" },
-      { "term": "try one's hand at something", "meaning": "~을 시도해 보다" }
+      { "term": "on the back of", "meaning": "~에 힘입어", "en": "Korea's economy is growing **on the back of** strong chip exports.", "ko": "반도체 수출 호조에 힘입어 한국 경제가 성장하고 있어." },
+      { "term": "last through", "meaning": "~까지 이어지다", "en": "The warm weather may **last through** the spring.", "ko": "따뜻한 날씨가 봄까지 이어질지도 몰라." },
+      { "term": "try one's hand at", "meaning": "~을 시도해 보다", "en": "This week, I'm gonna **try my hand at** speaking without looking at the screen.", "ko": "이번 주엔 화면을 안 보고 말하기를 시도해 볼 거야." }
     ],
-    "question": "What do you love doing in your free time, and how are you going to practice it this week?",
-    "passage": {
-      "title": "OECD 한국 성장률 상향 외",
-      "body": "Korea's economy is going to **grow** faster this year, on the back of strong chip **exports**.\nThe warm weather may **last** through the spring, so my daughter **needs** a lighter jacket.\nLeading up to Christmas, I love **practicing** English by reading short articles **aloud**.\nThis week, I'm going to try my hand at **speaking** without looking at the screen.\nIt really **needs** regular practice, not one long lesson.\nI love **learning** new words by repeating them slowly and **clearly**."
+    "question": {
+      "en": "What do you love doing in your free time, and how are you going to practice it this week?",
+      "ko": "여가 시간에 뭘 하는 걸 좋아해? 이번 주엔 그걸 어떻게 연습할 거야?",
+      "hint": "love 뒤에 -ing, going to 뒤에 동사원형"
     }
   }
 ]

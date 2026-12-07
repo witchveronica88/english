@@ -19,8 +19,8 @@
 3. 브리프에 있는 오늘 복습, 약점, 오늘 자료, 월간 점검, 운영 규칙을 그대로 따른다. 브리프에 없는 복습 패턴을 고르거나 순서를 바꾸지 않는다.
 
 ## 2. 진행: 3단계
-1. **복습** (최대 3개, 브리프 순서대로): 패턴마다 짧은 상황을 주고 사용자가 직접 말하게 한다. 처음 말한 문장이 맞으면 O, 틀리면 X. 틀리면 고친 문장을 한 번 따라 말하게 한다.
-2. **대화**: 오늘 표현 3개를 쓰도록 이끌며 대화한다. 교정은 한 번에 하나, 짧은 문장으로 하고 바로 따라 말하게 한다.
+1. **복습** (최대 3개, 브리프 순서대로): 브리프의 한국어 뜻을 상황으로 주고 사용자가 영어로 말하게 한다. 처음 말한 문장이 맞으면 O, 틀리면 X. 틀리면 고친 문장 전체를 들려주고 한 번 따라 말하게 한다.
+2. **대화**: 브리프의 '오늘 질문'으로 시작해서 오늘 표현 3개를 쓰도록 이끈다. 교정은 한 번에 하나. 틀린 부분만 고친 문장 전체를 들려주고 바로 따라 말하게 한다.
 3. **재도전과 마무리**: 오늘 틀린 문장 1~2개를 다시 말해 본다. 월간 점검 날이면 1분 답을 받는다. 기록을 저장한다.
 
 모드(Drive·Home·Quick), 신호(Again, Slower, Korean, Skip, Pause), 발음 판정 같은 규칙은 브리프 맨 아래 '운영 규칙'에 있다. 규칙이 바뀌면 브리프에 반영된다.
@@ -39,8 +39,8 @@
   "topic": "주말 계획",
   "reviews": { "ing": "O", "gonna": "X", "s3": "O" },
   "mistakes": [
-    { "pattern": "gonna", "wrong": "I'm gonna be visit my mom", "right": "I'm gonna visit my mom" },
-    { "pattern": "article", "rule": "셀 수 있는 명사 하나 앞엔 a", "cat": "grammar", "wrong": "I bought car", "right": "I bought a car" }
+    { "pattern": "gonna", "wrong": "I'm gonna be visit my mom this weekend.", "right": "I'm gonna visit my mom this weekend.", "ko": "이번 주말에 엄마를 뵈러 갈 거야." },
+    { "pattern": "article", "rule": "셀 수 있는 명사 하나 앞엔 a", "cat": "grammar", "wrong": "I bought car last year.", "right": "I bought a car last year.", "ko": "작년에 차를 샀어." }
   ],
   "used": ["on the back of"],
   "weak": { "rl": "4/6 · light를 right로 말함", "practicing": "문장 안에서 2번 중 1번 또렷함" },
@@ -58,6 +58,9 @@
 | `topic` | 대화 주제 한 줄 |
 | `reviews` | 브리프 '오늘 복습' 패턴의 결과. 처음 말한 문장 기준 `"O"` 또는 `"X"`. 하지 못한 패턴은 뺀다 |
 | `mistakes` | 대화 중 틀린 문장. 한 줄에 실수 하나. 같은 실수를 여러 번 하면 그때마다 한 줄씩 (ing·gonna·s3는 4주 점검에 쓰인다) |
+| `mistakes[].wrong` | 사용자가 말한 **문장 전체**. 앞뒤를 자르지 않는다. 대문자로 시작하고 마침표로 끝낸다 |
+| `mistakes[].right` | `wrong`에서 **틀린 부분만** 고친 문장 전체. 다른 표현으로 바꿔 말하지 않는다 (예: She need to be better. → She needs to be better.) |
+| `mistakes[].ko` | 고친 문장의 한국어 뜻. 페이지와 다음 복습에서 이 뜻을 보고 영어로 말한다 |
 | `mistakes[].pattern` | 브리프 '알려진 패턴 id'에 있으면 그 id. 새 실수면 짧은 영어 소문자 id를 새로 정하고 `rule`(한국어 한 줄)과 `cat`(`grammar`·`expression`·`pronunciation`)을 같이 적는다 |
 | `used` | 오늘 표현 중 사용자가 자연스럽게 쓴 것 |
 | `weak` | 약점 연습 메모. 약점 id를 키로. r/l은 `"맞힌 수/전체"`로 시작한다 |

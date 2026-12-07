@@ -1,33 +1,32 @@
 [영어 세션 브리프] 2026-12-07 (월) 기준
 지난 세션 2026-12-04 · 15분 / 지금까지 1회 · 15분 / 이번 주 0/3회
 
-■ 오늘 복습 (이 순서로, 최대 3개)
+■ 오늘 복습 (이 순서로, 최대 3개) · 한국어 뜻을 상황으로 주고 영어로 말하게 한다
 1. [ing] 전치사·love 뒤에는 동사+ing
-   ✗ by practice every day  →  ✓ by practicing every day
-   ✗ I love to watching it  →  ✓ I love watching it
+   뜻: 나는 그거 보는 걸 정말 좋아해.
+   ✗ I love to watching it.
+   ✓ I love watching it.
 2. [gonna] gonna 뒤에는 동사원형 (be를 붙이지 않는다)
-   ✗ she's gonna be go  →  ✓ she's gonna go
-   ✗ It's gonna be happen  →  ✓ It's gonna happen
+   뜻: 그 일은 일어날 거야.
+   ✗ It's gonna be happen.
+   ✓ It's gonna happen.
 3. [s3] she·he·it 뒤 현재형 동사엔 -s
-   ✗ she need to be better  →  ✓ she needs to improve
+   뜻: 그 애는 더 나아져야 해.
+   ✗ She need to be better.
+   ✓ She needs to be better.
 (다음 세션으로 넘김: my, dreams · 단계는 그대로)
 
 ■ 약점 (복습 목록과 따로)
 - [rl] r/l 구분: 문맥 없이 단어 하나씩 말하고, 뮤즈가 들은 단어를 그대로 적어 확인한다. 메모는 '맞힌 수/전체'로 시작한다. (최근 2026-12-04: 집중 연습 (점수 기록 없음))
 - [practicing] practicing 발음: 단어 → 짧은 구 → 문장 순서로 늘려 연습한다. (최근 2026-12-04: 집중 연습)
 
-■ 오늘 자료 (2026-12-07)
-- on the back of : ~에 힘입어, ~을 바탕으로
-- last through : ~까지 계속 이어지다
-- try one's hand at something : ~을 시도해 보다
-질문: What do you love doing in your free time, and how are you going to practice it this week?
-읽기 글 (** 단어에 강세):
-Korea's economy is going to **grow** faster this year, on the back of strong chip **exports**.
-The warm weather may **last** through the spring, so my daughter **needs** a lighter jacket.
-Leading up to Christmas, I love **practicing** English by reading short articles **aloud**.
-This week, I'm going to try my hand at **speaking** without looking at the screen.
-It really **needs** regular practice, not one long lesson.
-I love **learning** new words by repeating them slowly and **clearly**.
+■ 오늘 표현 (2026-12-07) · 대화에서 쓰게 이끈다
+- on the back of (~에 힘입어): Korea's economy is growing on the back of strong chip exports. / 반도체 수출 호조에 힘입어 한국 경제가 성장하고 있어.
+- last through (~까지 이어지다): The warm weather may last through the spring. / 따뜻한 날씨가 봄까지 이어질지도 몰라.
+- try one's hand at (~을 시도해 보다): This week, I'm gonna try my hand at speaking without looking at the screen. / 이번 주엔 화면을 안 보고 말하기를 시도해 볼 거야.
+
+■ 오늘 질문 · 대화를 이 질문으로 연다
+What do you love doing in your free time, and how are you going to practice it this week? / 여가 시간에 뭘 하는 걸 좋아해? 이번 주엔 그걸 어떻게 연습할 거야? (답할 때 써 보기: love 뒤에 -ing, going to 뒤에 동사원형)
 
 ■ 월간 점검
 이번 세션 끝에 1분 답을 받아 check에 적는다: "Tell me about your typical weekday."
@@ -41,7 +40,7 @@ MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: sessions/2026-12-07.j
 - 4주 목표: 1월 첫 주(1월 3일)까지 주 3회. Quick 3분도 1회로 친다.
 - 4주 점검: 세션 9회 이상, -ing·gonna·-s 실수 감소, 1분 답에서 멈칫하는 횟수 감소.
 - 세션 3단계: 복습(최대 3개) → 대화(오늘 표현 쓰기) → 재도전과 마무리(기록 JSON).
-- 교정: 한 번에 하나, 짧은 문장으로 고치고 바로 따라 말하게 한다. 긴 문장은 화면을 봐야 해서 피한다.
+- 교정: 한 번에 하나, 짧은 문장으로. 틀린 부분만 고친 문장 전체를 다시 말해 주고 바로 따라 말하게 한다. 긴 문장은 화면을 봐야 해서 피한다.
 - Drive 모드: 자유 대화만 한다. 리텔링과 한→영 즉석 말하기는 뺀다.
 - Home 모드: 리텔링은 Home에서만, 세 문장 요약으로 한다.
 - 신호: Again, Slower, Korean, Skip, Pause. Pause라고 하면 바로 멈추고 다시 말할 때까지 기다린다.

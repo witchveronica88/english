@@ -20,6 +20,9 @@ const key = v => str(v).toLowerCase();
 const num = v => (v === '' || v == null || isNaN(+v) ? null : +v);
 const FILL = /\b(?:u+m+|u+h+|e+r+m*|h+m+)\b/gi;
 
+// 화면·브리프용 문장: 첫 글자 대문자, 끝에 마침표 (조각처럼 보이지 않게)
+export const sentence = v => { const t = str(v).replace(/\*\*/g, ''); if (!t) return t; const u = t[0].toUpperCase() + t.slice(1); return /[.?!…"')]$/.test(u) ? u : u + '.'; };
+
 // 뮤즈가 준 글에서 JSON 기록만 꺼낸다 (```json 울타리, 앞뒤 말, 끝 쉼표, 둥근 따옴표 허용)
 export function parseLoose(text) {
   const t = String(text || '');
@@ -53,7 +56,9 @@ export function checkSession(raw, file = '') {
   if (raw.mistakes != null && !Array.isArray(raw.mistakes)) err.push('mistakes는 [ ] 목록이에요');
   (Array.isArray(raw.mistakes) ? raw.mistakes : []).forEach((m, i) => {
     if (!m || !str(m.pattern) || !str(m.wrong) || !str(m.right)) { err.push(`mistakes ${i + 1}번째에 pattern·wrong·right가 다 있어야 해요`); return; }
-    s.mistakes.push({ pattern: key(m.pattern), wrong: str(m.wrong), right: str(m.right), rule: str(m.rule), cat: key(m.cat) });
+    s.mistakes.push({ pattern: key(m.pattern), wrong: str(m.wrong), right: str(m.right), ko: str(m.ko), rule: str(m.rule), cat: key(m.cat) });
+    if (/^[a-z]/.test(str(m.wrong)) && !/^i\b/.test(str(m.wrong))) warn.push(`mistakes ${i + 1}번째 wrong이 소문자로 시작해요. 문장 처음부터 끝까지 적어요`);
+    if (!str(m.ko)) warn.push(`mistakes ${i + 1}번째에 ko(한국어 뜻)가 없어요`);
   });
   s.used = (Array.isArray(raw.used) ? raw.used : []).map(str).filter(Boolean);
   if (raw.weak && typeof raw.weak === 'object') for (const [k, v] of Object.entries(raw.weak)) if (str(v)) s.weak[key(k)] = str(v);
@@ -92,7 +97,8 @@ export function compile(b, today) {
     }
     for (const m of s.mistakes || []) {
       const p = get(m.pattern, m); p.first ||= s.date; p.last = s.date; p.count++;
-      if (!p.examples.some(e => e.wrong === m.wrong)) p.examples.push({ wrong: m.wrong, right: m.right, date: s.date });
+      const ex = p.examples.find(e => e.wrong === m.wrong);
+      if (!ex) p.examples.push({ wrong: m.wrong, right: m.right, ko: m.ko, date: s.date }); else if (!ex.ko && m.ko) ex.ko = m.ko;
       p.stage = 0; p.graduated = false; p.next = addDays(s.date, IV[0]);
       p.history.push({ date: s.date, r: 'mistake' });
     }
@@ -149,14 +155,33 @@ export function compile(b, today) {
     return { date: s.date, note, score: f ? [+f[1], +f[2]] : null };
   }) }));
 
-  const mats = (b.materials || []).slice().sort((x, y) => (x.date < y.date ? -1 : 1));
+  const mats = (b.materials || []).map(normMat).sort((x, y) => (x.date < y.date ? -1 : 1));
   const material = mats.filter(m => m.date <= today).pop() || mats[0] || null;
+  const due = dueAll.slice(0, cap);
+
+  // 오늘 말할 문장: 복습(틀렸던 문장) → 새 표현 예문 → 오늘 질문
+  const items = [
+    ...due.map(p => { const e = p.examples.at(-1) || {}; return { kind: 'review', id: p.id, label: p.rule, ko: e.ko || '', en: e.right || '', wrong: e.wrong || '' }; }),
+    ...(material?.expressions || []).map(e => ({ kind: 'expr', label: `${e.term} · ${e.meaning}`, ko: e.ko, en: e.en || e.term })),
+    ...(material?.question?.en ? [{ kind: 'q', label: material.question.hint ? `답할 때 써 보기: ${material.question.hint}` : '', ko: material.question.ko, en: material.question.en }] : []),
+  ];
 
   return {
     today, cfg, idOf, known: [...P.keys()],
-    patterns: seen, active, grads, dueAll, due: dueAll.slice(0, cap), later: dueAll.slice(cap), upcoming,
+    patterns: seen, active, grads, dueAll, due, later: dueAll.slice(cap), upcoming, items,
     sessions: me, minutes, avgMin, week, weekCount, goal, weeks, checks, checkDue, weak, material,
+    materials: mats.filter(m => m.date <= today).reverse(),
     notes: (b.notes || []).slice().sort((x, y) => (x.date < y.date ? 1 : -1)), problems: b.problems || [],
+  };
+}
+
+// 자료 형식 맞추기 (질문이 글자 하나였던 옛 형식도 읽는다)
+function normMat(m) {
+  const q = m.question;
+  return {
+    date: m.date, source: m.source || m.passage?.source || '',
+    expressions: (m.expressions || []).map(e => ({ term: str(e.term), meaning: str(e.meaning), en: str(e.en), ko: str(e.ko) })),
+    question: typeof q === 'string' ? { en: q, ko: '', hint: '' } : q ? { en: str(q.en), ko: str(q.ko), hint: str(q.hint) } : null,
   };
 }
 
@@ -173,20 +198,21 @@ export function makeBrief(c, today, file) {
   const L = [], cfg = c.cfg, last = c.sessions.at(-1), m = c.material;
   L.push(`[영어 세션 브리프] ${today} (${wd(today)}) 기준`);
   L.push(last ? `지난 세션 ${last.date} · ${last.minutes}분 / 지금까지 ${c.sessions.length}회 · ${c.minutes}분 / 이번 주 ${c.weekCount}/${c.goal.perWeek}회` : '아직 세션 기록 없음');
-  L.push('', `■ 오늘 복습 (이 순서로, 최대 ${cfg.reviewCap || 3}개)`);
+  L.push('', `■ 오늘 복습 (이 순서로, 최대 ${cfg.reviewCap || 3}개) · 한국어 뜻을 상황으로 주고 영어로 말하게 한다`);
   if (!c.due.length) L.push(`- 없음${c.upcoming[0] ? ` (다음 복습 ${c.upcoming[0].next}: ${c.upcoming[0].id})` : ''}`);
   c.due.forEach((p, i) => {
+    const e = p.examples.at(-1) || {};
     L.push(`${i + 1}. [${p.id}] ${p.rule}`);
-    p.examples.slice(-2).forEach(e => L.push(`   ✗ ${e.wrong}  →  ✓ ${e.right}`));
+    if (e.ko) L.push(`   뜻: ${e.ko}`);
+    if (e.wrong) L.push(`   ✗ ${sentence(e.wrong)}`, `   ✓ ${sentence(e.right)}`);
   });
   if (c.later.length) L.push(`(다음 세션으로 넘김: ${c.later.map(p => p.id).join(', ')} · 단계는 그대로)`);
   L.push('', '■ 약점 (복습 목록과 따로)');
   c.weak.forEach(w => { const l = w.log.at(-1); L.push(`- [${w.id}] ${w.label}: ${w.how}${l ? ` (최근 ${l.date}: ${l.note})` : ''}`); });
   if (m) {
-    L.push('', `■ 오늘 자료 (${m.date})`);
-    (m.expressions || []).forEach(e => L.push(`- ${e.term} : ${e.meaning}`));
-    if (m.question) L.push(`질문: ${m.question}`);
-    if (m.passage) L.push('읽기 글 (** 단어에 강세):', m.passage.body);
+    L.push('', `■ 오늘 표현 (${m.date}) · 대화에서 쓰게 이끈다`);
+    m.expressions.forEach(e => L.push(`- ${e.term} (${e.meaning})${e.en ? `: ${sentence(e.en)}` : ''}${e.ko ? ` / ${e.ko}` : ''}`));
+    if (m.question?.en) L.push('', '■ 오늘 질문 · 대화를 이 질문으로 연다', `${m.question.en}${m.question.ko ? ` / ${m.question.ko}` : ''}${m.question.hint ? ` (답할 때 써 보기: ${m.question.hint})` : ''}`);
   }
   L.push('', '■ 월간 점검');
   const lc = c.checks.at(-1);
