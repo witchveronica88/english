@@ -245,13 +245,13 @@ export function makeBrief(c, today, file) {
   const L = [], cfg = c.cfg, last = c.sessions.at(-1), m = c.material;
   L.push(`[${cfg.briefTitle || '영어 세션 브리프'}] ${today} (${wd(today)}) 기준`);
   L.push(last ? `지난 세션 ${last.date} · ${last.minutes}분 / 지금까지 ${c.sessions.length}회 · ${c.minutes}분 / 이번 주 ${c.weekCount}${c.goal ? `/${c.goal.perWeek}` : ''}회${cfg.kid ? ` / 먼저 하자고 한 날 ${c.asked}회` : ''}` : '아직 세션 기록 없음');
-  L.push('', `■ 오늘 복습 (이 순서로, 최대 ${cfg.reviewCap || 3}개) · 하나씩: '뜻'을 한국어로 읽어 주고 영어로 말하게 한다. 규칙을 먼저 설명하지 않는다`);
+  L.push('', `■ 오늘 복습 (이 순서로, 최대 ${cfg.reviewCap || 3}개) · ${cfg.kid ? "하나씩: '뜻'을 한국어로 읽어 주고 영어로 말하게 한다" : "하나씩: ✓ 문장을 말하게 되는 짧은 영어 상황이나 질문을 준다. '뜻'은 참고만 하고 한국어로 읽어 주지 않는다"}. 규칙을 먼저 설명하지 않는다`);
   L.push('판정은 문장을 똑같이 외웠는지가 아니라 그 규칙을 맞게 썼는지로 한다.');
   if (!c.due.length) L.push(`- 없음${c.upcoming[0] ? ` (다음 복습 ${c.upcoming[0].next}: ${c.upcoming[0].id})` : ''}`);
   c.due.forEach((p, i) => {
     const e = p.pick || {};
     L.push(`${i + 1}. [${p.id}] ${p.rule}`);
-    if (e.ko) L.push(`   뜻: ${e.ko}`);
+    if (e.ko) L.push(`   뜻${cfg.kid ? '' : '(참고)'}: ${e.ko}`);
     L.push(`   ✓ ${sentence(e.en)}`);
     if (e.wrong) L.push(`   (전에 이렇게 틀림: ${sentence(e.wrong)})`);
   });

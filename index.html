@@ -166,7 +166,7 @@ const SAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5
 const sayBtn = t => `<button class="say" type="button" data-say="${esc(sentence(t))}" aria-label="듣기">${SAY}</button>`;
 const MODE = { drive: '운전', home: '집', quick: '퀵 3분' };
 const VIEWS = ['today', 'note', 'log'], OLD = { practice: 'note', muse: 'log' };
-const ASK = 'witchveronica88/english 저장소의 MUSE.md를 읽고, 영어 회화 세션은 앞으로 이 안내대로 해 줘.';
+const ASK = 'witchveronica88/english 저장소의 MUSE.md를 읽고, 이 채팅에서 하는 통화는 모두 영어 세션으로 이 안내대로 해 줘.';
 const ask = () => C?.cfg?.ask || ASK;
 const qd = new URLSearchParams(location.search).get('today');
 const today = () => /^\d{4}-\d{2}-\d{2}$/.test(qd || '') ? qd : localToday();
@@ -320,7 +320,7 @@ function drawLog() {
   const muse = `<div class="card"><h2>뮤즈 연결</h2>
     <p class="meta">뮤즈는 세션마다 ${esc((cfg.guide || 'MUSE.md').replace(/MUSE\.md$/, 'brief.txt'))}를 읽고, 끝나면 기록을 저장해요. Claude는 매일 아침 5시 43분에 기록을 정리하고 오늘 문장을 만들어요.</p>
     <div class="tags"><span class="tag${last ? ' o' : ''}">최근 기록 ${last ? short(last.date) : '없음'}</span><span class="tag${m && m.date === T ? ' o' : ''}">${m && m.date === T ? '오늘 자료 준비됨' : `최근 자료 ${m ? short(m.date) : '없음'}`}</span></div>
-    <details><summary>처음 한 번: 뮤즈에게 할 말</summary><p class="note">${esc(ask())}</p><div class="row"><button class="btn" type="button" data-copy="ask">이 말 복사</button><a class="btn" href="https://github.com/${esc(cfg.repo)}/blob/${esc(cfg.branch || 'main')}/${esc(cfg.guide || 'MUSE.md')}" target="_blank" rel="noopener">MUSE.md 보기</a></div></details>
+    <details><summary>뮤즈에게 할 말 (처음 한 번, 안내가 바뀌었을 때)</summary><p class="note">${esc(ask())}</p><div class="row"><button class="btn" type="button" data-copy="ask">이 말 복사</button><a class="btn" href="https://github.com/${esc(cfg.repo)}/blob/${esc(cfg.branch || 'main')}/${esc(cfg.guide || 'MUSE.md')}" target="_blank" rel="noopener">MUSE.md 보기</a></div></details>
     <details><summary>오늘 브리프 (뮤즈가 읽는 글)</summary><div class="row"><button class="btn" type="button" data-copy="brief">브리프 복사</button><a class="btn" href="brief.txt" target="_blank" rel="noopener">열어 보기</a></div><pre>${esc(makeBrief(c, T, nextFile(B, T)))}</pre></details>
     <details${pasted ? ' open' : ''}><summary>뮤즈가 저장을 못 했을 때</summary><p class="meta">뮤즈가 보여 준 JSON을 그대로 붙여넣어요. 앞뒤 말이 섞여 있어도 괜찮아요.</p>
       <label class="meta" for="logIn">세션 기록</label><textarea id="logIn" spellcheck="false" placeholder='{ "date": "${T}", "minutes": 15, ... }'>${esc(pasted || '')}</textarea>
