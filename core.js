@@ -192,10 +192,10 @@ export function compile(b, today) {
 
   // 다듬은 말: 세션에서 한 말(said)을 Claude가 다듬은 것(better)과 그 뜻(ko). 최근 날짜부터. 아직 다듬지 않은 세션은 waiting.
   const rewrites = (b.rewrites || []).map(r => ({ date: str(r.date), files: (r.files || []).map(str),
-    items: (r.items || []).map(x => ({ q: str(x.q), said: str(x.said), better: str(x.better), ko: str(x.ko), why: str(x.why), key: !!x.key })).filter(x => x.better) }))
+    items: (r.items || []).map(x => ({ better: str(x.better), ko: str(x.ko), why: str(x.why), key: !!x.key })).filter(x => x.better) }))
     .filter(r => DATE.test(r.date) && r.date <= today && r.items.length).sort((x, y) => (x.date < y.date ? 1 : -1));
   const covered = new Set(rewrites.flatMap(r => r.files));
-  const waiting = me.filter(s => s.said.length && !covered.has(s.file));
+  const waiting = me.filter(s => (s.said?.length || s.saidN) && !covered.has(s.file)); // 페이지 묶음에는 한 말 글 없이 개수(saidN)만 있다
   const due = dueAll.slice(0, cap);
 
   // 복습 문장 고르기: 실수 직후 첫 복습은 내가 틀렸던 문장, 그다음부터는 같은 규칙의 다른 문장(연습 문장·다른 내 문장)을 돌아가며.

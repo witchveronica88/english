@@ -90,6 +90,7 @@ del{color:var(--red);text-decoration-thickness:2px}
 .back{transform:rotateY(180deg);background:var(--penbg);border-color:transparent}
 .cue{font-size:14px;line-height:1.4;color:var(--pen);background:var(--penbg);border-radius:8px;padding:3px 10px}
 .cue b{font:600 15px/1.4 "IBM Plex Serif",serif}
+.ask{font:italic 400 17px/1.5 "IBM Plex Serif",serif;color:var(--mute)}
 .face .ko{font-size:22px;line-height:1.55;font-weight:600;word-break:keep-all}
 .face .ko.l{font-size:19px}
 .face .ko.xl{font-size:17px;font-weight:400}
@@ -212,14 +213,15 @@ function diff(a, b) {
 // 표시용 문장: 첫 글자 대문자, 끝에 마침표 (**표현** 굵게 표시는 남긴다)
 function whole(v) { const t = String(v ?? '').trim(); if (!t) return t; const u = t[0].toUpperCase() + t.slice(1); return /[.?!…"')]$/.test(u.replace(/\*+$/, '')) ? u : u + '.'; }
 const same = s => sentence(s).toLowerCase();
+const saidN = s => s.said?.length || s.saidN || 0; // 페이지 묶음에는 한 말(said) 글 없이 개수만 온다
 const problemsBox = () => C.problems.length ? `<details class="warn"><summary>읽지 못한 기록 파일 ${C.problems.length}개</summary>${C.problems.map(p => `<p><b>${esc(p.file)}</b> · ${esc(p.err.join(' / '))}</p>`).join('')}</details>` : '';
 
-/* ── 카드 한 장: 앞은 한국어 뜻(새 표현·오늘 질문만 위에 작은 표), 뒤는 영어 문장과 배울 곳 한 줄.
-      탭하면 뒤집히고, 영어 쪽으로 뒤집을 때 소리도 낸다. 고친 문장은 고친 곳에 밑줄(틀렸던 문장은 내지 않는다). ── */
+/* ── 카드 한 장: 앞은 한국어 뜻(새 표현은 위에 작은 표, 예시 답은 위에 오늘 질문), 뒤는 영어 문장과 배울 곳 한 줄.
+      탭하면 뒤집힌다(소리는 듣기 버튼으로만). 고친 문장은 고친 곳에 밑줄(틀렸던 문장은 내지 않는다). ── */
 function cardHtml(it) {
   const d = it.wrong ? diff(sentence(it.wrong), sentence(it.en)) : null, n = sentence(it.en).length, k = it.ko.length;
   return `<button class="cardbtn" type="button"><span class="card3d">
-    <span class="face front">${it.cue ? `<span class="cue">${it.cue}</span>` : ''}<span class="ko${k > 90 ? ' xl' : k > 36 ? ' l' : ''}">${esc(it.ko)}</span>${FLIP}</span>
+    <span class="face front">${it.cue ? `<span class="cue">${it.cue}</span>` : ''}${it.ask ? `<span class="ask" lang="en">${esc(it.ask)}</span>` : ''}<span class="ko${k > 90 ? ' xl' : k > 36 ? ' l' : ''}">${esc(it.ko)}</span>${FLIP}</span>
     <span class="face back" aria-hidden="true"><span class="en${n > 150 ? ' xl' : n > 60 ? ' l' : ''}" lang="en">${d ? d.r : bold(whole(it.en))}</span>${it.why ? `<span class="why">${esc(it.why)}</span>` : ''}</span>
   </span></button>`;
 }
@@ -227,9 +229,13 @@ const nav = (k, off = false) => `<button class="nav${k > 0 ? ' next' : ''}" type
 const sayBtns = en => { const s = esc(sentence(en)); return `<button class="sb" type="button" data-say="${s}" aria-label="듣기">${SAY}</button><button class="sb" type="button" data-say="${s}" data-slow>천천히</button>`; };
 
 /* ── 카드 묶음 ── */
+// 보던 자리: 같은 날 같은 묶음이면 다시 그리거나 페이지를 다시 열어도 그 카드부터
+const POS = 'en.deck';
+const savedPos = () => { try { return JSON.parse(localStorage.getItem(POS)) || {}; } catch { return {}; } };
+const savePos = () => { try { localStorage.setItem(POS, JSON.stringify(Object.fromEntries(Object.entries(D).map(([k, d]) => [k, { day: T, sig: d.sig, i: d.i }])))); } catch {} };
 function setDeck(name, cards, empty) {
-  const sig = cards.map(c => c.en).join('|'), old = D[name];
-  D[name] = { cards, empty, sig, i: old && old.sig === sig ? old.i : 0, at: null }; // 같은 묶음이면 보던 자리 그대로
+  const sig = cards.map(c => c.en).join('|'), sp = savedPos()[name], old = D[name] || (sp?.day === T ? sp : null);
+  D[name] = { cards, empty, sig, i: old && old.sig === sig ? Math.min(old.i, cards.length) : 0, at: null };
   drawDeck(name);
 }
 // 진행 막대: 넘길 때는 앞 자리에서 새 자리로 움직인다
@@ -251,15 +257,16 @@ function move(k) {
   const d = D[cur]; if (!d) return;
   const i = Math.max(0, Math.min(d.cards.length, d.i + k));
   if (i === d.i) return;
-  d.i = i; drawDeck(cur, k);
+  if ('speechSynthesis' in window) speechSynthesis.cancel(); // 앞 카드 소리가 다음 카드에 겹치지 않게
+  d.i = i; savePos(); drawDeck(cur, k);
   const el = $('deck-' + cur);
   (el.querySelector(`[data-nav="${k}"]:not(:disabled)`) || el.querySelector('[data-again]') || el.querySelector('.cardbtn'))?.focus({ preventScroll: true });
 }
+// 뒤집기만 한다. 소리는 듣기·천천히 버튼을 누를 때만 난다.
 function flip(btn) {
   const on = btn.classList.toggle('flip');
   btn.querySelector('.front').setAttribute('aria-hidden', String(on));
   btn.querySelector('.back').setAttribute('aria-hidden', String(!on));
-  if (on) { const d = D[cur]; say(sentence(d.cards[d.i].en)); }
 }
 
 /* ── 카드 고르기 ── */
@@ -281,15 +288,16 @@ function mix(list, seed) {
 const turn = (list, k, day) => { k = Math.min(k, list.length); if (k <= 0) return []; const s0 = (day * k) % list.length; return Array.from({ length: k }, (_, j) => list[(s0 + j) % list.length]); };
 const byDate = (x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0);
 
-// 카드 재료. 새로 배우는 표현과 오늘 질문은 앞면 위에 표(cue)를 달고, 복습 때는 표 없이 뒷면에 배울 곳으로.
+// 카드 재료. 새로 배우는 표현은 앞면 위에 표(cue)를 달고, 복습 때는 표 없이 뒷면에 배울 곳으로.
 const termCue = e => `<b lang="en">${esc(e.term)}</b> ${esc(e.meaning)}`;
 const exprCards = (m, isNew) => (m?.expressions || []).flatMap(e => [[e.en || e.term, e.ko], [e.en2, e.ko2]].filter(([en]) => en)
   .map(([en, ko]) => ({ ko, en, date: m.date, ...(isNew ? { cue: termCue(e) } : { why: `${e.term} · ${e.meaning}` }) })));
-const qCards = (m, isNew) => { const q = m?.question; return [...(isNew && q?.en ? [{ cue: '오늘 질문', ko: q.ko, en: q.en }] : []), ...(q?.answer?.en ? [{ ...(isNew ? { cue: '예시 답' } : {}), ko: q.answer.ko, en: q.answer.en, date: m.date }] : [])]; };
+// 오늘 질문은 예시 답 카드 앞면 위에 영어로 둔다: 질문을 읽고 → 한국어 뜻을 보고 답을 영어로 → 뒤집어 맞춰 보기
+const qCards = m => { const q = m?.question, a = q?.answer; return a?.en ? [{ ask: q.en ? sentence(q.en) : '', ko: a.ko, en: a.en, why: q.hint, date: m.date }] : []; };
 const rwCards = r => r.items.map(x => ({ ko: x.ko, en: x.better, why: x.why, key: x.key, date: r.date }));
 const pickCard = p => ({ ko: p.pick.ko, en: p.pick.en, wrong: p.pick.wrong, why: p.name });
 
-/* ── 오늘: 세션 전에는 복습할 문장 → 지난 세션 다듬은 말의 꼭 익힐 말 → 새 표현 → 오늘 질문·예시 답.
+/* ── 오늘: 세션 전에는 복습할 문장 → 지난 세션 다듬은 말의 꼭 익힐 말 → 새 표현 → 오늘 질문의 예시 답.
       세션 뒤에는 그날 배운 문장과 고친 문장. ── */
 function todayCards() {
   const c = C, m = c.material;
@@ -298,7 +306,7 @@ function todayCards() {
     if (cards.length) return cards;
   }
   const rw = c.rewrites[0] ? rwCards(c.rewrites[0]) : [], keys = rw.filter(x => x.key);
-  return deck([...c.due.map(pickCard), ...(keys.length ? keys : rw.slice(0, 5)), ...exprCards(m, true), ...qCards(m, true)], TODAY_CARDS);
+  return deck([...c.due.map(pickCard), ...(keys.length ? keys : rw.slice(0, 5)), ...exprCards(m, true), ...qCards(m)], TODAY_CARDS);
 }
 function drawToday() {
   const c = C, cards = todayCards(), min = c.todaySessions.reduce((a, s) => a + (s.minutes || 0), 0);
@@ -316,7 +324,7 @@ function reviewCards() {
   const isNew = it => it.date && day - dn(it.date) <= 7;
   const recent = fresh(mine.filter(isNew).sort(byDate).reverse(), seen);
   const older = fresh([...c.patterns.flatMap(p => p.drills.map(d => ({ ko: d.ko, en: d.en, why: p.name, date: '' }))), ...mine.filter(it => !isNew(it)),
-    ...c.materials.filter(mt => mt !== c.material).flatMap(mt => [...exprCards(mt, false), ...qCards(mt, false)])].sort(byDate), [...seen, ...recent.map(it => same(it.en))]);
+    ...c.materials.filter(mt => mt !== c.material).flatMap(mt => [...exprCards(mt, false), ...qCards(mt)])].sort(byDate), [...seen, ...recent.map(it => same(it.en))]);
   const room = REVIEW_CARDS - head.length;
   let kOld = Math.min(older.length, Math.max(room - RECENT, 0));
   const kNew = Math.min(recent.length, room - kOld);
@@ -350,14 +358,15 @@ function say(text, slow) {
 function drawLog() {
   const c = C, g = c.goal, focus = c.cfg.focus || [], cfg = c.cfg;
   const by = {}; c.sessions.forEach(s => { (by[s.date] ||= []).push(s); });
-  const from = g ? monday(g.start) : [monday(addDays(T, -28)), monday(c.start)].sort().pop();
-  const to = g ? addDays(monday(g.until), 6) : addDays(monday(T), 6);
+  const G = g && T <= g.until ? g : null; // 점검 기간 안이면 그 기간을, 끝났으면 최근 몇 주를 보인다(새 목표 전까지 달력이 멈추지 않게)
+  const from = G ? monday(G.start) : [monday(addDays(T, -28)), monday(c.start)].sort().pop();
+  const to = G ? addDays(monday(G.until), 6) : addDays(monday(T), 6);
   let cells = '';
   for (let d = from; d <= to; d = addDays(d, 1)) {
     const ss = by[d] || [], min = ss.reduce((a, s) => a + (s.minutes || 0), 0), day = +d.slice(8);
-    const dim = g ? d < g.start || d > g.until : d < c.start || d > T;
-    const cls = `cell${dim ? ' out' : ''}${ss.length ? ' on' : ''}${ss.some(s => s.askedFirst) ? ' ask' : ''}${d === T ? ' today' : ''}${g && d === g.until ? ' goal' : ''}`;
-    cells += `<div class="${cls}" title="${d}"><span>${d === from || day === 1 ? short(d) : day}</span><b>${ss.length ? `${min}분` : g && d === g.until ? '점검' : ''}</b></div>`;
+    const dim = G ? d < G.start || d > G.until : d < c.start || d > T;
+    const cls = `cell${dim ? ' out' : ''}${ss.length ? ' on' : ''}${ss.some(s => s.askedFirst) ? ' ask' : ''}${d === T ? ' today' : ''}${G && d === G.until ? ' goal' : ''}`;
+    cells += `<div class="${cls}" title="${d}"><span>${d === from || day === 1 ? short(d) : day}</span><b>${ss.length ? `${min}분` : G && d === G.until ? '점검' : ''}</b></div>`;
   }
   const maxPer = Math.max(1, ...c.weeks.map(w => w.per || 0));
   const bars = focus.length && c.weeks.filter(w => w.sessions).length > 1 ? `<div class="card"><h2>주별 집중 패턴 실수</h2><div class="bars">${c.weeks.map(w => `<div class="bar"><span>${short(w.from)}주</span><span class="t"><i style="width:${w.per == null ? 0 : Math.round(w.per / maxPer * 100)}%"></i></span><span class="v">${w.sessions ? `${w.n}회 · 세션당 ${w.per.toFixed(1)}` : '세션 없음'}</span></div>`).join('')}</div></div>` : '';
@@ -367,7 +376,7 @@ function drawLog() {
   const fold = (title, list) => list.length ? `<details><summary>${title} ${list.length}개</summary><ul class="fixes">${list.join('')}</ul></details>` : '';
   const one = s => { const rw = rwAt.get(s.file); return `<div class="sess"><h3>${md(s.date)} ${wd(s.date)}요일 · ${s.minutes}분${s.mode ? ` · ${MODE[s.mode] || esc(s.mode)}` : ''}</h3>
     ${s.topic ? `<p>${esc(s.topic)}</p>` : ''}${s.summary ? `<p class="meta">${esc(s.summary)}</p>` : ''}
-    ${Object.keys(s.reviews).length || s.used.length || s.askedFirst || (s.said.length && !covered.has(s.file)) ? `<div class="tags">${s.askedFirst ? '<span class="tag o">먼저 하자고 함</span>' : ''}${s.said.length && !covered.has(s.file) ? `<span class="tag">다듬을 말 ${s.said.length}개</span>` : ''}${Object.entries(s.reviews).map(([k, r]) => `<span class="tag ${r === 'O' ? 'o' : 'x'}">복습 ${esc(c.patterns.find(p => p.id === c.idOf(k))?.name || k)} ${r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}${s.used.map(u => `<span class="tag o">${esc(u)} 씀</span>`).join('')}</div>` : ''}
+    ${Object.keys(s.reviews).length || s.used.length || s.askedFirst || (saidN(s) && !covered.has(s.file)) ? `<div class="tags">${s.askedFirst ? '<span class="tag o">먼저 하자고 함</span>' : ''}${saidN(s) && !covered.has(s.file) ? `<span class="tag">다듬을 말 ${saidN(s)}개</span>` : ''}${Object.entries(s.reviews).map(([k, r]) => `<span class="tag ${r === 'O' ? 'o' : 'x'}">복습 ${esc(c.patterns.find(p => p.id === c.idOf(k))?.name || k)} ${r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}${s.used.map(u => `<span class="tag o">${esc(u)} 씀</span>`).join('')}</div>` : ''}
     ${fold('고친 문장', s.mistakes.map(m => { const d = diff(sentence(m.wrong), sentence(m.right)); return `<li><p class="was"><span>${d.w}</span></p><p class="en">${d.r}</p></li>`; }))}
     ${fold('영어로 배운 문장', s.learned.map(l => `<li><p class="en">${esc(sentence(l.en))}</p>${l.ko ? `<p class="was">${esc(l.ko)}</p>` : ''}</li>`))}
     ${fold('잘 말한 문장', s.good.map(x => `<li><p class="en">${esc(sentence(x))}</p></li>`))}
@@ -390,9 +399,9 @@ function drawLog() {
       <button class="btn pri" type="button" id="logCheck" style="width:100%;margin-top:10px">확인</button><div id="logOut"></div></details>
     <details><summary>운영 규칙</summary><ul>${rules}</ul></details></div>`;
   const stat = (t, on) => `<span class="tag${on ? ' o' : ''}">${t}</span>`;
-  const top = g ? `<h1 class="vt">세션 ${g.done}/${g.sessions}회</h1>
-    <div class="tags">${T > g.until ? stat('점검 기간 끝') : g.left ? `${stat(`남은 ${g.left}회`)}${stat(`주 ${g.perWeek}회 목표`)}` : stat('목표 달성', true)}</div>`
-    : `<h1 class="vt">세션 ${c.sessions.length}회</h1>`;
+  const top = G ? `<h1 class="vt">세션 ${G.done}/${G.sessions}회</h1>
+    <div class="tags">${G.left ? `${stat(`남은 ${G.left}회`)}${stat(`주 ${G.perWeek}회 목표`)}` : stat('목표 달성', true)}</div>`
+    : `<h1 class="vt">세션 ${c.sessions.length}회</h1>${g ? `<div class="tags">${stat(`점검 기간 ${g.done}/${g.sessions}회`, g.done >= g.sessions)}</div>` : ''}`;
   $('v-log').innerHTML = `${problemsBox()}${top}
     <div class="card"><div class="cal">${['월', '화', '수', '목', '금', '토', '일'].map(h => `<span class="h">${h}</span>`).join('')}${cells}</div></div>
     ${bars}
@@ -454,7 +463,7 @@ document.addEventListener('click', e => {
   if (!t) return;
   if (t.classList.contains('cardbtn')) { if (!swiped) flip(t); }
   else if (t.dataset.nav) move(+t.dataset.nav);
-  else if (t.hasAttribute('data-again')) { D[cur].i = 0; drawDeck(cur, -1); $('deck-' + cur).querySelector('.cardbtn')?.focus({ preventScroll: true }); }
+  else if (t.hasAttribute('data-again')) { D[cur].i = 0; savePos(); drawDeck(cur, -1); $('deck-' + cur).querySelector('.cardbtn')?.focus({ preventScroll: true }); }
   else if (t.dataset.say) say(t.dataset.say, t.hasAttribute('data-slow'));
   else if (t.dataset.copy === 'brief') copy(makeBrief(C, T, nextFile(B, T)), '브리프 복사 완료');
   else if (t.dataset.copy === 'ask') copy(ask(), '복사 완료');

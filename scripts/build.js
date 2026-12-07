@@ -61,7 +61,10 @@ function build(dir) {
   if (!html.includes(`core.js?v=${ver}`)) throw new Error(`${path.relative(root, tpl)}: core.js를 불러오는 줄(from './core.js')을 찾지 못했어요`);
   fs.mkdirSync(path.join(dst, 'data'), { recursive: true });
   fs.writeFileSync(path.join(dst, 'index.html'), html);
-  fs.writeFileSync(path.join(dst, 'data/bundle.json'), JSON.stringify(bundle));
+  // 페이지가 읽는 묶음은 가볍게: 세션의 한 말(said)은 개수만, 다듬은 말은 카드에 쓰는 것만. 브리프는 위에서 원본으로 만들었다.
+  const slim = { ...bundle, sessions: sessions.map(s => ({ ...s, said: [], saidN: s.said.length })),
+    rewrites: rewrites.map(r => ({ date: r.date, files: r.files, items: (r.items || []).map(({ q, said, ...x }) => x) })) };
+  fs.writeFileSync(path.join(dst, 'data/bundle.json'), JSON.stringify(slim));
   fs.writeFileSync(path.join(dst, 'brief.txt'), makeBrief(c, today, nextFile(bundle, today)));
   fs.copyFileSync(path.join(base, 'MUSE.md'), path.join(dst, 'MUSE.md'));
 
