@@ -171,7 +171,8 @@ const STICKERS = ['⭐', '🍓', '🐣', '🌈', '🍀', '🎈', '🍩', '🐳',
 const ASK = 'witchveronica88/english 저장소의 kid/MUSE.md를 읽고, 이 채널의 영어 세션은 앞으로 이 안내대로 해 줘.';
 const ARROW = { 1: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>', '-1': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' };
 const qd = new URLSearchParams(location.search).get('today');
-const T = /^\d{4}-\d{2}-\d{2}$/.test(qd || '') ? qd : localToday();
+const today = () => /^\d{4}-\d{2}-\d{2}$/.test(qd || '') ? qd : localToday();
+let T = today();
 let B, C, pasted = null, cur = 'today';
 const D = {}; // 카드 묶음: { cards, i(지금 카드, cards.length면 끝 카드), end, empty }
 
@@ -419,21 +420,35 @@ document.addEventListener('click', e => {
 });
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
 
+// 새 기록 반영: 뮤즈가 기록을 저장하면 1분쯤 뒤 data/bundle.json이 바뀐다. 페이지를 열어 둔 채여도 다시 볼 때와
+// 그 뒤 10분 동안 20초마다 확인해서, 내용이나 날짜가 바뀌었으면 다시 그린다. 기록을 붙여넣는 중에는 건드리지 않는다.
+const sig = b => JSON.stringify({ ...b, builtAt: '' });
+let until = 0, timer = null;
+async function load() {
+  const r = await fetch('data/bundle.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function refresh() {
+  if (document.hidden || document.activeElement?.id === 'logIn') return;
+  if (Date.now() > until) { clearInterval(timer); timer = null; return; }
+  try { const nb = await load(); if (!B || sig(nb) !== sig(B) || today() !== T) { B = nb; render(); } } catch {}
+}
+function watch() { until = Date.now() + 10 * 60e3; timer ||= setInterval(refresh, 20e3); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { watch(); refresh(); } });
+
+function render() {
+  T = today(); C = compile(B, T);
+  $('gear').classList.toggle('dot', C.problems.length > 0);
+  drawToday(); drawReview(); drawParent();
+}
 async function boot() {
   $('brand').innerHTML = `${BIRD}<span lang="en">My English</span>`;
   route();
   if ('speechSynthesis' in window) speechSynthesis.getVoices(); // 목소리 목록을 미리 불러 둔다
-  try {
-    const r = await fetch('data/bundle.json', { cache: 'no-cache' });
-    if (!r.ok) throw new Error(r.status);
-    B = await r.json();
-  } catch (e) {
-    $('hello-today').innerHTML = hello('앗, 못 불러왔어 😢', '조금 있다가 다시 열어 줘.');
-    return;
-  }
-  C = compile(B, T);
-  $('gear').classList.toggle('dot', C.problems.length > 0);
-  drawToday(); drawReview(); drawParent();
+  watch();
+  try { B = await load(); } catch (e) { $('hello-today').innerHTML = hello('앗, 못 불러왔어 😢', '조금 있다가 다시 열어 줘.'); return; }
+  render();
 }
 boot();
 </script>
