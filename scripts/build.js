@@ -32,8 +32,13 @@ function build(dir) {
   const materials = readJSON('data/materials.json');
   const notes = readJSON('data/notes.json');
   const rewrites = fs.existsSync(path.join(base, 'data/rewrites.json')) ? readJSON('data/rewrites.json') : []; // 세션에서 한 말을 Claude가 다듬은 것 (엄마 몫)
-  // 다듬은 말은 뜻(ko)이 카드 앞면이라, 뜻이 없으면 카드로 나오지 않는다
-  rewrites.forEach(r => (r.items || []).forEach((x, i) => { if (x.better && !String(x.ko || '').trim()) console.warn(`! ${dir ? dir + '/' : ''}data/rewrites.json ${r.date} ${i + 1}번째에 ko(뜻)가 없어요`); }));
+  // 다듬은 말은 뜻(ko)이 카드 앞면이라, 뜻이 없으면 카드로 나오지 않는다. 한 번에 말해 볼 수 있게 1~2문장으로.
+  const sents = t => String(t).replace(/\*\*/g, '').split(/(?<=[.!?])\s+(?=\S)/).filter(Boolean).length;
+  rewrites.forEach(r => (r.items || []).forEach((x, i) => {
+    const at = `${dir ? dir + '/' : ''}data/rewrites.json ${r.date} ${i + 1}번째`;
+    if (x.better && !String(x.ko || '').trim()) console.warn(`! ${at}에 ko(뜻)가 없어요`);
+    if (x.better && sents(x.better) > 2) console.warn(`! ${at}가 ${sents(x.better)}문장이에요(굵게 한 곳이 든 1~2문장만 남기기)`);
+  }));
 
   const ids = patterns.flatMap(p => [p.id, ...(p.aliases || [])]);
   const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
