@@ -97,6 +97,10 @@ del{color:var(--red);text-decoration-thickness:2px}
 .face .en{font:500 24px/1.45 "IBM Plex Serif",serif;overflow-wrap:anywhere}
 .face .en.l{font-size:20px}
 .face .en.xl{font-size:18px}
+.face .ko.xxl{font-size:16px;font-weight:400;line-height:1.5}
+.face .en.xxl{font-size:16px;line-height:1.4}
+.cardbtn.long .face{gap:10px;padding:20px 16px 36px 40px}
+.cardbtn.long .face::before{left:22px}
 .face .why{font-size:14px;line-height:1.55;color:var(--mute);word-break:keep-all}
 .fl{position:absolute;right:14px;bottom:12px;width:20px;height:20px;color:var(--mute);opacity:.6}
 .ctrl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:16px}
@@ -220,9 +224,10 @@ const problemsBox = () => C.problems.length ? `<details class="warn"><summary>�
       탭하면 뒤집힌다(소리는 듣기 버튼으로만). 고친 문장은 고친 곳에 밑줄(틀렸던 문장은 내지 않는다). ── */
 function cardHtml(it) {
   const d = it.wrong ? diff(sentence(it.wrong), sentence(it.en)) : null, n = sentence(it.en).length, k = it.ko.length;
-  return `<button class="cardbtn" type="button"><span class="card3d">
-    <span class="face front">${it.cue ? `<span class="cue">${it.cue}</span>` : ''}${it.ask ? `<span class="ask" lang="en">${esc(it.ask)}</span>` : ''}<span class="ko${k > 90 ? ' xl' : k > 36 ? ' l' : ''}">${esc(it.ko)}</span>${FLIP}</span>
-    <span class="face back" aria-hidden="true"><span class="en${n > 150 ? ' xl' : n > 60 ? ' l' : ''}" lang="en">${d ? d.r : bold(whole(it.en))}</span>${it.why ? `<span class="why">${esc(it.why)}</span>` : ''}</span>
+  // 한 말을 그대로 살린 긴 카드는 글자와 여백을 줄여 작은 폰에서도 버튼이 가리지 않게
+  return `<button class="cardbtn${k > 140 || n > 240 ? ' long' : ''}" type="button"><span class="card3d">
+    <span class="face front">${it.cue ? `<span class="cue">${it.cue}</span>` : ''}${it.ask ? `<span class="ask" lang="en">${esc(it.ask)}</span>` : ''}<span class="ko${k > 140 ? ' xxl' : k > 90 ? ' xl' : k > 36 ? ' l' : ''}">${esc(it.ko)}</span>${FLIP}</span>
+    <span class="face back" aria-hidden="true"><span class="en${n > 240 ? ' xxl' : n > 150 ? ' xl' : n > 60 ? ' l' : ''}" lang="en">${d ? d.r : bold(whole(it.en))}</span>${it.why ? `<span class="why">${esc(it.why)}</span>` : ''}</span>
   </span></button>`;
 }
 const nav = (k, off = false) => `<button class="nav${k > 0 ? ' next' : ''}" type="button" data-nav="${k}" aria-label="${k > 0 ? '다음 카드' : '앞 카드'}"${off ? ' disabled' : ''}>${ARROW[k]}</button>`;
