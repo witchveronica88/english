@@ -245,7 +245,7 @@ export function makeBrief(c, today, file) {
   const L = [], cfg = c.cfg, last = c.sessions.at(-1), m = c.material;
   L.push(`[${cfg.briefTitle || '영어 세션 브리프'}] ${today} (${wd(today)}) 기준`);
   L.push(last ? `지난 세션 ${last.date} · ${last.minutes}분 / 지금까지 ${c.sessions.length}회 · ${c.minutes}분 / 이번 주 ${c.weekCount}${c.goal ? `/${c.goal.perWeek}` : ''}회${cfg.kid ? ` / 먼저 하자고 한 날 ${c.asked}회` : ''}` : '아직 세션 기록 없음');
-  L.push('', `■ 오늘 복습 (이 순서로, 최대 ${cfg.reviewCap || 3}개) · 한국어 뜻을 상황으로 주고 영어로 말하게 한다`);
+  L.push('', `■ 오늘 복습 (이 순서로, 최대 ${cfg.reviewCap || 3}개) · 하나씩: '뜻'을 한국어로 읽어 주고 영어로 말하게 한다. 규칙을 먼저 설명하지 않는다`);
   L.push('판정은 문장을 똑같이 외웠는지가 아니라 그 규칙을 맞게 썼는지로 한다.');
   if (!c.due.length) L.push(`- 없음${c.upcoming[0] ? ` (다음 복습 ${c.upcoming[0].next}: ${c.upcoming[0].id})` : ''}`);
   c.due.forEach((p, i) => {
