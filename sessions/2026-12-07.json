@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07",
+  "minutes": 5,
+  "mode": "home",
+  "topic": "월요일 일과와 다이어리 정리",
+  "reviews": {},
+  "mistakes": [
+    { "pattern": "article", "rule": "the와 my를 함께 쓰지 않는다", "cat": "grammar", "wrong": "I came to the my office.", "right": "I came to my office.", "ko": "나는 사무실에 왔다." },
+    { "pattern": "word-choice", "rule": "일정표는 schedule이라고 한다", "cat": "expression", "wrong": "I wrote diary scheduler for this week.", "right": "I wrote my schedule for this week.", "ko": "이번 주 일정을 적었다." },
+    { "pattern": "phrasal-verb", "rule": "빈칸을 채우는 것은 fill in이라고 한다", "cat": "expression", "wrong": "I fulfilled the blank section of last week's diary section.", "right": "I filled in the blank section of last week's diary.", "ko": "지난주 다이어리의 빈칸을 채웠다." }
+  ],
+  "used": [],
+  "weak": { "practicing": "daughter 발음이 어렵다고 했고, 문장을 반복한 뒤 끝까지 읽음" },
+  "check": null,
+  "summary": "월요일 일과와 다이어리 정리 이야기. 고친 문장을 세 번 따라 읽었다. 브리프 복습과 월간 점검은 하지 못했다.",
+  "next": "브리프 복습 ing, gonna, s3부터 하기"
+}
