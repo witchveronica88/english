@@ -286,7 +286,7 @@ export function makeBrief(c, today, file) {
   L.push(`${cfg.guide || 'MUSE.md'} 형식의 JSON 기록을 만든다. 파일 이름: ${file || `${cfg.sessionsDir || 'sessions'}/${today}.json`}`);
   L.push(`알려진 패턴 id: ${c.known.join(', ')}`);
   L.push('새 실수는 짧은 영어 id(소문자)와 rule(한국어 한 줄)을 함께 적는다.');
-  if (!cfg.kid) L.push('사용자가 영어로 한 말은 said에 빠짐없이 말한 순서대로 들은 그대로 적는다(따라 말한 문장, Yes·Okay 같은 한두 단어 대답은 뺀다). Claude가 다음 날 아침 더 나은 영어로 다듬어 페이지에 올린다.');
+  if (!cfg.kid) L.push('사용자가 영어로 한 말은 said에 빠짐없이 말한 순서대로 들은 그대로 적는다(따라 말한 문장, Yes·Okay 같은 한두 단어 대답은 뺀다. 주소와 아이 학교·학원 이름만 "her school"처럼 바꾼다). Claude가 다음 날 아침 더 나은 영어로 다듬어 페이지에 올린다.');
   if ((cfg.rules || []).length) { L.push('', '■ 운영 규칙'); cfg.rules.forEach(r => L.push(`- ${r.t}: ${r.d}`)); }
   return L.join('\n') + '\n';
 }
