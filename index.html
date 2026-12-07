@@ -22,6 +22,8 @@
   --red:light-dark(#c4352b,#f2877b);--redbg:light-dark(#fbe9e7,#3b1f1c);
   --cover:light-dark(#23347f,#2c3d8f);--strike:#f08a7c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* 아이 페이지: 같은 공책, 표지와 펜만 초록 */
+body.kid{--pen:light-dark(#17704f,#7fd6b1);--penbg:light-dark(#e2f4ec,#15322a);--cover:light-dark(#1b6a4c,#237a5c)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -93,8 +95,8 @@ del{color:var(--red);text-decoration-thickness:2px}
 .say{border:0;background:var(--sf);color:var(--pen);width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;padding:0}
 .say svg{width:20px;height:20px}
 .peek{display:none;flex:1;align-items:center;justify-content:center;border:1.5px dashed var(--line);background:none;border-radius:12px;min-height:44px;color:var(--pen);font-weight:600;font-size:14px}
-body.hide-en .it:not(.open) .sen,body.hide-en .it:not(.open) .was,body.hide-en .it:not(.open) .say{display:none}
-body.hide-en .it:not(.open) .peek{display:flex}
+body.hide-en .it:not(.open):not(.keep) .sen,body.hide-en .it:not(.open):not(.keep) .was,body.hide-en .it:not(.open):not(.keep) .say{display:none}
+body.hide-en .it:not(.open):not(.keep) .peek{display:flex}
 /* 기록 */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal .h{font-size:13px;color:var(--mute);text-align:center}
@@ -103,6 +105,8 @@ body.hide-en .it:not(.open) .peek{display:flex}
 .cell.out{opacity:.35}
 .cell.on{background:var(--cover);border-color:var(--cover);color:#fff}
 .cell.today{outline:2px solid var(--pen);outline-offset:1px}
+.cell{position:relative}
+.cell.ask::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--strike)}
 .cell.goal{border:2px dashed var(--red)}
 .cell.goal b{color:var(--red)}
 .cell.on.goal b{color:#fff}
@@ -140,7 +144,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menl
 </head>
 <body>
 <header class="appbar"><div class="ab-in">
-  <a class="brand" href="#today"><span class="logo" aria-hidden="true">En</span>영어 말하기</a>
+  <a class="brand" href="#today"><span class="logo" aria-hidden="true">En</span><span id="brandName">영어 말하기</span></a>
   <span class="chip" id="chip"></span>
   <nav class="tabs" id="tabs" aria-label="화면">
     <a href="#today" data-v="today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>오늘</span></a>
@@ -165,6 +169,7 @@ const sayBtn = t => `<button class="say" type="button" data-say="${esc(sentence(
 const MODE = { drive: '운전', home: '집', quick: '퀵 3분' };
 const VIEWS = ['today', 'note', 'log'], OLD = { practice: 'note', muse: 'log' };
 const ASK = 'witchveronica88/english 저장소의 MUSE.md를 읽고, 영어 회화 세션은 앞으로 이 안내대로 해 줘.';
+const ask = () => C?.cfg?.ask || ASK;
 const qd = new URLSearchParams(location.search).get('today');
 const T = /^\d{4}-\d{2}-\d{2}$/.test(qd || '') ? qd : localToday();
 const ui = (() => { try { return JSON.parse(localStorage.getItem('en.ui')) || {}; } catch { return {}; } })();
@@ -188,7 +193,7 @@ function diff(a, b) {
 function row(it) {
   let en = bold(whole(it.en)), was = '';
   if (it.wrong) { const d = diff(sentence(it.wrong), sentence(it.en)); en = d.r; was = `<p class="was">전에 한 말 <span>${d.w}</span></p>`; }
-  return `<li class="it">${it.label ? `<p class="lab">${esc(it.label)}</p>` : ''}${it.ko ? `<p class="ko">${esc(it.ko)}</p>` : ''}
+  return `<li class="it${it.ko ? '' : ' keep'}">${it.label ? `<p class="lab">${esc(it.label)}</p>` : ''}${it.ko ? `<p class="ko">${esc(it.ko)}</p>` : ''}
     <div class="enr"><p class="sen">${en}</p><button class="peek" type="button">눌러서 영어 보기</button>${sayBtn(it.en)}</div>${was}</li>`;
 }
 // 표시용 문장: 첫 글자 대문자, 끝에 마침표 (**표현** 굵게 표시는 남긴다)
@@ -217,27 +222,32 @@ function say(text) {
 
 /* ── 오늘: 오늘 말할 문장 하나의 목록 ── */
 function drawToday() {
-  const c = C, g = c.goal, m = c.material;
+  const c = C, g = c.goal, m = c.material, cfg = c.cfg;
   const pick = (cc, k) => cc.items.filter(i => i.kind === k);
   // 복습 목록 (cc: 그날 기준 계산 결과)
   const reviews = (cc, title, span) => {
     const rv = pick(cc, 'review'), nx = cc.upcoming[0];
-    return `<h2 class="sec">${title}<span>${span}${rv.length}개</span></h2>
-    ${rv.length ? sheet(rv) : `<p class="note">복습할 문장이 없어요.${nx ? ` 다음 복습은 ${md(nx.next)}.` : ''}</p>`}
+    return `<h2 class="sec">${title}${rv.length ? `<span>${span}${rv.length}개</span>` : ''}</h2>
+    ${rv.length ? sheet(rv) : `<p class="note">${nx ? `복습할 문장이 없어요. 다음 복습은 ${md(nx.next)}.` : cc.patterns.length ? '복습할 문장이 없어요.' : '아직 복습할 문장이 없어요. 세션에서 고친 문장과 배운 문장이 다음 세션부터 여기에 나와요.'}</p>`}
     ${cc.later.length ? `<p class="small">그다음으로 넘김: ${cc.later.map(p => esc(p.rule)).join(' / ')}</p>` : ''}`;
   };
-  const foot = `<p class="small">이번 주 ${c.weekCount}/${g.perWeek}회 · ${T > g.until ? `${md(g.until)} 점검 기간 끝` : `${md(g.until)} 점검까지 ${g.done}/${g.sessions}회`}${c.checkDue ? ` · ${c.todaySessions.length ? '다음 ' : ''}세션 끝에 1분 답도 해요` : ''}</p>`;
+  const goalTxt = g ? ` · ${T > g.until ? `${md(g.until)} 점검 기간 끝` : `${md(g.until)} 점검까지 ${g.done}/${g.sessions}회`}` : cfg.kid ? ` · 먼저 하자고 한 날 ${c.asked}회` : '';
+  const foot = `<p class="small">이번 주 ${c.weekCount}${g ? `/${g.perWeek}` : ''}회${goalTxt}${c.checkDue ? ` · ${c.todaySessions.length ? '다음 ' : ''}세션 끝에 1분 답도 해요` : ''}</p>`;
   const head = `${problemsBox()}<p class="date">${md(T)} ${wd(T)}요일</p>`;
   if (c.todaySessions.length) {
     // 세션을 한 뒤: 결과 → 오늘 고친 문장(지금 따라 하기 가장 좋은 때) → 내일 기준 다음 세션 복습
     const min = c.todaySessions.reduce((a, s) => a + (s.minutes || 0), 0), tr = c.todayReviews;
     const fixes = c.todayFixes.map(f => ({ label: f.rule, ko: f.ko, en: f.right, wrong: f.wrong }));
+    const learned = c.todayLearned.map(l => ({ ko: l.ko, en: l.en })), good = c.todayGood.map(x => ({ en: x }));
+    const prac = fixes.length + learned.length, askedNow = c.todaySessions.some(s => s.askedFirst);
     const nd = addDays(T, 1), cn = compile(B, nd), nrv = pick(cn, 'review');
     $('v-today').innerHTML = `${head}
       <h1 class="vt">오늘 세션 끝 · ${min}분</h1>
-      <p class="lead">${tr.length ? `복습 ${tr.length}개 중 ${tr.filter(r => r.r === 'O').length}개 맞힘. ` : ''}${fixes.length ? `오늘 고친 문장 ${fixes.length}개를 듣고 소리 내어 따라 해 보세요.` : '오늘은 고친 문장이 없어요.'}</p>
+      <p class="lead">${askedNow ? '오늘은 먼저 하자고 했어요. ' : ''}${tr.length ? `복습 ${tr.length}개 중 ${tr.filter(r => r.r === 'O').length}개 맞힘. ` : ''}${prac ? `아래 문장 ${prac}개를 듣고 소리 내어 따라 해 보세요.` : '오늘은 고친 문장이 없어요.'}</p>
       ${tr.length ? `<div class="tags" style="margin-bottom:14px">${tr.map(r => `<span class="tag ${r.r === 'O' ? 'o' : 'x'}">${esc(r.rule)} · ${r.r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}</div>` : ''}
       ${tools()}
+      ${good.length ? `<h2 class="sec">잘 말한 문장<span>${good.length}개</span></h2>${sheet(good)}` : ''}
+      ${learned.length ? `<h2 class="sec">오늘 영어로 배운 문장<span>${learned.length}개</span></h2>${sheet(learned)}` : ''}
       ${fixes.length ? `<h2 class="sec">오늘 고친 문장<span>${fixes.length}개</span></h2>${sheet(fixes)}` : ''}
       <h2 class="sec">다음 세션<span>${md(nd)}에 하면</span></h2>
       <div class="note">${nrv.length ? `복습 ${nrv.length}개<ol class="next">${nrv.map(r => `<li>${esc(r.label)}</li>`).join('')}</ol>` : `<p>복습할 문장이 없어요.${cn.upcoming[0] ? ` 다음 복습은 ${md(cn.upcoming[0].next)}.` : ''}</p>`}
@@ -261,16 +271,19 @@ function drawToday() {
 /* ── 노트: 쌓인 문장 ── */
 function drawNote() {
   const c = C;
-  const nEx = c.patterns.reduce((a, p) => a + p.examples.length, 0);
+  const nFix = c.patterns.reduce((a, p) => a + p.examples.filter(e => e.wrong).length, 0);
+  const nLearn = c.patterns.reduce((a, p) => a + p.examples.filter(e => !e.wrong).length, 0);
+  const good = c.sessions.flatMap(s => s.good.map(x => ({ label: short(s.date), en: x }))).reverse();
   const exprs = c.materials.flatMap(m => m.expressions.map(e => ({ label: `${e.term} · ${e.meaning} · ${short(m.date)}${e.used ? ' · 세션에서 씀' : ''}`, ko: e.ko, en: e.en || e.term })));
-  const pat = p => `<h2 class="sec">${esc(p.rule)}<span>실수 ${p.count}회 · ${p.graduated ? '익힘' : p.next <= T ? '오늘 복습' : `다음 복습 ${short(p.next)}`}</span></h2>
+  const pat = p => `<h2 class="sec">${esc(p.rule)}<span>${p.examples.length && p.examples.every(e => !e.wrong) ? `문장 ${p.examples.length}개` : `실수 ${p.count}회`} · ${p.graduated ? '익힘' : p.next <= T ? '오늘 복습' : `다음 복습 ${short(p.next)}`}</span></h2>
     ${sheet(p.examples.length ? p.examples.slice().reverse().map(e => ({ ko: e.ko, en: e.right, wrong: e.wrong })) : p.drills.map(d => ({ ko: d.ko, en: d.en })))}`;
   const weak = c.weak.map(w => { const l = w.log.at(-1); return `<li><b>${esc(w.label)}</b> · ${esc(w.how)}${l ? `<br><span class="meta">최근 ${short(l.date)}: ${esc(l.note)}</span>` : ''}</li>`; }).join('');
   $('v-note').innerHTML = `<p class="date">쌓인 문장</p><h1 class="vt">내 문장 노트</h1>
-    <p class="lead">틀렸던 문장 ${nEx}개, 배운 표현 ${exprs.length}개. 다음 복습이 가까운 순서예요.</p>
+    <p class="lead">고친 문장 ${nFix}개${nLearn ? `, 영어로 배운 문장 ${nLearn}개` : ''}, 배운 표현 ${exprs.length}개. 다음 복습이 가까운 순서예요.</p>
     ${tools()}
     ${[...c.dueAll, ...c.upcoming, ...c.grads].map(pat).join('') || '<p class="note">아직 쌓인 문장이 없어요.</p>'}
     ${exprs.length ? `<h2 class="sec">배운 표현<span>${exprs.length}개 · 최근 순</span></h2>${sheet(exprs)}` : ''}
+    ${good.length ? `<h2 class="sec">잘 말한 문장<span>${good.length}개 · 최근 순</span></h2>${sheet(good)}` : ''}
     ${weak ? `<div class="card"><h2>발음 약점</h2><p class="meta">복습 문장과 따로, 세션마다 조금씩 연습해요.</p><ul>${weak}</ul></div>` : ''}`;
 }
 
@@ -278,22 +291,26 @@ function drawNote() {
 function drawLog() {
   const c = C, g = c.goal, focus = c.cfg.focus || [], cfg = c.cfg;
   const by = {}; c.sessions.forEach(s => { (by[s.date] ||= []).push(s); });
-  const from = monday(g.start), to = addDays(monday(g.until), 6);
+  const from = g ? monday(g.start) : [monday(addDays(T, -28)), monday(c.start)].sort().pop();
+  const to = g ? addDays(monday(g.until), 6) : addDays(monday(T), 6);
   let cells = '';
   for (let d = from; d <= to; d = addDays(d, 1)) {
     const ss = by[d] || [], min = ss.reduce((a, s) => a + (s.minutes || 0), 0), day = +d.slice(8);
-    const cls = `cell${d < g.start || d > g.until ? ' out' : ''}${ss.length ? ' on' : ''}${d === T ? ' today' : ''}${d === g.until ? ' goal' : ''}`;
-    cells += `<div class="${cls}" title="${d}"><span>${d === from || day === 1 ? short(d) : day}</span><b>${ss.length ? `${min}분` : d === g.until ? '점검' : ''}</b></div>`;
+    const dim = g ? d < g.start || d > g.until : d < c.start || d > T;
+    const cls = `cell${dim ? ' out' : ''}${ss.length ? ' on' : ''}${ss.some(s => s.askedFirst) ? ' ask' : ''}${d === T ? ' today' : ''}${g && d === g.until ? ' goal' : ''}`;
+    cells += `<div class="${cls}" title="${d}"><span>${d === from || day === 1 ? short(d) : day}</span><b>${ss.length ? `${min}분` : g && d === g.until ? '점검' : ''}</b></div>`;
   }
   const maxPer = Math.max(1, ...c.weeks.map(w => w.per || 0));
   const names = focus.map(f => c.patterns.find(p => p.id === f)?.rule || f);
-  const bars = c.weeks.filter(w => w.sessions).length > 1 ? `<div class="card"><h2>집중 패턴 실수, 주마다</h2><p class="meta">${names.map(esc).join(' / ')}. 세션당 횟수가 줄면 4주 점검 통과예요.</p><div class="bars">${c.weeks.map(w => `<div class="bar"><span>${short(w.from)}주</span><span class="t"><i style="width:${w.per == null ? 0 : Math.round(w.per / maxPer * 100)}%"></i></span><span class="v">${w.sessions ? `${w.n}회 · 세션당 ${w.per.toFixed(1)}` : '세션 없음'}</span></div>`).join('')}</div></div>` : '';
+  const bars = focus.length && c.weeks.filter(w => w.sessions).length > 1 ? `<div class="card"><h2>집중 패턴 실수, 주마다</h2><p class="meta">${names.map(esc).join(' / ')}. 세션당 횟수가 줄면 4주 점검 통과예요.</p><div class="bars">${c.weeks.map(w => `<div class="bar"><span>${short(w.from)}주</span><span class="t"><i style="width:${w.per == null ? 0 : Math.round(w.per / maxPer * 100)}%"></i></span><span class="v">${w.sessions ? `${w.n}회 · 세션당 ${w.per.toFixed(1)}` : '세션 없음'}</span></div>`).join('')}</div></div>` : '';
   const sess = c.sessions.slice().reverse().map(s => `<div class="sess"><h3>${md(s.date)} ${wd(s.date)}요일 · ${s.minutes}분${s.mode ? ` · ${MODE[s.mode] || esc(s.mode)}` : ''}</h3>
     ${s.topic ? `<p>${esc(s.topic)}</p>` : ''}${s.summary ? `<p class="meta">${esc(s.summary)}</p>` : ''}
-    ${Object.keys(s.reviews).length || s.used.length ? `<div class="tags">${Object.entries(s.reviews).map(([k, r]) => `<span class="tag ${r === 'O' ? 'o' : 'x'}">복습 ${esc(c.patterns.find(p => p.id === c.idOf(k))?.rule || k)} ${r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}${s.used.map(u => `<span class="tag o">${esc(u)} 씀</span>`).join('')}</div>` : ''}
-    ${s.mistakes.length ? `<details><summary>고친 문장 ${s.mistakes.length}개</summary><ul class="fixes">${s.mistakes.map(m => { const d = diff(sentence(m.wrong), sentence(m.right)); return `<li><p class="was"><span>${d.w}</span></p><p class="en">${d.r}</p></li>`; }).join('')}</ul></details>` : ''}</div>`).join('');
+    ${Object.keys(s.reviews).length || s.used.length || s.askedFirst ? `<div class="tags">${s.askedFirst ? '<span class="tag o">먼저 하자고 함</span>' : ''}${Object.entries(s.reviews).map(([k, r]) => `<span class="tag ${r === 'O' ? 'o' : 'x'}">복습 ${esc(c.patterns.find(p => p.id === c.idOf(k))?.rule || k)} ${r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}${s.used.map(u => `<span class="tag o">${esc(u)} 씀</span>`).join('')}</div>` : ''}
+    ${s.mistakes.length ? `<details><summary>고친 문장 ${s.mistakes.length}개</summary><ul class="fixes">${s.mistakes.map(m => { const d = diff(sentence(m.wrong), sentence(m.right)); return `<li><p class="was"><span>${d.w}</span></p><p class="en">${d.r}</p></li>`; }).join('')}</ul></details>` : ''}
+    ${s.learned.length ? `<details><summary>영어로 배운 문장 ${s.learned.length}개</summary><ul class="fixes">${s.learned.map(l => `<li><p class="en">${esc(sentence(l.en))}</p>${l.ko ? `<p class="was">${esc(l.ko)}</p>` : ''}</li>`).join('')}</ul></details>` : ''}
+    ${s.good.length ? `<details><summary>잘 말한 문장 ${s.good.length}개</summary><ul class="fixes">${s.good.map(x => `<li><p class="en">${esc(sentence(x))}</p></li>`).join('')}</ul></details>` : ''}</div>`).join('');
   const ck = c.checks;
-  const checks = `<div class="card"><h2>1분 답 (월 1회)</h2><p class="en" style="font-size:18px">${esc(cfg.monthlyQuestion)}</p>
+  const checks = !cfg.monthlyQuestion ? '' : `<div class="card"><h2>1분 답 (월 1회)</h2><p class="en" style="font-size:18px">${esc(cfg.monthlyQuestion)}</p>
     ${ck.length ? `<div class="scroll"><table><thead><tr><th>날짜</th><th>단어</th><th>분당</th><th>멈칫</th><th>군말</th><th>한국어</th><th>집중 실수</th></tr></thead><tbody>
       ${ck.map(x => `<tr><td>${short(x.date)}</td><td>${x.words}</td><td>${x.wpm ?? '-'}</td><td>${x.pauses ?? '-'}</td><td>${x.fillers}</td><td>${x.korean ?? '-'}</td><td>${x.focusErrors}</td></tr>`).join('')}</tbody></table></div>`
       : '<p class="meta">아직 기준 답이 없어요. 다음 세션 끝에 해요. 4주 뒤 같은 질문에 다시 답해서 단어 수, 멈칫한 횟수, 집중 패턴 실수를 비교해요. 휴대폰 녹음기로도 녹음해 두면 정확해요.</p>'}</div>`;
@@ -302,18 +319,22 @@ function drawLog() {
   const last = c.sessions.at(-1), m = c.material;
   const rules = (cfg.rules || []).map(r => `<li><b>${esc(r.t)}</b> · ${esc(r.d)}</li>`).join('');
   const muse = `<div class="card"><h2>뮤즈 연결</h2>
-    <p class="meta">뮤즈는 세션마다 brief.txt를 읽고, 끝나면 기록을 저장해요. Claude는 매일 아침 5시 43분에 기록을 정리하고 오늘 문장을 만들어요.</p>
+    <p class="meta">뮤즈는 세션마다 ${esc((cfg.guide || 'MUSE.md').replace(/MUSE\.md$/, 'brief.txt'))}를 읽고, 끝나면 기록을 저장해요. Claude는 매일 아침 5시 43분에 기록을 정리하고 오늘 문장을 만들어요.</p>
     <div class="tags"><span class="tag${last ? ' o' : ''}">최근 기록 ${last ? short(last.date) : '없음'}</span><span class="tag${m && m.date === T ? ' o' : ''}">${m && m.date === T ? '오늘 자료 준비됨' : `최근 자료 ${m ? short(m.date) : '없음'}`}</span></div>
-    <details><summary>처음 한 번: 뮤즈에게 할 말</summary><p class="note">${esc(ASK)}</p><div class="row"><button class="btn" type="button" data-copy="ask">이 말 복사</button><a class="btn" href="https://github.com/${esc(cfg.repo)}/blob/${esc(cfg.branch || 'main')}/MUSE.md" target="_blank" rel="noopener">MUSE.md 보기</a></div></details>
+    <details><summary>처음 한 번: 뮤즈에게 할 말</summary><p class="note">${esc(ask())}</p><div class="row"><button class="btn" type="button" data-copy="ask">이 말 복사</button><a class="btn" href="https://github.com/${esc(cfg.repo)}/blob/${esc(cfg.branch || 'main')}/${esc(cfg.guide || 'MUSE.md')}" target="_blank" rel="noopener">MUSE.md 보기</a></div></details>
     <details><summary>오늘 브리프 (뮤즈가 읽는 글)</summary><div class="row"><button class="btn" type="button" data-copy="brief">브리프 복사</button><a class="btn" href="brief.txt" target="_blank" rel="noopener">열어 보기</a></div><pre>${esc(makeBrief(c, T, nextFile(B, T)))}</pre></details>
     <details${pasted ? ' open' : ''}><summary>뮤즈가 저장을 못 했을 때</summary><p class="meta">뮤즈가 보여 준 JSON을 그대로 붙여넣어요. 앞뒤 말이 섞여 있어도 괜찮아요.</p>
       <label class="meta" for="logIn">세션 기록</label><textarea id="logIn" spellcheck="false" placeholder='{ "date": "${T}", "minutes": 15, ... }'>${esc(pasted || '')}</textarea>
       <button class="btn pri" type="button" id="logCheck" style="width:100%;margin-top:10px">확인하기</button><div id="logOut"></div></details>
     <details><summary>운영 규칙</summary><ul>${rules}</ul></details></div>`;
-  $('v-log').innerHTML = `${problemsBox()}<p class="date">${md(g.start)} 시작 · ${md(g.until)} 점검</p>
+  const top = g ? `<p class="date">${md(g.start)} 시작 · ${md(g.until)} 점검</p>
     <h1 class="vt">세션 ${g.done}/${g.sessions}회</h1>
-    <p class="lead">${T > g.until ? `점검 기간이 끝났어요. ${md(g.start)}부터 ${md(g.until)}까지 ${g.done}회, ${g.minutes}분 했어요.${g.left ? '' : ' 목표 달성이에요.'}` : g.left ? `목표까지 ${g.left}회. 남은 ${g.weeksLeft}주 동안 주 ${g.perWeekNeeded}회면 채워요. 주 ${g.perWeek}회를 지키면 ${md(g.until)}까지 ${g.projected}회, 약 ${g.projectedMin}분이에요.` : '세션 목표를 채웠어요.'}</p>
-    <div class="card"><div class="cal">${['월', '화', '수', '목', '금', '토', '일'].map(h => `<span class="h">${h}</span>`).join('')}${cells}</div></div>
+    <p class="lead">${T > g.until ? `점검 기간이 끝났어요. ${md(g.start)}부터 ${md(g.until)}까지 ${g.done}회, ${g.minutes}분 했어요.${g.left ? '' : ' 목표 달성이에요.'}` : g.left ? `목표까지 ${g.left}회. 남은 ${g.weeksLeft}주 동안 주 ${g.perWeekNeeded}회면 채워요. 주 ${g.perWeek}회를 지키면 ${md(g.until)}까지 ${g.projected}회, 약 ${g.projectedMin}분이에요.` : '세션 목표를 채웠어요.'}</p>`
+    : `<p class="date">${md(c.start)} 시작</p>
+    <h1 class="vt">세션 ${c.sessions.length}회${cfg.kid ? ` · 먼저 하자고 한 날 ${c.asked}회` : ''}</h1>
+    <p class="lead">${cfg.kid ? '매일 안 해도 괜찮아요. 횟수보다 먼저 하자고 한 날이 더 중요해요.' : `지금까지 ${c.minutes}분 했어요.`}</p>`;
+  $('v-log').innerHTML = `${problemsBox()}${top}
+    <div class="card"><div class="cal">${['월', '화', '수', '목', '금', '토', '일'].map(h => `<span class="h">${h}</span>`).join('')}${cells}</div>${cfg.kid ? '<p class="small">점이 찍힌 날은 먼저 하자고 한 날이에요.</p>' : ''}</div>
     ${bars}
     <div class="card"><h2>세션 ${c.sessions.length}회 · ${c.minutes}분</h2>${sess || '<p class="meta">아직 없어요.</p>'}</div>
     ${checks}${notes}${muse}`;
@@ -328,16 +349,16 @@ function drawPaste() {
   if (err.length) { out.innerHTML = `<div class="warn">이대로는 저장할 수 없어요.<br>${err.map(esc).join('<br>')}</div>`; return; }
   const file = nextFile(B, s.date); s.file = file;
   const after = compile({ ...B, sessions: [...B.sessions, s] }, s.date > T ? s.date : T);
-  const touched = [...new Set([...Object.keys(s.reviews), ...s.mistakes.map(m => m.pattern)].map(after.idOf))];
+  const touched = [...new Set([...Object.keys(s.reviews), ...s.mistakes.map(m => m.pattern), ...(s.learned.length ? ['say'] : [])].map(after.idOf))];
   const fx = touched.map(id => {
     const p = after.patterns.find(x => x.id === id), r = Object.entries(s.reviews).find(([k]) => after.idOf(k) === id)?.[1];
-    const mis = s.mistakes.filter(m => after.idOf(m.pattern) === id).length;
-    return `<li><b>${esc(p.rule)}</b> ${r ? (r === 'O' ? '맞힘' : '틀림') : ''}${mis ? ` 실수 ${mis}` : ''}${C.known.includes(id) ? '' : ' · 새 패턴'} → ${p.graduated ? '익힘' : `다음 복습 ${md(p.next)}`}</li>`;
+    const mis = s.mistakes.filter(m => after.idOf(m.pattern) === id).length, lrn = after.idOf('say') === id ? s.learned.length : 0;
+    return `<li><b>${esc(p.rule)}</b> ${r ? (r === 'O' ? '맞힘' : '틀림') : ''}${mis ? ` 실수 ${mis}` : ''}${lrn ? ` 배운 문장 ${lrn}` : ''}${C.known.includes(id) ? '' : ' · 새 패턴'} → ${p.graduated ? '익힘' : `다음 복습 ${md(p.next)}`}</li>`;
   }).join('');
   const json = JSON.stringify(raw, null, 2) + '\n';
   const name = file.split('/').pop(), dir = file.slice(0, -name.length - 1);
   const gh = `https://github.com/${C.cfg.repo}/new/${C.cfg.branch || 'main'}/${dir}?filename=${encodeURIComponent(name)}&value=${encodeURIComponent(json)}`;
-  out.innerHTML = `<div style="margin-top:14px"><h2>${md(s.date)} · ${s.minutes}분${s.mode ? ` · ${MODE[s.mode] || esc(s.mode)}` : ''}</h2>
+  out.innerHTML = `<div style="margin-top:14px"><h2>${md(s.date)} · ${s.minutes}분${s.mode ? ` · ${MODE[s.mode] || esc(s.mode)}` : ''}${s.askedFirst ? ' · 먼저 하자고 함' : ''}</h2>
     ${s.topic ? `<p>${esc(s.topic)}</p>` : ''}${fx ? `<ul class="fx">${fx}</ul>` : ''}
     ${warn.length ? `<p class="meta">참고: ${warn.map(esc).join(' / ')}</p>` : ''}
     <div class="row"><a class="btn pri" href="${esc(gh)}" target="_blank" rel="noopener">깃허브에 저장</a><button class="btn" type="button" id="logCopy">JSON 복사</button></div>
@@ -365,7 +386,7 @@ document.addEventListener('click', e => {
   else if (t.dataset.hide) setHide(t.dataset.hide === 'true');
   else if (t.dataset.rate) { ui.rate = +t.dataset.rate; saveUi(); document.querySelectorAll('[data-rate]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.rate === ui.rate))); }
   else if (t.dataset.copy === 'brief') copy(makeBrief(C, T, nextFile(B, T)), '브리프를 복사했어요');
-  else if (t.dataset.copy === 'ask') copy(ASK, '복사했어요. 뮤즈에게 보내요');
+  else if (t.dataset.copy === 'ask') copy(ask(), '복사했어요. 뮤즈에게 보내요');
   else if (t.id === 'logCheck') { pasted = $('logIn').value; drawPaste(); }
 });
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
@@ -382,7 +403,7 @@ async function boot() {
     return;
   }
   C = compile(B, T);
-  $('chip').textContent = `이번 주 ${C.weekCount}/${C.goal.perWeek}`;
+  $('chip').textContent = `이번 주 ${C.weekCount}${C.goal ? `/${C.goal.perWeek}` : '회'}`;
   drawToday(); drawNote(); drawLog();
 }
 boot();

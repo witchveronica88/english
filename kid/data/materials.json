@@ -1,0 +1,19 @@
+[
+  {
+    "date": "2026-12-07",
+    "expressions": [
+      { "term": "after school", "meaning": "학교 끝나고", "en": "I usually have a snack **after school**.", "ko": "나는 보통 학교 끝나고 간식을 먹어." },
+      { "term": "I can't wait", "meaning": "너무 기다려져", "en": "**I can't wait** for winter vacation.", "ko": "겨울방학이 너무 기다려져." },
+      { "term": "It's my turn", "meaning": "내 차례야", "en": "**It's my turn** to pick the show tonight.", "ko": "오늘 밤엔 내가 볼 프로그램을 고를 차례야." }
+    ],
+    "question": {
+      "en": "What do you usually do after school?",
+      "ko": "너는 학교 끝나고 보통 뭐 해?",
+      "hint": "매일 하는 일은 현재형: I usually ~",
+      "answer": {
+        "en": "I usually **go** home and **have** a snack **after school**.",
+        "ko": "나는 학교 끝나면 보통 집에 가서 간식을 먹어."
+      }
+    }
+  }
+]
