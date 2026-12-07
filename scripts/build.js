@@ -32,6 +32,8 @@ function build(dir) {
   const materials = readJSON('data/materials.json');
   const notes = readJSON('data/notes.json');
   const rewrites = fs.existsSync(path.join(base, 'data/rewrites.json')) ? readJSON('data/rewrites.json') : []; // 세션에서 한 말을 Claude가 다듬은 것 (엄마 몫)
+  // 다듬은 말은 뜻(ko)이 카드 앞면이라, 뜻이 없으면 카드로 나오지 않는다
+  rewrites.forEach(r => (r.items || []).forEach((x, i) => { if (x.better && !String(x.ko || '').trim()) console.warn(`! ${dir ? dir + '/' : ''}data/rewrites.json ${r.date} ${i + 1}번째에 ko(뜻)가 없어요`); }));
 
   const ids = patterns.flatMap(p => [p.id, ...(p.aliases || [])]);
   const dup = ids.filter((id, i) => ids.indexOf(id) !== i);

@@ -10,11 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE 매일 15분, 차분한 말하기 공부 도구. 한 화면에 한 가지 일만.
-   IDEA 문장 노트: 빨간 여백선이 있는 공책에 한국어 뜻과 영어 문장을 한 줄씩. 고친 곳은 파란 펜, 틀렸던 곳은 빨간 줄.
-   PICTURE 오늘 말할 문장 목록 자체. 기록 탭은 4주 달력.
-   COLOUR 흰 종이, 먹 검정, 공책 파랑(고친 곳·버튼), 첨삭 빨강(여백선·틀린 곳).
-   TYPE IBM Plex Serif(영어 문장) + IBM Plex Sans KR(화면 글).
-   LAYOUT 한 단, 읽기 폭 720px. 폰은 얇은 앱바와 아래 탭 3개, 넓은 화면은 위 탭. */
+   IDEA 문장 카드 한 묶음: 앞면은 한국어 뜻만, 뒤집으면 영어 문장. 공책 낱장처럼 빨간 여백선, 고친 곳은 파란 펜.
+        패턴 이름 같은 힌트는 앞면에 두지 않고 뒷면에 작게(배울 곳 한 줄).
+   PICTURE 한 장씩 넘기는 카드와 진행 막대. 기록 탭은 4주 달력.
+   COLOUR 흰 종이, 먹 검정, 공책 파랑(영어 면·고친 곳·버튼), 첨삭 빨강(여백선).
+   TYPE IBM Plex Serif(영어 문장) + IBM Plex Sans KR(화면 글·한국어 문장).
+   LAYOUT 한 단, 읽기 폭 720px(카드 560px). 폰은 얇은 앱바와 아래 탭 3개(오늘·복습·기록), 넓은 화면은 위 탭. */
 :root{color-scheme:light dark;
   --bg:light-dark(#fff,#111318);--sf:light-dark(#f2f3f7,#1b1e25);--sf2:light-dark(#e4e7ef,#2a2e38);--paper:light-dark(#fff,#171a21);
   --ink:light-dark(#16181d,#eceef3);--mute:light-dark(#5b6170,#a5abb8);--line:light-dark(#e3e5eb,#2f333e);
@@ -51,15 +52,12 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 }
 /* 공통 */
-main{max-width:720px;margin:0 auto;padding:0 16px 48px}
+main{max-width:720px;margin:0 auto;padding:0 16px 40px}
 .date{color:var(--mute);font-size:14px;margin:22px 0 0}
-.vt{font-size:32px;line-height:1.2;letter-spacing:-.02em;margin:22px 0 12px;font-weight:700}
-.lead{color:var(--mute);font-size:15px;margin:0 0 16px}
-.small{font-size:14px;color:var(--mute);margin:10px 2px 0}
+.vt{font-size:28px;line-height:1.25;letter-spacing:-.02em;margin:20px 0 14px;font-weight:700}
 .meta{color:var(--mute);font-size:14px;margin:4px 0}
 .note{background:var(--sf);border-radius:14px;padding:12px 14px;font-size:15px}
-.note p{margin:0}.note p+p,.note ol+p{margin-top:8px}
-ol.next{margin:6px 0 0;padding-left:20px}ol.next li{margin:2px 0}
+.note p{margin:0}
 .warn{background:var(--redbg);color:var(--red);border-radius:14px;padding:12px 14px;font-size:15px;margin:16px 0 0}
 .card{background:var(--sf);border-radius:18px;padding:16px 18px;margin-top:14px}
 .card h2{font-size:17px;line-height:1.35;margin:0 0 6px}
@@ -69,53 +67,57 @@ ol.next{margin:6px 0 0;padding-left:20px}ol.next li{margin:2px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--sf2);color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;text-align:center;line-height:1.3}
 .btn.pri{background:var(--cover);color:#fff}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--sf);border-radius:12px;padding:3px;gap:3px}
-.seg button{border:0;background:none;border-radius:9px;min-height:36px;padding:4px 12px;font-size:14px;line-height:1.25;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 details{margin-top:10px}
 details summary{cursor:pointer;font-weight:600;font-size:15px;padding:6px 0}
-/* 문장 노트 */
-.sec{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:18px;line-height:1.35;margin:28px 2px 10px}
-.sec span{font-size:14px;color:var(--mute);font-weight:400}
-.sheet{list-style:none;margin:0;padding:0 16px 0 38px;background:var(--paper);border:1px solid var(--line);border-radius:18px;position:relative}
-.sheet::before{content:"";position:absolute;left:20px;top:0;bottom:0;width:2px;background:var(--strike);opacity:.6}
-.it{padding:14px 0;border-top:1px solid var(--line)}
-.it:first-child{border-top:0}
-.lab{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--mute)}
-.ko{margin:0;font-size:16px}
-.enr{display:flex;gap:12px;align-items:flex-start;margin-top:4px}
-.sen{flex:1;margin:0;font:500 21px/1.4 "IBM Plex Serif",serif;padding-top:3px}
-mark,.sen strong{background:none;color:var(--pen);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.was{margin:6px 0 0;font-size:14px;color:var(--mute)}
-.was span{font:italic 400 16px/1.45 "IBM Plex Serif",serif}
+mark,strong{background:none;color:var(--pen);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 del{color:var(--red);text-decoration-thickness:2px}
-.say{border:0;background:var(--sf);color:var(--pen);width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;padding:0}
-.say svg{width:20px;height:20px}
-.peek{display:none;flex:1;align-items:center;justify-content:center;border:1.5px dashed var(--line);background:none;border-radius:12px;min-height:44px;color:var(--pen);font-weight:600;font-size:14px}
-body.hide-en .it:not(.open):not(.keep) .sen,body.hide-en .it:not(.open):not(.keep) .was,body.hide-en .it:not(.open):not(.keep) .say{display:none}
-body.hide-en .it:not(.open):not(.keep) .peek{display:flex}
-/* 더 나은 영어로: 뮤즈의 말 → 내 말 → 다듬은 문장 → 이유. 영어 가리기를 켜면 내 말만 보고 다시 말해 본다 */
-.rw .q,.rw .said{margin:0;font-size:13px;color:var(--mute)}
-.rw .q span{font:400 15px/1.45 "IBM Plex Serif",serif}
-.rw .said{margin-top:3px}
-.rw .said span{font:italic 400 16px/1.45 "IBM Plex Serif",serif}
-.why{margin:6px 0 0;font-size:14px;color:var(--mute)}
-body.hide-en .it:not(.open):not(.keep) .why{display:none}
-.tips{margin:6px 0 0;padding-left:20px}.tips li{margin:3px 0}
-.note+.sheet{margin-top:10px}
-.sub{font-size:14px;color:var(--mute);margin:0 2px 8px}
-details.rwd{margin-top:14px}
-details.rwd .sub{margin:14px 2px 8px}
+/* 카드 묶음: 진행 막대 → 카드 한 장 → 앞·듣기·천천히·다음. 끝에는 끝 카드 */
+.deck{max-width:560px;margin:0 auto}
+.prog{--p:0%;display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.prog .t{flex:1;height:6px;border-radius:3px;background:var(--sf2);overflow:hidden}
+.prog .t i{display:block;height:100%;width:var(--p);background:var(--cover);border-radius:3px;transition:width .3s ease-out}
+.prog .n{flex:none;min-width:3.4em;text-align:right;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.stage.in-next{animation:inNext .24s ease-out}
+.stage.in-prev{animation:inPrev .24s ease-out}
+@keyframes inNext{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes inPrev{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.cardbtn{display:block;width:100%;padding:0;border:0;background:none;text-align:left;perspective:1400px;touch-action:pan-y;-webkit-user-select:none;user-select:none;border-radius:20px}
+/* 두 면을 같은 칸에 겹쳐 두어 긴 문장이면 카드가 길어진다 */
+.card3d{display:grid;min-height:clamp(250px,42vh,370px);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.cardbtn.flip .card3d{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:28px 22px 42px 46px;border-radius:20px;border:1px solid var(--line);background:var(--paper);-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px rgba(35,52,127,.07)}
+.face::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:2px;background:var(--strike);opacity:.6}
+.back{transform:rotateY(180deg);background:var(--penbg);border-color:transparent}
+.cue{font-size:14px;line-height:1.4;color:var(--pen);background:var(--penbg);border-radius:8px;padding:3px 10px}
+.cue b{font:600 15px/1.4 "IBM Plex Serif",serif}
+.face .ko{font-size:22px;line-height:1.55;font-weight:600;word-break:keep-all}
+.face .ko.l{font-size:19px}
+.face .ko.xl{font-size:17px;font-weight:400}
+.face .en{font:500 24px/1.45 "IBM Plex Serif",serif;overflow-wrap:anywhere}
+.face .en.l{font-size:20px}
+.face .en.xl{font-size:18px}
+.face .why{font-size:14px;line-height:1.55;color:var(--mute);word-break:keep-all}
+.fl{position:absolute;right:14px;bottom:12px;width:20px;height:20px;color:var(--mute);opacity:.6}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:16px}
+.nav{width:56px;height:56px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:var(--sf);color:var(--ink)}
+.nav.next{background:var(--cover);color:#fff}
+.nav:disabled{opacity:.35;cursor:default}
+.sb{min-width:52px;height:52px;border-radius:14px;border:0;padding:0 12px;display:grid;place-items:center;background:var(--sf);color:var(--pen);font-size:14px;font-weight:600}
+.sb svg{width:22px;height:22px}
+.again{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:var(--cover);color:#fff;font-weight:600;font-size:16px}
+.again svg{width:20px;height:20px}
+.endcard{min-height:clamp(250px,42vh,370px);border-radius:20px;background:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.endcard .ok{width:64px;height:64px;border-radius:50%;background:var(--cover);color:#fff;display:grid;place-items:center}
+.endcard .ok svg{width:32px;height:32px;stroke-width:2.4}
+.endcard p{margin:0;font-size:20px;font-weight:700}
 /* 기록 */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal .h{font-size:13px;color:var(--mute);text-align:center}
-.cell{aspect-ratio:1;border-radius:10px;background:var(--bg);border:1px solid var(--line);padding:5px 6px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:1.2;font-variant-numeric:tabular-nums}
+.cell{position:relative;aspect-ratio:1;border-radius:10px;background:var(--bg);border:1px solid var(--line);padding:5px 6px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:1.2;font-variant-numeric:tabular-nums}
 .cell b{font-size:12px;font-weight:600}
 .cell.out{opacity:.35}
 .cell.on{background:var(--cover);border-color:var(--cover);color:#fff}
 .cell.today{outline:2px solid var(--pen);outline-offset:1px}
-.cell{position:relative}
 .cell.ask::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--strike)}
 .cell.goal{border:2px dashed var(--red)}
 .cell.goal b{color:var(--red)}
@@ -134,6 +136,8 @@ details.rwd .sub{margin:14px 2px 8px}
 .fixes li:first-child{border-top:0}
 .fixes p{margin:0}
 .fixes .en{font-size:17px}
+.was{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.was span{font:italic 400 16px/1.45 "IBM Plex Serif",serif}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tag{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--bg);color:var(--mute)}
 .tag.o{background:var(--penbg);color:var(--pen)}
@@ -149,7 +153,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menl
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .toast.show{opacity:1}
 @media(min-width:900px){.toast{bottom:24px}}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(prefers-reduced-motion:reduce){.toast,.card3d,.prog .t i{transition:none}.stage.in-next,.stage.in-prev{animation:none}}
 </style>
 </head>
 <body>
@@ -158,34 +162,39 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menl
   <span class="chip" id="chip"></span>
   <nav class="tabs" id="tabs" aria-label="화면">
     <a href="#today" data-v="today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>오늘</span></a>
-    <a href="#note" data-v="note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg><span>노트</span></a>
+    <a href="#review" data-v="review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="14" height="12" rx="2"/><path d="M7 4h11a3 3 0 0 1 3 3v9"/></svg><span>복습</span></a>
     <a href="#log" data-v="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/></svg><span>기록</span></a>
   </nav>
 </div></header>
 <main>
-  <section class="view" id="v-today"><p class="date">불러오는 중…</p></section>
-  <section class="view" id="v-note" hidden></section>
+  <section class="view" id="v-today"><div id="head-today"><p class="date">불러오는 중…</p></div><div class="deck" id="deck-today"></div></section>
+  <section class="view" id="v-review" hidden><div id="head-review"></div><div class="deck" id="deck-review"></div></section>
   <section class="view" id="v-log" hidden></section>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
-import { compile, checkSession, parseLoose, makeBrief, nextFile, sentence, localToday, md, wd, short, monday, addDays } from './core.js';
+import { compile, checkSession, parseLoose, makeBrief, nextFile, sentence, localToday, md, wd, short, monday, addDays, dn } from './core.js';
 
+// 한 묶음 카드 수. 한 장에 15~20초쯤: 오늘 4분 안쪽, 복습 5분 안쪽.
+const TODAY_CARDS = 15;
+const REVIEW_CARDS = 15, RECENT = 10; // 복습 15장 가운데 최근 7일 문장은 10장까지, 나머지는 그 앞의 문장
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const SAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-const sayBtn = t => `<button class="say" type="button" data-say="${esc(sentence(t))}" aria-label="듣기">${SAY}</button>`;
+const ARROW = { 1: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>', '-1': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' };
+const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const AGAIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4.5h4.5"/></svg>';
+const FLIP = '<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 0 1 14.8-5.7"/><path d="M19 2.5v4h-4"/><path d="M20.5 12a8.5 8.5 0 0 1-14.8 5.7"/><path d="M5 21.5v-4h4"/></svg>';
 const MODE = { drive: '운전', home: '집', quick: '퀵 3분' };
-const VIEWS = ['today', 'note', 'log'], OLD = { practice: 'note', muse: 'log' };
+const VIEWS = ['today', 'review', 'log'], OLD = { note: 'review', practice: 'review', muse: 'log' };
 const ASK = 'witchveronica88/english 저장소의 MUSE.md를 읽고, 이 채팅에서 하는 통화는 모두 영어 세션으로 이 안내대로 해 줘.';
 const ask = () => C?.cfg?.ask || ASK;
 const qd = new URLSearchParams(location.search).get('today');
 const today = () => /^\d{4}-\d{2}-\d{2}$/.test(qd || '') ? qd : localToday();
 let T = today();
-const ui = (() => { try { return JSON.parse(localStorage.getItem('en.ui')) || {}; } catch { return {}; } })();
-const saveUi = () => { try { localStorage.setItem('en.ui', JSON.stringify(ui)); } catch {} };
-let B, C, pasted = null;
+let B, C, pasted = null, cur = 'today';
+const D = {}; // 카드 묶음: { cards, i(지금 카드, cards.length면 끝 카드), empty, sig, at }
 
 // 틀린 문장과 고친 문장을 단어 단위로 비교: 빠진 곳은 빨간 줄, 고친 곳은 파란 밑줄
 const words = s => s.split(/\s+/).filter(Boolean);
@@ -200,33 +209,125 @@ function diff(a, b) {
   }
   return { w: A.map((t, i) => ka.has(i) ? esc(t) : `<del>${esc(t)}</del>`).join(' '), r: Z.map((t, j) => kz.has(j) ? esc(t) : `<mark>${esc(t)}</mark>`).join(' ') };
 }
-// 문장 한 줄: 라벨 → 한국어 뜻 → 영어(가리기 가능) → 전에 한 말
-function row(it) {
-  let en = bold(whole(it.en)), was = '';
-  if (it.wrong) { const d = diff(sentence(it.wrong), sentence(it.en)); en = d.r; was = `<p class="was">전에 한 말 <span>${d.w}</span></p>`; }
-  return `<li class="it${it.ko ? '' : ' keep'}">${it.label ? `<p class="lab">${esc(it.label)}</p>` : ''}${it.ko ? `<p class="ko">${esc(it.ko)}</p>` : ''}
-    <div class="enr"><p class="sen">${en}</p><button class="peek" type="button">영어 보기</button>${sayBtn(it.en)}</div>${was}</li>`;
-}
 // 표시용 문장: 첫 글자 대문자, 끝에 마침표 (**표현** 굵게 표시는 남긴다)
 function whole(v) { const t = String(v ?? '').trim(); if (!t) return t; const u = t[0].toUpperCase() + t.slice(1); return /[.?!…"')]$/.test(u.replace(/\*+$/, '')) ? u : u + '.'; }
-const sheet = list => `<ol class="sheet">${list.map(row).join('')}</ol>`;
-// 다듬은 말 한 줄: 뮤즈의 말 → 내 말 → 다듬은 문장(가리기 가능) → 이유
-function rrow(x, lab = true) {
-  return `<li class="it rw">${lab && x.key ? '<p class="lab">꼭 익힐 말</p>' : ''}${x.q ? `<p class="q">뮤즈 <span>${esc(x.q)}</span></p>` : ''}${x.said ? `<p class="said">내 말 <span>${esc(x.said)}</span></p>` : ''}
-    <div class="enr"><p class="sen">${bold(x.better)}</p><button class="peek" type="button">다듬은 문장 보기</button>${sayBtn(x.better)}</div>${x.why ? `<p class="why">${esc(x.why)}</p>` : ''}</li>`;
-}
-const rsheet = (list, lab) => `<ol class="sheet">${list.map(x => rrow(x, lab)).join('')}</ol>`;
-const tipsBox = r => r.tips.length ? `<div class="note"><p><b>자주 나온 실수</b></p><ul class="tips">${r.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '';
-// 오늘 화면에는 꼭 익힐 말만 (표시가 없으면 앞의 5개), 전부는 노트에
-function rwPart(r) {
-  const k = r.items.filter(x => x.key), list = k.length ? k : r.items.slice(0, 5), cut = list.length < r.items.length;
-  return `<h2 class="sec">다듬은 말<span>${k.length && cut ? '꼭 익힐 말 ' : ''}${list.length}개</span></h2>${rsheet(list, false)}
-    ${cut ? `<p class="small"><a href="#note">다듬은 말 전체 ${r.items.length}개</a></p>` : ''}`;
-}
-const tools = () => `<div class="tools">
-  <div class="seg" role="group" aria-label="영어 표시">${[[false, '영어 보기'], [true, '영어 가리기']].map(([v, l]) => `<button type="button" data-hide="${v}" aria-pressed="${!!ui.hide === v}">${l}</button>`).join('')}</div>
-  <div class="seg" role="group" aria-label="듣기 속도">${[[1, '보통 속도'], [0.75, '느린 속도']].map(([r, l]) => `<button type="button" data-rate="${r}" aria-pressed="${(ui.rate || 1) === r}">${l}</button>`).join('')}</div></div>`;
+const same = s => sentence(s).toLowerCase();
 const problemsBox = () => C.problems.length ? `<details class="warn"><summary>읽지 못한 기록 파일 ${C.problems.length}개</summary>${C.problems.map(p => `<p><b>${esc(p.file)}</b> · ${esc(p.err.join(' / '))}</p>`).join('')}</details>` : '';
+
+/* ── 카드 한 장: 앞은 한국어 뜻(새 표현·오늘 질문만 위에 작은 표), 뒤는 영어 문장과 배울 곳 한 줄.
+      탭하면 뒤집히고, 영어 쪽으로 뒤집을 때 소리도 낸다. 고친 문장은 고친 곳에 밑줄(틀렸던 문장은 내지 않는다). ── */
+function cardHtml(it) {
+  const d = it.wrong ? diff(sentence(it.wrong), sentence(it.en)) : null, n = sentence(it.en).length, k = it.ko.length;
+  return `<button class="cardbtn" type="button"><span class="card3d">
+    <span class="face front">${it.cue ? `<span class="cue">${it.cue}</span>` : ''}<span class="ko${k > 90 ? ' xl' : k > 36 ? ' l' : ''}">${esc(it.ko)}</span>${FLIP}</span>
+    <span class="face back" aria-hidden="true"><span class="en${n > 150 ? ' xl' : n > 60 ? ' l' : ''}" lang="en">${d ? d.r : bold(whole(it.en))}</span>${it.why ? `<span class="why">${esc(it.why)}</span>` : ''}</span>
+  </span></button>`;
+}
+const nav = (k, off = false) => `<button class="nav${k > 0 ? ' next' : ''}" type="button" data-nav="${k}" aria-label="${k > 0 ? '다음 카드' : '앞 카드'}"${off ? ' disabled' : ''}>${ARROW[k]}</button>`;
+const sayBtns = en => { const s = esc(sentence(en)); return `<button class="sb" type="button" data-say="${s}" aria-label="듣기">${SAY}</button><button class="sb" type="button" data-say="${s}" data-slow>천천히</button>`; };
+
+/* ── 카드 묶음 ── */
+function setDeck(name, cards, empty) {
+  const sig = cards.map(c => c.en).join('|'), old = D[name];
+  D[name] = { cards, empty, sig, i: old && old.sig === sig ? old.i : 0, at: null }; // 같은 묶음이면 보던 자리 그대로
+  drawDeck(name);
+}
+// 진행 막대: 넘길 때는 앞 자리에서 새 자리로 움직인다
+const prog = (i, n, at) => `<div class="prog" style="--p:${at * 100}%" aria-hidden="true"><span class="t"><i></i></span><span class="n">${Math.min(i + 1, n)}/${n}</span></div>`;
+function drawDeck(name, dir = 0) {
+  const d = D[name], n = d.cards.length, el = $('deck-' + name), anim = dir > 0 ? ' in-next' : dir < 0 ? ' in-prev' : '';
+  const at = n ? Math.min(d.i, n) / n : 0, from = dir && d.at != null ? d.at : at; d.at = at;
+  const bar = n ? prog(d.i, n, from) : '';
+  if (d.i >= n) {
+    el.innerHTML = `${bar}<div class="stage${anim}"><div class="endcard">${n ? `<span class="ok">${CHECK}</span><p>${n}장 완료</p>` : `<p>${esc(d.empty)}</p>`}</div></div>
+      ${n ? `<div class="ctrl">${nav(-1)}<button class="again" type="button" data-again>${AGAIN}다시 보기</button></div>` : ''}`;
+  } else {
+    const it = d.cards[d.i];
+    el.innerHTML = `${bar}<div class="stage${anim}">${cardHtml(it)}</div><div class="ctrl">${nav(-1, d.i === 0)}${sayBtns(it.en)}${nav(1)}</div>`;
+  }
+  if (n && from !== at) { const pr = el.querySelector('.prog'); void pr.offsetWidth; pr.style.setProperty('--p', at * 100 + '%'); }
+}
+function move(k) {
+  const d = D[cur]; if (!d) return;
+  const i = Math.max(0, Math.min(d.cards.length, d.i + k));
+  if (i === d.i) return;
+  d.i = i; drawDeck(cur, k);
+  const el = $('deck-' + cur);
+  (el.querySelector(`[data-nav="${k}"]:not(:disabled)`) || el.querySelector('[data-again]') || el.querySelector('.cardbtn'))?.focus({ preventScroll: true });
+}
+function flip(btn) {
+  const on = btn.classList.toggle('flip');
+  btn.querySelector('.front').setAttribute('aria-hidden', String(on));
+  btn.querySelector('.back').setAttribute('aria-hidden', String(!on));
+  if (on) { const d = D[cur]; say(sentence(d.cards[d.i].en)); }
+}
+
+/* ── 카드 고르기 ── */
+// 같은 문장은 한 묶음에 한 번만. 한국어 뜻이 없는 문장은 카드로 만들지 않는다.
+function deck(list, max, seen = new Set()) {
+  const out = [];
+  for (const it of list) { if (!it.en || !it.ko) continue; const k = same(it.en); if (seen.has(k)) continue; seen.add(k); out.push(it); if (out.length >= max) break; }
+  return out;
+}
+const fresh = (list, seen) => deck(list, Infinity, new Set(seen));
+// 그날 안에서는 늘 같은 순서, 날이 바뀌면 다른 순서
+function mix(list, seed) {
+  const a = list.slice(); let s = seed >>> 0;
+  const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+// 하루 몫: 줄 세운 목록에서 날마다 다음 자리부터 k개. 며칠에 걸쳐 모두 고루 돌아간다.
+const turn = (list, k, day) => { k = Math.min(k, list.length); if (k <= 0) return []; const s0 = (day * k) % list.length; return Array.from({ length: k }, (_, j) => list[(s0 + j) % list.length]); };
+const byDate = (x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0);
+
+// 카드 재료. 새로 배우는 표현과 오늘 질문은 앞면 위에 표(cue)를 달고, 복습 때는 표 없이 뒷면에 배울 곳으로.
+const termCue = e => `<b lang="en">${esc(e.term)}</b> ${esc(e.meaning)}`;
+const exprCards = (m, isNew) => (m?.expressions || []).flatMap(e => [[e.en || e.term, e.ko], [e.en2, e.ko2]].filter(([en]) => en)
+  .map(([en, ko]) => ({ ko, en, date: m.date, ...(isNew ? { cue: termCue(e) } : { why: `${e.term} · ${e.meaning}` }) })));
+const qCards = (m, isNew) => { const q = m?.question; return [...(isNew && q?.en ? [{ cue: '오늘 질문', ko: q.ko, en: q.en }] : []), ...(q?.answer?.en ? [{ ...(isNew ? { cue: '예시 답' } : {}), ko: q.answer.ko, en: q.answer.en, date: m.date }] : [])]; };
+const rwCards = r => r.items.map(x => ({ ko: x.ko, en: x.better, why: x.why, key: x.key, date: r.date }));
+const pickCard = p => ({ ko: p.pick.ko, en: p.pick.en, wrong: p.pick.wrong, why: p.name });
+
+/* ── 오늘: 세션 전에는 복습할 문장 → 지난 세션 다듬은 말의 꼭 익힐 말 → 새 표현 → 오늘 질문·예시 답.
+      세션 뒤에는 그날 배운 문장과 고친 문장. ── */
+function todayCards() {
+  const c = C, m = c.material;
+  if (c.todaySessions.length) {
+    const cards = deck([...c.todayLearned.map(l => ({ ko: l.ko, en: l.en })), ...c.todayFixes.map(f => ({ ko: f.ko, en: f.right, wrong: f.wrong, why: f.name }))], TODAY_CARDS);
+    if (cards.length) return cards;
+  }
+  const rw = c.rewrites[0] ? rwCards(c.rewrites[0]) : [], keys = rw.filter(x => x.key);
+  return deck([...c.due.map(pickCard), ...(keys.length ? keys : rw.slice(0, 5)), ...exprCards(m, true), ...qCards(m, true)], TODAY_CARDS);
+}
+function drawToday() {
+  const c = C, cards = todayCards(), min = c.todaySessions.reduce((a, s) => a + (s.minutes || 0), 0);
+  $('head-today').innerHTML = `${problemsBox()}<h1 class="vt">${c.todaySessions.length ? `오늘 세션 · ${min}분` : `오늘 말할 문장 ${cards.length}개`}</h1>`;
+  setDeck('today', cards, '오늘 카드 없음');
+}
+
+/* ── 복습: 쌓인 문장에서 날마다 최대 15장. 데이터가 늘어도 화면은 그대로다.
+      미뤄진 복습 문장 → 최근 7일 문장(고친·배운 문장, 다듬은 말) → 그 앞의 문장(연습 문장, 지난 표현 포함)을 날마다 돌아가며.
+      오늘 카드에 나온 문장은 뺀다. ── */
+function reviewCards() {
+  const c = C, day = dn(T), seen = new Set(todayCards().map(it => same(it.en)));
+  const head = deck(c.later.map(pickCard), REVIEW_CARDS, seen);
+  const mine = [...c.patterns.flatMap(p => p.examples.map(e => ({ ko: e.ko, en: e.right, wrong: e.wrong, why: p.id === 'say' ? '' : p.name, date: e.date }))), ...c.rewrites.flatMap(rwCards)];
+  const isNew = it => it.date && day - dn(it.date) <= 7;
+  const recent = fresh(mine.filter(isNew).sort(byDate).reverse(), seen);
+  const older = fresh([...c.patterns.flatMap(p => p.drills.map(d => ({ ko: d.ko, en: d.en, why: p.name, date: '' }))), ...mine.filter(it => !isNew(it)),
+    ...c.materials.filter(mt => mt !== c.material).flatMap(mt => [...exprCards(mt, false), ...qCards(mt, false)])].sort(byDate), [...seen, ...recent.map(it => same(it.en))]);
+  const room = REVIEW_CARDS - head.length;
+  let kOld = Math.min(older.length, Math.max(room - RECENT, 0));
+  const kNew = Math.min(recent.length, room - kOld);
+  kOld = Math.min(older.length, room - kNew);
+  return [...head, ...mix([...turn(recent, kNew, day), ...turn(older, kOld, day)], day)];
+}
+function drawReview() {
+  const cards = reviewCards();
+  $('head-review').innerHTML = `<h1 class="vt">복습 문장 ${cards.length}개</h1>`;
+  setDeck('review', cards, '복습 카드 없음');
+}
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800); }
 async function copy(text, msg = '복사 완료') {
@@ -234,71 +335,18 @@ async function copy(text, msg = '복사 완료') {
   catch { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
   toast(msg);
 }
-function say(text) {
+function say(text, slow) {
   if (!('speechSynthesis' in window)) { toast('읽어 주기 미지원'); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US'; u.rate = ui.rate || 1;
-  const v = speechSynthesis.getVoices().find(v => /^en[-_]US/i.test(v.lang));
+  u.lang = 'en-US'; u.rate = slow ? 0.7 : 0.95;
+  const vs = speechSynthesis.getVoices().filter(v => /^en[-_]US/i.test(v.lang));
+  const v = vs.find(v => /Samantha|Google US English|Aria|Jenny/i.test(v.name)) || vs[0];
   if (v) u.voice = v;
   speechSynthesis.speak(u);
 }
 
-/* ── 오늘: 오늘 말할 문장 하나의 목록 ── */
-function drawToday() {
-  const c = C, head = problemsBox();
-  const pick = (cc, k) => cc.items.filter(i => i.kind === k);
-  if (c.todaySessions.length) {
-    // 세션을 한 뒤: 복습 결과 → 잘 말한·배운·고친 문장 → 다듬은 말(있으면) → 다음 세션 복습
-    const min = c.todaySessions.reduce((a, s) => a + (s.minutes || 0), 0), tr = c.todayReviews;
-    const fixes = c.todayFixes.map(f => ({ label: f.name, ko: f.ko, en: f.right, wrong: f.wrong }));
-    const learned = c.todayLearned.map(l => ({ ko: l.ko, en: l.en })), good = c.todayGood.map(x => ({ en: x }));
-    const nrv = pick(compile(B, addDays(T, 1)), 'review'), rwT = c.rewrites.find(r => r.date === T);
-    $('v-today').innerHTML = `${head}
-      <h1 class="vt">오늘 세션 · ${min}분</h1>
-      ${tr.length ? `<div class="tags" style="margin-bottom:14px">${tr.map(r => `<span class="tag ${r.r === 'O' ? 'o' : 'x'}">${esc(r.name)} · ${r.r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}</div>` : ''}
-      ${tools()}
-      ${good.length ? `<h2 class="sec">잘 말한 문장<span>${good.length}개</span></h2>${sheet(good)}` : ''}
-      ${learned.length ? `<h2 class="sec">오늘 영어로 배운 문장<span>${learned.length}개</span></h2>${sheet(learned)}` : ''}
-      ${fixes.length ? `<h2 class="sec">오늘 고친 문장<span>${fixes.length}개</span></h2>${sheet(fixes)}` : ''}
-      ${rwT ? rwPart(rwT) : ''}
-      ${nrv.length ? `<h2 class="sec">다음 세션 복습<span>${nrv.length}개</span></h2><div class="note"><ol class="next">${nrv.map(r => `<li>${esc(r.label)}</li>`).join('')}</ol></div>` : ''}`;
-    return;
-  }
-  // 세션 전: 오늘 말할 문장(복습 → 새 표현 → 오늘 질문) → 지난 세션 다듬은 말
-  const rv = pick(c, 'review'), ex = pick(c, 'expr').map(e => ({ ...e, label: e.label + (e.used ? ' · 세션에서 씀' : '') }));
-  const q = [...pick(c, 'q'), ...pick(c, 'ans')];
-  $('v-today').innerHTML = `${head}
-    <h1 class="vt">오늘 말할 문장 ${rv.length + ex.length + pick(c, 'q').length}개</h1>
-    ${tools()}
-    ${rv.length ? `<h2 class="sec">복습<span>${rv.length}개</span></h2>${sheet(rv)}` : ''}
-    ${ex.length ? `<h2 class="sec">새 표현<span>${ex.length}개</span></h2>${sheet(ex)}` : ''}
-    ${q.length ? `<h2 class="sec">오늘 질문</h2>${sheet(q)}` : ''}
-    ${c.rewrites[0] ? rwPart(c.rewrites[0]) : ''}`;
-}
-
-/* ── 노트: 다듬은 말과 쌓인 문장 ── */
-function drawNote() {
-  const c = C;
-  const good = c.sessions.flatMap(s => s.good.map(x => ({ en: x }))).reverse();
-  const exprs = c.materials.flatMap(m => m.expressions.map(e => ({ label: `${e.term} · ${e.meaning}${e.used ? ' · 세션에서 씀' : ''}`, ko: e.ko, en: e.en || e.term })));
-  const pat = p => `<h2 class="sec">${esc(p.name)}<span>${p.examples.length && p.examples.every(e => !e.wrong) ? `문장 ${p.examples.length}개` : `실수 ${p.count}회`}${p.graduated ? ' · 익힘' : p.next <= T ? ' · 오늘 복습' : ''}</span></h2>
-    ${sheet(p.examples.length ? p.examples.slice().reverse().map(e => ({ ko: e.ko, en: e.right, wrong: e.wrong })) : p.drills.map(d => ({ ko: d.ko, en: d.en })))}`;
-  // 다듬은 말: 가장 최근 것은 펼쳐 두고, 지난 것은 접힌 칸 안에 날짜별로
-  const [rw, ...old] = c.rewrites;
-  const rwBlock = rw ? `<h2 class="sec">다듬은 말<span>${rw.items.length}개</span></h2>${tipsBox(rw)}${rsheet(rw.items)}
-    ${old.length ? `<details class="rwd"><summary>지난 다듬은 말 ${old.reduce((a, r) => a + r.items.length, 0)}개</summary>${old.map(r => `<p class="sub">${md(r.date)}</p>${tipsBox(r)}${rsheet(r.items)}`).join('')}</details>` : ''}` : '';
-  const weak = c.weak.map(w => { const l = w.log.at(-1); return `<li><b>${esc(w.label)}</b>${l ? ` · ${esc(l.note)}` : ''}</li>`; }).join('');
-  $('v-note').innerHTML = `<h1 class="vt">내 문장 노트</h1>
-    ${tools()}
-    ${rwBlock}
-    ${[...c.dueAll, ...c.upcoming, ...c.grads].map(pat).join('')}
-    ${exprs.length ? `<h2 class="sec">배운 표현<span>${exprs.length}개</span></h2>${sheet(exprs)}` : ''}
-    ${good.length ? `<h2 class="sec">잘 말한 문장<span>${good.length}개</span></h2>${sheet(good)}` : ''}
-    ${weak ? `<div class="card"><h2>발음 약점</h2><ul>${weak}</ul></div>` : ''}`;
-}
-
-/* ── 기록: 진행과 뮤즈 연결 ── */
+/* ── 기록: 진행, 세션 목록(최근 5개, 나머지는 접힌 칸), 코치 노트, 뮤즈 연결 ── */
 function drawLog() {
   const c = C, g = c.goal, focus = c.cfg.focus || [], cfg = c.cfg;
   const by = {}; c.sessions.forEach(s => { (by[s.date] ||= []).push(s); });
@@ -313,17 +361,24 @@ function drawLog() {
   }
   const maxPer = Math.max(1, ...c.weeks.map(w => w.per || 0));
   const bars = focus.length && c.weeks.filter(w => w.sessions).length > 1 ? `<div class="card"><h2>주별 집중 패턴 실수</h2><div class="bars">${c.weeks.map(w => `<div class="bar"><span>${short(w.from)}주</span><span class="t"><i style="width:${w.per == null ? 0 : Math.round(w.per / maxPer * 100)}%"></i></span><span class="v">${w.sessions ? `${w.n}회 · 세션당 ${w.per.toFixed(1)}` : '세션 없음'}</span></div>`).join('')}</div></div>` : '';
-  const rwFiles = new Set(c.rewrites.flatMap(r => r.files));
-  const sess = c.sessions.slice().reverse().map(s => `<div class="sess"><h3>${md(s.date)} ${wd(s.date)}요일 · ${s.minutes}분${s.mode ? ` · ${MODE[s.mode] || esc(s.mode)}` : ''}</h3>
+  // 다듬은 말은 그 묶음의 마지막 세션 밑에 접어 둔다. 아직 다듬지 않은 세션에는 '다듬을 말' 표.
+  const covered = new Set(c.rewrites.flatMap(r => r.files)), rwAt = new Map();
+  c.rewrites.forEach(r => { const host = [...r.files].reverse().find(f => c.sessions.some(s => s.file === f)); if (host && !rwAt.has(host)) rwAt.set(host, r); });
+  const fold = (title, list) => list.length ? `<details><summary>${title} ${list.length}개</summary><ul class="fixes">${list.join('')}</ul></details>` : '';
+  const one = s => { const rw = rwAt.get(s.file); return `<div class="sess"><h3>${md(s.date)} ${wd(s.date)}요일 · ${s.minutes}분${s.mode ? ` · ${MODE[s.mode] || esc(s.mode)}` : ''}</h3>
     ${s.topic ? `<p>${esc(s.topic)}</p>` : ''}${s.summary ? `<p class="meta">${esc(s.summary)}</p>` : ''}
-    ${Object.keys(s.reviews).length || s.used.length || s.askedFirst || s.said.length || rwFiles.has(s.file) ? `<div class="tags">${s.askedFirst ? '<span class="tag o">먼저 하자고 함</span>' : ''}${rwFiles.has(s.file) ? '<span class="tag o">다듬은 말</span>' : s.said.length ? `<span class="tag">다듬을 말 ${s.said.length}개</span>` : ''}${Object.entries(s.reviews).map(([k, r]) => `<span class="tag ${r === 'O' ? 'o' : 'x'}">복습 ${esc(c.patterns.find(p => p.id === c.idOf(k))?.name || k)} ${r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}${s.used.map(u => `<span class="tag o">${esc(u)} 씀</span>`).join('')}</div>` : ''}
-    ${s.mistakes.length ? `<details><summary>고친 문장 ${s.mistakes.length}개</summary><ul class="fixes">${s.mistakes.map(m => { const d = diff(sentence(m.wrong), sentence(m.right)); return `<li><p class="was"><span>${d.w}</span></p><p class="en">${d.r}</p></li>`; }).join('')}</ul></details>` : ''}
-    ${s.learned.length ? `<details><summary>영어로 배운 문장 ${s.learned.length}개</summary><ul class="fixes">${s.learned.map(l => `<li><p class="en">${esc(sentence(l.en))}</p>${l.ko ? `<p class="was">${esc(l.ko)}</p>` : ''}</li>`).join('')}</ul></details>` : ''}
-    ${s.good.length ? `<details><summary>잘 말한 문장 ${s.good.length}개</summary><ul class="fixes">${s.good.map(x => `<li><p class="en">${esc(sentence(x))}</p></li>`).join('')}</ul></details>` : ''}</div>`).join('');
+    ${Object.keys(s.reviews).length || s.used.length || s.askedFirst || (s.said.length && !covered.has(s.file)) ? `<div class="tags">${s.askedFirst ? '<span class="tag o">먼저 하자고 함</span>' : ''}${s.said.length && !covered.has(s.file) ? `<span class="tag">다듬을 말 ${s.said.length}개</span>` : ''}${Object.entries(s.reviews).map(([k, r]) => `<span class="tag ${r === 'O' ? 'o' : 'x'}">복습 ${esc(c.patterns.find(p => p.id === c.idOf(k))?.name || k)} ${r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}${s.used.map(u => `<span class="tag o">${esc(u)} 씀</span>`).join('')}</div>` : ''}
+    ${fold('고친 문장', s.mistakes.map(m => { const d = diff(sentence(m.wrong), sentence(m.right)); return `<li><p class="was"><span>${d.w}</span></p><p class="en">${d.r}</p></li>`; }))}
+    ${fold('영어로 배운 문장', s.learned.map(l => `<li><p class="en">${esc(sentence(l.en))}</p>${l.ko ? `<p class="was">${esc(l.ko)}</p>` : ''}</li>`))}
+    ${fold('잘 말한 문장', s.good.map(x => `<li><p class="en">${esc(sentence(x))}</p></li>`))}
+    ${rw ? fold('다듬은 말', rw.items.map(x => `<li><p class="en">${bold(whole(x.better))}</p>${x.ko ? `<p class="was">${esc(x.ko)}</p>` : ''}</li>`)) : ''}</div>`; };
+  const list = c.sessions.slice().reverse();
+  const sess = list.slice(0, 5).map(one).join('') + (list.length > 5 ? `<details><summary>지난 세션 ${list.length - 5}개</summary>${list.slice(5).map(one).join('')}</details>` : '');
   const ck = c.checks;
   const checks = !cfg.monthlyQuestion ? '' : `<div class="card"><h2>1분 답</h2><p class="en" style="font-size:18px">${esc(cfg.monthlyQuestion)}</p>
     ${ck.length ? `<div class="scroll"><table><thead><tr><th>날짜</th><th>단어</th><th>분당</th><th>멈칫</th><th>군말</th><th>한국어</th><th>집중 실수</th></tr></thead><tbody>
       ${ck.map(x => `<tr><td>${short(x.date)}</td><td>${x.words}</td><td>${x.wpm ?? '-'}</td><td>${x.pauses ?? '-'}</td><td>${x.fillers}</td><td>${x.korean ?? '-'}</td><td>${x.focusErrors}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;
+  const weak = c.weak.map(w => { const l = w.log.at(-1); return `<li><b>${esc(w.label)}</b>${l ? ` · ${esc(l.note)}` : ''}</li>`; }).join('');
   const [n, ...old] = c.notes;
   const notes = n ? `<div class="card"><h2>코치 노트</h2><p>${esc(n.body)}</p>${old.length ? `<details><summary>지난 노트 ${old.length}개</summary>${old.map(x => `<p><b>${short(x.date)} ${esc(x.title || '')}</b><br>${esc(x.body)}</p>`).join('')}</details>` : ''}</div>` : '';
   const rules = (cfg.rules || []).map(r => `<li><b>${esc(r.t)}</b> · ${esc(r.d)}</li>`).join('');
@@ -342,7 +397,7 @@ function drawLog() {
     <div class="card"><div class="cal">${['월', '화', '수', '목', '금', '토', '일'].map(h => `<span class="h">${h}</span>`).join('')}${cells}</div></div>
     ${bars}
     <div class="card"><h2>세션 ${c.sessions.length}회 · ${c.minutes}분</h2>${sess}</div>
-    ${checks}${notes}${muse}`;
+    ${checks}${weak ? `<div class="card"><h2>발음 연습</h2><ul>${weak}</ul></div>` : ''}${notes}${muse}`;
   if (pasted) drawPaste();
 }
 function drawPaste() {
@@ -377,22 +432,30 @@ function drawPaste() {
 /* ── 화면 전환·이벤트 ── */
 function route() {
   const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : OLD[h] || 'today';
+  cur = v;
   VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
   document.querySelectorAll('#tabs a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
-function setHide(v) {
-  ui.hide = v; saveUi();
-  document.body.classList.toggle('hide-en', v);
-  document.querySelectorAll('.it.open').forEach(x => x.classList.remove('open'));
-  document.querySelectorAll('[data-hide]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hide === String(v))));
-}
+// 밀어서 넘기기: 왼쪽으로 밀면 다음 카드, 오른쪽으로 밀면 앞 카드. 밀고 난 뒤의 탭은 뒤집기로 치지 않는다.
+let sx = null, sy = 0, swiped = false;
+document.addEventListener('pointerdown', e => { if (e.target.closest('.cardbtn,.endcard')) { sx = e.clientX; sy = e.clientY; } else sx = null; });
+document.addEventListener('pointercancel', () => { sx = null; });
+document.addEventListener('pointerup', e => {
+  if (sx === null) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) { swiped = true; setTimeout(() => { swiped = false; }, 350); move(dx < 0 ? 1 : -1); }
+});
+document.addEventListener('keydown', e => {
+  if (!D[cur] || e.target.closest('textarea,input') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1);
+});
 document.addEventListener('click', e => {
   const t = e.target.closest('button,a');
   if (!t) return;
-  if (t.dataset.say) say(t.dataset.say);
-  else if (t.classList.contains('peek')) t.closest('.it').classList.add('open');
-  else if (t.dataset.hide) setHide(t.dataset.hide === 'true');
-  else if (t.dataset.rate) { ui.rate = +t.dataset.rate; saveUi(); document.querySelectorAll('[data-rate]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.rate === ui.rate))); }
+  if (t.classList.contains('cardbtn')) { if (!swiped) flip(t); }
+  else if (t.dataset.nav) move(+t.dataset.nav);
+  else if (t.hasAttribute('data-again')) { D[cur].i = 0; drawDeck(cur, -1); $('deck-' + cur).querySelector('.cardbtn')?.focus({ preventScroll: true }); }
+  else if (t.dataset.say) say(t.dataset.say, t.hasAttribute('data-slow'));
   else if (t.dataset.copy === 'brief') copy(makeBrief(C, T, nextFile(B, T)), '브리프 복사 완료');
   else if (t.dataset.copy === 'ask') copy(ask(), '복사 완료');
   else if (t.id === 'logCheck') { pasted = $('logIn').value; drawPaste(); }
@@ -419,14 +482,14 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { wa
 function render() {
   T = today(); C = compile(B, T);
   $('chip').textContent = `이번 주 ${C.weekCount}${C.goal ? `/${C.goal.perWeek}` : '회'}`;
-  drawToday(); drawNote(); drawLog();
+  drawToday(); drawReview(); drawLog();
 }
 async function boot() {
   route();
-  document.body.classList.toggle('hide-en', !!ui.hide);
+  if ('speechSynthesis' in window) speechSynthesis.getVoices(); // 목소리 목록을 미리 불러 둔다
   watch();
   try { B = await load(); } catch (e) {
-    $('v-today').innerHTML = '<h1 class="vt">기록 불러오기 실패</h1>';
+    $('head-today').innerHTML = '<h1 class="vt">기록 불러오기 실패</h1>';
     return;
   }
   render();

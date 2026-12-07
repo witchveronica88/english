@@ -98,7 +98,9 @@ export function compile(b, today) {
     if (!P.has(id)) P.set(id, blank({ id, name: m.name, rule: m.rule || id, cat: m.cat || 'grammar', provisional: true }));
     return P.get(id);
   };
-  const order = (x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : str(x.file) < str(y.file) ? -1 : 1);
+  // 같은 날 세션은 만든 순서대로: 2026-12-07.json → 2026-12-07-2.json → -3 … (글자 순서로는 -2가 앞에 온다)
+  const seq = f => +(/^-(\d+)\.json$/.exec(str(f).split('/').pop().slice(10))?.[1] || 1);
+  const order = (x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : seq(x.file) - seq(y.file) || (str(x.file) < str(y.file) ? -1 : str(x.file) > str(y.file) ? 1 : 0));
   const all = (b.sessions || []).slice().sort(order);
   const me = all;
 
@@ -188,9 +190,9 @@ export function compile(b, today) {
   mats.forEach(m => m.expressions.forEach(e => { const t = bareExpr(e.term); e.used = !!t && usedSet.some(u => u === t || u.includes(t) || (u.length >= 6 && t.includes(u))); }));
   const material = mats.filter(m => m.date <= today).pop() || mats[0] || null;
 
-  // 더 나은 영어로: 세션에서 한 말(said)을 Claude가 다듬은 것. 최근 날짜부터. 아직 다듬지 않은 세션은 waiting.
-  const rewrites = (b.rewrites || []).map(r => ({ date: str(r.date), files: (r.files || []).map(str), tips: (r.tips || []).map(str).filter(Boolean),
-    items: (r.items || []).map(x => ({ q: str(x.q), said: str(x.said), better: str(x.better), why: str(x.why), key: !!x.key })).filter(x => x.better) }))
+  // 다듬은 말: 세션에서 한 말(said)을 Claude가 다듬은 것(better)과 그 뜻(ko). 최근 날짜부터. 아직 다듬지 않은 세션은 waiting.
+  const rewrites = (b.rewrites || []).map(r => ({ date: str(r.date), files: (r.files || []).map(str),
+    items: (r.items || []).map(x => ({ q: str(x.q), said: str(x.said), better: str(x.better), ko: str(x.ko), why: str(x.why), key: !!x.key })).filter(x => x.better) }))
     .filter(r => DATE.test(r.date) && r.date <= today && r.items.length).sort((x, y) => (x.date < y.date ? 1 : -1));
   const covered = new Set(rewrites.flatMap(r => r.files));
   const waiting = me.filter(s => s.said.length && !covered.has(s.file));
