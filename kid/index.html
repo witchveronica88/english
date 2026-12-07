@@ -12,15 +12,15 @@
 <style>
 /* 아이 페이지. 엄마 페이지(맨 위 index.html)와 따로 만든 단순한 화면이고, 계산은 같은 core.js가 한다.
    VOICE 초록 앵무새 친구가 반말로 짧게 말을 건다. 글은 줄이고 나머지는 그림 기호로.
-   IDEA 낱말 카드: 한국어 뜻을 보고 영어로 말해 본 다음 👀로 뒤집어 확인하고 🔊로 듣고 따라 한다.
-   PICTURE 앵무새 말풍선, 낱말 카드, 스티커 판.
+   IDEA 낱말 카드 한 묶음: 한 장씩 보고, 탭하면 한국어 ↔ 영어. 묶음마다 장 수가 정해져 있고 끝 카드가 있다.
+   PICTURE 앵무새 말풍선, 뒤집히는 카드, 끝 카드의 스티커.
    COLOUR 연두 바탕, 초록(앵무새·버튼), 해바라기 노랑(형광펜·힌트·메달), 빨강은 틀렸던 낱말에만.
    TYPE Jua(제목·한국어 문장) + Gowun Dodum(작은 글) + Nunito(영어).
-   LAYOUT 한 단 560px. 아래 탭 2개(☀️ 오늘, ⭐ 모음), 위 ⚙️는 어른용 화면. */
+   LAYOUT 한 단 560px. 아래 탭 2개(☀️ 오늘, 🔁 복습), 위 ⚙️는 어른용 화면. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f3faf5,#0f1913);--card:light-dark(#fff,#18261d);--sf:light-dark(#e8f5ed,#1f3227);
+  --bg:light-dark(#f3faf5,#0f1913);--card:light-dark(#fff,#18261d);--back:light-dark(#ebf9f0,#1d3427);--sf:light-dark(#e8f5ed,#1f3227);
   --ink:light-dark(#1d2b22,#e8f3ec);--mute:light-dark(#5b7064,#9db4a6);--line:light-dark(#d8eadf,#2a4134);
-  --green:light-dark(#1d8752,#62d49c);--greenbg:light-dark(#d7f1e1,#1b3a29);--edge:light-dark(#b9e0c8,#0a1d12);
+  --green:light-dark(#1d8752,#62d49c);--greenbg:light-dark(#d7f1e1,#1b3a29);--edge:light-dark(#b9e0c8,#0a1d12);--deep:light-dark(#11683d,#3aa874);
   --pill:light-dark(#cdeed9,#2c4d39);--mark:light-dark(#ffe17a,#6a5416);--sunbg:light-dark(#fff1c4,#3a3217);--sunink:light-dark(#7a5300,#ffd86b);
   --red:light-dark(#d4473b,#f28b80);--redbg:light-dark(#fde8e6,#3b1f1c);--shadow:light-dark(rgba(29,80,50,.08),rgba(0,0,0,.35))}
 *{box-sizing:border-box;min-width:0}
@@ -29,8 +29,8 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:var(--green)}
-:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-h1,h2,.ko,.big,.tabs a,.more summary{font-family:Jua,"Gowun Dodum",system-ui,sans-serif;font-weight:400}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+h1,h2,.ko,.big,.tabs a,.again{font-family:Jua,"Gowun Dodum",system-ui,sans-serif;font-weight:400}
 [lang=en]{font-family:Nunito,system-ui,sans-serif}
 /* 위: 앵무새와 ⚙️ */
 .top{position:sticky;top:0;z-index:10;background:var(--bg)}
@@ -46,70 +46,75 @@ h1,h2,.ko,.big,.tabs a,.more summary{font-family:Jua,"Gowun Dodum",system-ui,san
 .tabs .ic{font-size:26px;line-height:1}
 .tabs a[aria-current=page]{background:var(--greenbg);color:var(--green)}
 main{max-width:560px;margin:0 auto;padding:0 16px 24px}
-.date{color:var(--mute);font-size:14px;margin:10px 4px 0}
 /* 앵무새 말풍선 */
-.hello{display:flex;align-items:flex-end;gap:12px;margin:8px 0 4px}
-.bird{flex:none;width:86px;height:86px}
+.hello{display:flex;align-items:flex-end;gap:10px;margin:6px 0 2px}
+.bird{flex:none;width:72px;height:72px}
 .bird svg{width:100%;height:100%;display:block}
-.bubble{position:relative;flex:1;background:var(--card);border-radius:22px;padding:14px 16px;margin-bottom:16px;box-shadow:0 3px 0 var(--line),0 8px 20px var(--shadow)}
-.bubble::before{content:"";position:absolute;left:-8px;bottom:18px;width:18px;height:18px;background:var(--card);transform:rotate(45deg);border-radius:3px}
-.big{margin:0;font-size:24px;line-height:1.3}
-.bubble .sub{margin:6px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
-.bubble.long .big{font-size:18px;line-height:1.55}
+.bubble{position:relative;flex:1;background:var(--card);border-radius:22px;padding:12px 16px;margin-bottom:12px;box-shadow:0 3px 0 var(--line),0 8px 20px var(--shadow)}
+.bubble::before{content:"";position:absolute;left:-8px;bottom:16px;width:18px;height:18px;background:var(--card);transform:rotate(45deg);border-radius:3px}
+.big{margin:0;font-size:22px;line-height:1.3}
+.bubble .sub{margin:4px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
+.bubble.long .big{font-size:15px;line-height:1.5}
+@media(max-height:680px){.bird{width:58px;height:58px}.bubble{padding:10px 14px;margin-bottom:8px}.bubble.long .big{font-size:14px}.dots{margin:2px 0 8px}.ctrl{margin-top:12px}}
 @keyframes hop{0%,100%{transform:none}30%{transform:translateY(-7px) rotate(-5deg)}65%{transform:rotate(4deg)}}
 .talk .brand svg,.talk .view:not([hidden]) .bird svg{animation:hop .55s ease-in-out 2}
-/* 묶음 제목 */
-.sec{display:flex;align-items:center;gap:8px;font-size:21px;line-height:1.3;margin:26px 4px 10px}
-.sec .ic{font-size:24px;line-height:1}
-.sec .n{font:800 14px/1 Nunito,system-ui,sans-serif;background:var(--greenbg);color:var(--green);border-radius:99px;padding:5px 10px}
-/* 낱말 카드 */
-.cards{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.card{background:var(--card);border-radius:24px;padding:16px 18px 14px;box-shadow:0 3px 0 var(--line),0 8px 20px var(--shadow)}
-.chip{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:0 0 8px;font-size:14px;line-height:1.4;background:var(--sunbg);color:var(--sunink);border-radius:12px;padding:4px 11px}
-.chip b{font-weight:800;font-size:15px}
+/* 카드 묶음: 진행 점 → 카드 한 장 → 앞·듣기·천천히·다음 */
+.dots{display:flex;justify-content:center;gap:8px;list-style:none;margin:6px 0 12px;padding:0}
+.dots li{width:10px;height:10px;border-radius:99px;background:var(--pill);transition:width .2s}
+.dots li.done{background:var(--green);opacity:.45}
+.dots li.now{width:30px;background:var(--green)}
+.stage.in-next{animation:inNext .26s ease-out}
+.stage.in-prev{animation:inPrev .26s ease-out}
+@keyframes inNext{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes inPrev{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.cardbtn{display:block;width:100%;height:clamp(220px,40vh,340px);padding:0;border:0;background:none;perspective:1200px;touch-action:pan-y;-webkit-user-select:none;user-select:none;border-radius:28px}
+.card3d{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.cardbtn.flip .card3d{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px 22px 44px;border-radius:28px;background:var(--card);box-shadow:0 4px 0 var(--line),0 12px 28px var(--shadow);-webkit-backface-visibility:hidden;backface-visibility:hidden;text-align:center;overflow:hidden}
+.front{transform:rotateY(0deg)}
+.back{transform:rotateY(180deg);background:var(--back);box-shadow:0 4px 0 var(--edge),0 12px 28px var(--shadow)}
+.chip{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 8px;font-size:15px;line-height:1.4;background:var(--sunbg);color:var(--sunink);border-radius:12px;padding:4px 12px}
+.chip b{font-weight:800;font-size:16px}
 .chip .ok{color:var(--green)}
-.ko{margin:0;font-size:21px;line-height:1.45}
-.mask{display:flex;flex-wrap:wrap;gap:8px 7px;width:100%;margin:10px 0 0;padding:8px 0 4px;border:0;background:none}
-.mask i{display:block;height:15px;border-radius:99px;background:var(--pill)}
-.en{margin:8px 0 0;font:800 22px/1.4 Nunito,system-ui,sans-serif;overflow-wrap:anywhere}
+.ko{display:block;font-size:26px;line-height:1.45;word-break:keep-all}
+.ko.long{font-size:22px}
+.en{display:block;font:800 27px/1.4 Nunito,system-ui,sans-serif;overflow-wrap:anywhere}
+.en.long{font-size:23px}
 strong,mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;font-weight:800}
-.was{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.was{display:block;font-size:15px;color:var(--mute)}
 .was span{font:700 16px/1.45 Nunito,system-ui,sans-serif}
 del{color:var(--red);text-decoration-thickness:2px}
-.card:not(.open) .en,.card:not(.open) .was,.card.open .mask{display:none}
-.card.open .en{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
-@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-.card.q .en{margin:0;font-size:21px}
-.card.q .ko2{margin:4px 0 0;color:var(--mute);font-size:16px}
-.card.q .chip{margin:12px 0 0}
-.btns{display:flex;gap:10px;margin-top:12px}
-.b{width:54px;height:54px;border-radius:18px;border:0;padding:0;background:var(--sf);font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:0 3px 0 var(--edge);transition:transform .08s,box-shadow .08s}
-.b:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
-.b.eye{background:var(--greenbg)}
-.card.open .eye .o,.card:not(.open) .eye .c{display:none}
-.more summary{list-style:none;cursor:pointer;width:max-content;max-width:100%;margin:12px auto 0;font-size:17px;background:var(--card);border-radius:99px;padding:8px 18px;box-shadow:0 2px 0 var(--line)}
-.more summary::-webkit-details-marker{display:none}
-.more[open] summary{display:none}
-.more > .cards{margin-top:12px}
-.foot{margin:22px 4px 0;text-align:center;color:var(--mute);font-size:15px}
-/* 스티커 판 */
-.board{background:var(--card);border-radius:24px;padding:16px 14px 14px;box-shadow:0 3px 0 var(--line),0 8px 20px var(--shadow)}
-.stk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:12px 6px}
+.tap{position:absolute;left:0;right:0;bottom:12px;font-size:22px;line-height:1;opacity:.6}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:18px}
+.nav{width:60px;height:60px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:var(--card);color:var(--green);box-shadow:0 3px 0 var(--line);transition:transform .08s}
+.nav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.nav.next{background:var(--green);color:var(--card);box-shadow:0 3px 0 var(--deep)}
+.nav:disabled{opacity:.3;cursor:default}
+.b{width:56px;height:56px;border-radius:18px;border:0;padding:0;background:var(--sf);font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:0 3px 0 var(--edge);transition:transform .08s}
+.nav:not(:disabled):active,.b:active,.again:active{transform:translateY(2px)}
+.again{min-height:58px;padding:0 26px;border-radius:99px;border:0;background:var(--green);color:var(--card);font-size:20px;box-shadow:0 3px 0 var(--deep)}
+/* 끝 카드: 다 했다는 표시와 스티커 */
+.endcard{min-height:clamp(220px,40vh,340px);background:var(--card);border-radius:28px;padding:22px 14px 18px;text-align:center;box-shadow:0 4px 0 var(--line),0 12px 28px var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:pan-y}
+.endcard .big{font-size:26px}
+.endcard .sub{margin:0 0 10px;color:var(--mute);font-size:16px}
+.stk{list-style:none;margin:6px 0 0;padding:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px}
 .st{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
-.st .e{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:30px;line-height:1;background:var(--sf);box-shadow:0 3px 0 var(--edge)}
+.st .e{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:28px;line-height:1;background:var(--sf);box-shadow:0 3px 0 var(--edge)}
 .st.gold .e{background:var(--sunbg);box-shadow:inset 0 0 0 3px #ffc83d,0 3px 0 #e0a800}
-.st .medal{position:absolute;top:-6px;right:calc(50% - 36px);font-size:20px;line-height:1}
+.st.new .e{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3)}to{transform:none}}
+.st .medal{position:absolute;top:-6px;right:calc(50% - 34px);font-size:19px;line-height:1}
 .st .d{font:700 12px/1.2 Nunito,system-ui,sans-serif;color:var(--mute)}
-.st.next .e{background:none;border:2.5px dashed var(--line);box-shadow:none;color:var(--mute);font:800 24px/1 Nunito,system-ui,sans-serif}
-.legend{margin:12px 4px 0;font-size:15px;color:var(--mute);text-align:center}
-.letter{background:var(--card);border-radius:18px;padding:12px 16px;margin-top:10px}
-.letter p{margin:0}
+.st.next .e{background:none;border:2.5px dashed var(--line);box-shadow:none;color:var(--mute);font:800 22px/1 Nunito,system-ui,sans-serif}
+.legend{margin:10px 0 0;font-size:15px;color:var(--mute)}
 /* 어른용 */
+.date{color:var(--mute);font-size:14px;margin:10px 4px 0}
 .pt{font-size:28px;line-height:1.2;margin:4px 4px 2px}
 .panel{background:var(--card);border-radius:20px;padding:16px 18px;margin-top:14px;box-shadow:0 2px 0 var(--line)}
 .panel h2{font-size:19px;margin:0 0 6px}
 .panel ul{padding-left:20px;margin:8px 0}
 .panel li{margin:5px 0}
+.panel > p{margin:8px 0}
 .meta{color:var(--mute);font-size:14px;margin:4px 0}
 .note{background:var(--sf);border-radius:14px;padding:12px 14px;font-size:15px;margin:8px 0 0}
 .warn{background:var(--redbg);color:var(--red);border-radius:14px;padding:12px 14px;font-size:15px;margin:14px 0 0}
@@ -136,7 +141,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menl
 .fx{display:grid;gap:6px;margin:10px 0;padding:0;list-style:none}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .toast.show{opacity:1}
-@media(prefers-reduced-motion:reduce){.card.open .en,.talk .brand svg,.talk .view:not([hidden]) .bird svg{animation:none}.b,.toast{transition:none}}
+@media(prefers-reduced-motion:reduce){.card3d,.dots li,.nav,.b,.again,.toast{transition:none}.stage.in-next,.stage.in-prev,.st.new .e,.talk .brand svg,.talk .view:not([hidden]) .bird svg{animation:none}}
 </style>
 </head>
 <body>
@@ -145,27 +150,30 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menl
   <a class="gear" href="#parent" id="gear" aria-label="어른용 화면"><span aria-hidden="true">⚙️</span></a>
 </div></header>
 <main>
-  <section class="view" id="v-today"></section>
-  <section class="view" id="v-box" hidden></section>
+  <section class="view" id="v-today"><div id="hello-today"></div><div id="deck-today"></div></section>
+  <section class="view" id="v-review" hidden><div id="hello-review"></div><div id="deck-review"></div></section>
   <section class="view" id="v-parent" hidden></section>
 </main>
 <nav class="tabs" id="tabs" aria-label="화면">
   <a href="#today" data-v="today"><span class="ic" aria-hidden="true">☀️</span>오늘</a>
-  <a href="#box" data-v="box"><span class="ic" aria-hidden="true">⭐</span>모음</a>
+  <a href="#review" data-v="review"><span class="ic" aria-hidden="true">🔁</span>복습</a>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
-import { compile, checkSession, parseLoose, makeBrief, nextFile, sentence, localToday, md, wd, short, addDays } from '../core.js';
+import { compile, checkSession, parseLoose, makeBrief, nextFile, sentence, localToday, md, wd, short, dn } from '../core.js';
 
+const DECK = 5; // 한 묶음 카드 수 (오늘, 복습 각각). 끝이 분명하게 정해 둔다.
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-const VIEWS = ['today', 'box', 'parent'], OLD = { note: 'box', log: 'parent' };
+const VIEWS = ['today', 'review', 'parent'], OLD = { note: 'review', box: 'review', log: 'parent' };
 const STICKERS = ['⭐', '🍓', '🐣', '🌈', '🍀', '🎈', '🍩', '🐳', '🌻', '🚀', '🦄', '🍉'];
 const ASK = 'witchveronica88/english 저장소의 kid/MUSE.md를 읽고, 이 채널의 영어 세션은 앞으로 이 안내대로 해 줘.';
+const ARROW = { 1: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>', '-1': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' };
 const qd = new URLSearchParams(location.search).get('today');
 const T = /^\d{4}-\d{2}-\d{2}$/.test(qd || '') ? qd : localToday();
-let B, C, pasted = null;
+let B, C, pasted = null, cur = 'today';
+const D = {}; // 카드 묶음: { cards, i(지금 카드, cards.length면 끝 카드), end, empty }
 
 // 초록 앵무새: 따라 말하기 친구
 const BIRD = `<svg viewBox="0 0 100 100" aria-hidden="true">
@@ -196,99 +204,111 @@ function diff(a, b) {
 }
 // 표시용 문장: 첫 글자 대문자, 끝에 마침표 (**표현** 굵게 표시는 남긴다)
 function whole(v) { const t = String(v ?? '').trim(); if (!t) return t; const u = t[0].toUpperCase() + t.slice(1); return /[.?!…"')]$/.test(u.replace(/\*+$/, '')) ? u : u + '.'; }
+const same = s => sentence(s).toLowerCase();
 
 const hello = (big, sub = '', long = false) => `<div class="hello"><div class="bird">${BIRD}</div><div class="bubble${long ? ' long' : ''}"><p class="big">${big}</p>${sub ? `<p class="sub">${sub}</p>` : ''}</div></div>`;
-const sec = (ic, title, n) => `<h2 class="sec"><span class="ic" aria-hidden="true">${ic}</span>${title}${n ? `<span class="n">${n}</span>` : ''}</h2>`;
 const sayBtns = s => `<button class="b" type="button" data-say="${s}" aria-label="듣기">🔊</button><button class="b" type="button" data-say="${s}" data-slow aria-label="천천히 듣기">🐢</button>`;
+const nav = (k, off = false) => `<button class="nav${k > 0 ? ' next' : ''}" type="button" data-nav="${k}" aria-label="${k > 0 ? '다음 카드' : '앞 카드'}"${off ? ' disabled' : ''}>${ARROW[k]}</button>`;
 // 힌트: 그 규칙이 보이는 짧은 영어 예 (패턴의 tip). 한국어 설명이면 아이 화면에는 내지 않는다.
 const tipOf = id => { const p = C.patterns.find(x => x.id === C.idOf(id)); return p?.tip && !/[가-힣]/.test(p.tip) ? `💡 <span lang="en">${esc(p.tip)}</span>` : ''; };
-const exprChip = e => `<b lang="en">${esc(e.term)}</b><span>${esc(e.meaning)}</span>${e.used ? '<span class="ok">✅ 써 봤어</span>' : ''}`;
+const exprChip = e => `<b lang="en">${esc(e.term)}</b><span>${esc(e.meaning)}</span>${e.used ? '<span class="ok">✅</span>' : ''}`;
 
-// 낱말 카드: 한국어 뜻 → 가려진 영어(낱말 수만큼 동그란 칸) → 👀 뒤집기, 🔊 듣기, 🐢 천천히. 한국어 뜻이 없으면 처음부터 영어.
-function card(it) {
-  let en = bold(whole(it.en)), was = '';
-  if (it.wrong) { const d = diff(sentence(it.wrong), sentence(it.en)); en = d.r; was = `<p class="was"><span aria-hidden="true">✏️</span> <span lang="en">${d.w}</span></p>`; }
-  const s = esc(sentence(it.en)), flip = !!it.ko;
-  const pills = words(sentence(it.en)).map(w => `<i style="width:${(Math.min(w.length, 10) * 0.55 + 0.7).toFixed(2)}em"></i>`).join('');
-  return `<li class="card${flip ? '' : ' open'}">${it.chip ? `<p class="chip">${it.chip}</p>` : ''}${flip ? `<p class="ko">${esc(it.ko)}</p>
-    <button class="mask" type="button" data-flip aria-label="영어 보기">${pills}</button>` : ''}
-    <p class="en" lang="en">${en}</p>${was}
-    <div class="btns">${flip ? '<button class="b eye" type="button" data-flip aria-label="영어 보기"><span class="o">👀</span><span class="c">🙈</span></button>' : ''}${sayBtns(s)}</div></li>`;
+// 카드 한 장: 앞은 한국어(힌트 칩), 뒤는 영어. 탭하면 뒤집히고, 영어 쪽으로 뒤집을 때 소리도 낸다.
+function cardHtml(it) {
+  const d = it.wrong ? diff(sentence(it.wrong), sentence(it.en)) : null, n = sentence(it.en).length;
+  const front = it.good ? '<span class="chip">👍 잘 말한 문장</span><span class="ko">오늘 영어로 이렇게 말했어!</span>'
+    : `${it.chip ? `<span class="chip">${it.chip}</span>` : ''}<span class="ko${(it.ko || '').length > 28 ? ' long' : ''}">${it.ko ? esc(it.ko) : '👂 들어 볼까?'}</span>`;
+  return `<button class="cardbtn" type="button" aria-label="카드 뒤집기"><span class="card3d">
+    <span class="face front">${front}<span class="tap" aria-hidden="true">👆</span></span>
+    <span class="face back"><span class="en${n > 55 ? ' long' : ''}" lang="en">${d ? d.r : bold(whole(it.en))}</span>${d ? `<span class="was"><span aria-hidden="true">✏️</span> <span lang="en">${d.w}</span></span>` : ''}</span>
+  </span></button>`;
 }
-// 오늘 질문: 뮤즈가 영어로 물어보니 영어를 먼저
-const qcard = q => `<li class="card open q"><p class="en" lang="en">${bold(whole(q.en))}</p>${q.ko ? `<p class="ko2">${esc(q.ko)}</p>` : ''}${q.hint ? `<p class="chip">💡 ${esc(q.hint)}</p>` : ''}<div class="btns">${sayBtns(esc(sentence(q.en)))}</div></li>`;
-// 카드 목록: 길면 앞의 n개만 보이고 나머지는 '더 보기'
-const list = (a, n = a.length) => `<ol class="cards">${a.slice(0, n).map(card).join('')}</ol>${a.length > n ? `<details class="more"><summary>➕ ${a.length - n}개 더 보기</summary><ol class="cards">${a.slice(n).map(card).join('')}</ol></details>` : ''}`;
+// 스티커: 세션 하나에 하나, 먼저 하자고 한 날은 금색 🏅. 최근 7개와 다음 칸.
+function stickers() {
+  const ss = C.sessions, from = Math.max(0, ss.length - 7);
+  const st = ss.slice(from).map((s, k) => `<li class="st${s.askedFirst ? ' gold' : ''}${s.date === T ? ' new' : ''}" title="${s.date}"><span class="e" aria-hidden="true">${STICKERS[(from + k) % STICKERS.length]}</span>${s.askedFirst ? '<span class="medal" role="img" aria-label="먼저 하자고 한 날">🏅</span>' : ''}<span class="d">${short(s.date)}</span></li>`).join('');
+  const legend = !ss.length ? '뮤즈랑 영어 하면 스티커가 생겨!' : `⭐ 스티커 ${ss.length}개 · ${C.asked ? `🏅 먼저 하자고 한 날 ${C.asked}번` : '먼저 하자고 하면 🏅'}`;
+  return `<ol class="stk">${st}<li class="st next" title="다음 스티커"><span class="e" aria-hidden="true">?</span><span class="d">다음</span></li></ol><p class="legend">${legend}</p>`;
+}
 
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800); }
-async function copy(text, msg = '복사했어요') {
-  try { await navigator.clipboard.writeText(text); }
-  catch { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-  toast(msg);
+/* ── 카드 묶음 ── */
+function setDeck(name, cards, end, empty) { D[name] = { cards, i: 0, end, empty }; drawDeck(name); }
+function drawDeck(name, dir = 0) {
+  const d = D[name], n = d.cards.length, el = $('deck-' + name), anim = dir > 0 ? ' in-next' : dir < 0 ? ' in-prev' : '';
+  const dots = n ? `<ol class="dots" aria-label="카드 ${Math.min(d.i + 1, n)}/${n}">${d.cards.map((_, k) => `<li class="${k < d.i ? 'done' : k === d.i ? 'now' : ''}"></li>`).join('')}</ol>` : '';
+  if (d.i >= n) {
+    const e = n ? d.end : d.empty;
+    el.innerHTML = `${dots}<div class="stage${anim}"><div class="endcard"><p class="big">${e.big}</p>${e.sub ? `<p class="sub">${e.sub}</p>` : ''}${stickers()}</div></div>
+      ${n ? `<div class="ctrl">${nav(-1)}<button class="again" type="button" data-again>↺ 처음부터</button></div>` : ''}`;
+    return;
+  }
+  const it = d.cards[d.i];
+  el.innerHTML = `${dots}<div class="stage${anim}">${cardHtml(it)}</div><div class="ctrl">${nav(-1, d.i === 0)}${sayBtns(esc(sentence(it.en)))}${nav(1)}</div>`;
 }
-function say(text, slow) {
-  if (!('speechSynthesis' in window)) { toast('여기서는 소리를 낼 수 없어 😢'); return; }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US'; u.rate = slow ? 0.6 : 0.9;
-  const vs = speechSynthesis.getVoices().filter(v => /^en[-_]US/i.test(v.lang));
-  const v = vs.find(v => /Samantha|Google US English|Aria|Jenny/i.test(v.name)) || vs[0];
-  if (v) u.voice = v;
-  speechSynthesis.speak(u);
-  // 소리 내는 동안 앵무새가 콩콩
-  document.body.classList.remove('talk'); void document.body.offsetWidth; document.body.classList.add('talk');
-  clearTimeout(say.h); say.h = setTimeout(() => document.body.classList.remove('talk'), 1200);
+function move(k) {
+  const d = D[cur]; if (!d) return;
+  const i = Math.max(0, Math.min(d.cards.length, d.i + k));
+  if (i === d.i) return;
+  d.i = i; drawDeck(cur, k);
+  const el = $('deck-' + cur);
+  (el.querySelector(`[data-nav="${k}"]:not(:disabled)`) || el.querySelector('[data-again]') || el.querySelector('.cardbtn'))?.focus({ preventScroll: true });
+}
+function flip(btn) {
+  const on = btn.classList.toggle('flip');
+  btn.setAttribute('aria-label', on ? '한국어 쪽으로 뒤집기' : '영어 쪽으로 뒤집기');
+  if (on) { const d = D[cur]; say(sentence(d.cards[d.i].en)); }
 }
 
 /* ── ☀️ 오늘 ── */
 function drawToday() {
-  const c = C, m = c.material, q = m?.question;
-  const date = `<p class="date">${md(T)} ${wd(T)}요일</p>`;
+  const c = C;
   if (c.todaySessions.length) {
-    // 세션을 한 뒤: 칭찬 → 잘 말한 문장 → 새로 배운 문장 → 고친 문장 → 다음 세션
+    // 세션 뒤: 오늘 배운 문장 → 고친 문장 → 잘 말한 문장 (잘 말한 문장은 적어도 한 장)
     const min = c.todaySessions.reduce((a, s) => a + (s.minutes || 0), 0), tr = c.todayReviews, ok = tr.filter(r => r.r === 'O').length;
-    const good = c.todayGood.map(x => ({ en: x }));
     const learned = c.todayLearned.map(l => ({ ko: l.ko, en: l.en }));
     const fixes = c.todayFixes.map(f => ({ chip: tipOf(f.pattern), ko: f.ko, en: f.right, wrong: f.wrong }));
-    const nrv = compile(B, addDays(T, 1)).due.length;
+    const good = c.todayGood.map(x => ({ good: true, en: x }));
+    const main = [...learned, ...fixes].slice(0, DECK - Math.min(1, good.length));
+    const cards = [...main, ...good].slice(0, DECK);
     const sub = [c.todaySessions.some(s => s.askedFirst) && '먼저 하자고 했지? 최고야 🏅', tr.length && (ok ? `🔁 ${tr.length}개 중 ${ok}개 성공!` : `🔁 ${tr.length}개 다시 해 봤어`)].filter(Boolean);
-    if (!sub.length && good.length + learned.length + fixes.length) sub.push('🔊 듣고 한 번 더 따라 해 봐!');
-    $('v-today').innerHTML = `${date}${hello(`오늘 ${min}분 했어! 🎉`, sub.join('<br>'))}
-      ${good.length ? sec('👍', '잘 말한 문장', good.length) + list(good) : ''}
-      ${learned.length ? sec('🌱', '새로 배운 문장', learned.length) + list(learned) : ''}
-      ${fixes.length ? sec('✏️', '고친 문장', fixes.length) + list(fixes) : ''}
-      <p class="foot">${nrv ? `다음엔 🔁 ${nrv}개 다시 해 보자!<br>` : ''}✨ 새 표현은 내일 아침에 와</p>`;
+    $('hello-today').innerHTML = hello(`오늘 ${min}분 했어! 🎉`, sub.join('<br>') || (cards.length ? '👆 탭하면 영어가 나와' : ''));
+    setDeck('today', cards, { big: '오늘 카드 끝! 🎉', sub: '✨ 새 카드는 내일 아침에 와' }, { big: '스티커 받았어! ⭐', sub: '✨ 새 카드는 내일 아침에 와' });
     return;
   }
-  // 세션 전: 오늘 말할 문장. 뮤즈도 이 순서로 물어본다.
-  const rv = c.items.filter(i => i.kind === 'review').map(it => ({ ...it, chip: tipOf(it.id) }));
-  const ex = (m?.expressions || []).map(e => ({ chip: exprChip(e), ko: e.ko, en: e.en || e.term }));
-  const n = rv.length + ex.length + (q?.en ? 1 : 0);
-  $('v-today').innerHTML = `${date}${n ? hello(`오늘은 문장 ${n}개야!`, '말해 보고 👀 눌러 봐. 🔊 듣고 따라 해!') : hello('오늘은 쉬는 날!')}
-    ${rv.length ? sec('🔁', '다시 해 보기', rv.length) + list(rv) : ''}
-    ${ex.length ? sec('✨', '새 표현', ex.length) + list(ex) : ''}
-    ${q?.en ? `${sec('💬', '오늘 질문')}<ol class="cards">${qcard(q)}${q.answer ? card({ chip: '🔑 막히면 이렇게', ko: q.answer.ko, en: q.answer.en }) : ''}</ol>` : ''}`;
+  // 세션 전: 새 표현 3개 → 뮤즈가 물어볼 질문 → 대답 예시
+  const m = c.material, q = m?.question;
+  const cards = [
+    ...(m?.expressions || []).map(e => ({ chip: exprChip(e), ko: e.ko, en: e.en || e.term })),
+    ...(q?.en ? [{ chip: '💬 뮤즈가 물어볼 거야', ko: q.ko, en: q.en }] : []),
+    ...(q?.answer?.en ? [{ chip: '🔑 이렇게 대답해 봐', ko: q.answer.ko, en: q.answer.en }] : []),
+  ].slice(0, DECK);
+  $('hello-today').innerHTML = cards.length ? hello(`오늘 카드 ${cards.length}장!`, '👆 탭하면 영어가 나와') : hello('오늘은 쉬는 날!');
+  setDeck('today', cards, { big: '다 봤어! 🎉', sub: '이제 뮤즈랑 말해 볼까? 🦜' }, { big: '오늘은 카드가 없어', sub: '' });
 }
 
-/* ── ⭐ 모음: 스티커와 쌓인 문장 ── */
-function drawBox() {
-  const c = C, n = c.notes[0];
-  const good = c.sessions.flatMap(s => s.good.map(x => ({ en: x }))).reverse();
-  const mine = c.patterns.flatMap(p => p.examples.map(e => ({ chip: e.wrong ? tipOf(p.id) : '', ko: e.ko, en: e.right, wrong: e.wrong, date: e.date })))
-    .sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0));
-  const ex = c.materials.flatMap(mt => mt.expressions.map(e => ({ chip: exprChip(e), ko: e.ko, en: e.en || e.term })));
-  const st = c.sessions.map((s, i) => `<li class="st${s.askedFirst ? ' gold' : ''}" title="${s.date}"><span class="e" aria-hidden="true">${STICKERS[i % STICKERS.length]}</span>${s.askedFirst ? '<span class="medal" role="img" aria-label="먼저 하자고 한 날">🏅</span>' : ''}<span class="d">${short(s.date)}</span></li>`).join('');
-  const legend = !c.sessions.length ? '뮤즈랑 영어 하면 스티커가 생겨!' : c.asked ? `🏅 먼저 하자고 한 날 ${c.asked}번!` : '먼저 하자고 하면 🏅를 받아!';
-  $('v-box').innerHTML = `${n ? hello(esc(n.body), '', true) : hello('모은 것들이야!')}
-    ${sec('⭐', '스티커', c.sessions.length)}
-    <div class="board"><ol class="stk">${st}<li class="st next" title="다음 스티커"><span class="e" aria-hidden="true">?</span><span class="d">다음</span></li></ol><p class="legend">${legend}</p></div>
-    ${good.length ? sec('👍', '잘 말한 문장', good.length) + list(good, 5) : ''}
-    ${mine.length ? sec('🌱', '내 문장', mine.length) + list(mine, 5) : ''}
-    ${ex.length ? sec('✨', '배운 표현', ex.length) + list(ex, 5) : ''}
-    ${c.notes.length > 1 ? `<details class="more"><summary>💌 지난 쪽지 ${c.notes.length - 1}개</summary>${c.notes.slice(1).map(x => `<div class="letter"><p class="meta">${short(x.date)}</p><p>${esc(x.body)}</p></div>`).join('')}</details>` : ''}`;
+/* ── 🔁 복습: 복습할 차례인 문장 먼저, 나머지는 그동안 모은 문장과 표현을 날마다 돌아가며 ── */
+function reviewCards() {
+  const c = C, out = [], seen = new Set();
+  // 오늘 세션 문장과 오늘 표현은 '오늘'에 나오니 뺀다
+  [...c.todayLearned.map(l => l.en), ...c.todayFixes.map(f => f.right), ...c.todayGood].forEach(x => seen.add(same(x)));
+  if (!c.todaySessions.length) (c.material?.expressions || []).forEach(e => seen.add(same(e.en || e.term)));
+  const add = it => { const k = same(it.en); if (!it.en || seen.has(k) || out.length >= DECK) return; seen.add(k); out.push(it); };
+  c.dueAll.forEach(p => add({ chip: tipOf(p.id), ko: p.pick.ko, en: p.pick.en, wrong: p.pick.wrong }));
+  const pool = [
+    ...c.patterns.flatMap(p => p.examples.map(e => ({ chip: e.wrong ? tipOf(p.id) : '', ko: e.ko, en: e.right, wrong: e.wrong, date: e.date }))),
+    ...c.materials.filter(mt => mt !== c.material).flatMap(mt => mt.expressions.map(e => ({ chip: exprChip(e), ko: e.ko, en: e.en || e.term, date: mt.date }))),
+  ].filter(it => it.en && !seen.has(same(it.en))).sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0));
+  const need = DECK - out.length;
+  if (need > 0 && pool.length) { const s0 = (dn(T) * need) % pool.length; for (let k = 0; k < Math.min(need, pool.length); k++) add(pool[(s0 + k) % pool.length]); }
+  return out;
+}
+function drawReview() {
+  const c = C, cards = reviewCards(), n = c.notes[0], fresh = n && dn(T) - dn(n.date) <= 6 && dn(T) >= dn(n.date);
+  $('hello-review').innerHTML = fresh ? hello(esc(n.body), '', true) : cards.length ? hello(`복습 카드 ${cards.length}장!`, '날마다 다른 카드가 나와') : hello('복습 카드가 아직 없어');
+  setDeck('review', cards, { big: '복습 끝! 🎉', sub: '내일은 다른 카드가 나와' }, { big: '🌱 곧 생길 거야', sub: '뮤즈랑 영어 하면 복습 카드가 생겨!' });
 }
 
-/* ── ⚙️ 어른용: 뮤즈 연결, 기록 붙여넣기, 세션 목록 ── */
+/* ── ⚙️ 어른용: 뮤즈 연결, 기록 붙여넣기, 세션 목록, 코치 노트 ── */
 function drawParent() {
   const c = C, cfg = c.cfg, last = c.sessions.at(-1), m = c.material;
   const brief = (cfg.guide || 'kid/MUSE.md').replace(/MUSE\.md$/, 'brief.txt');
@@ -299,9 +319,11 @@ function drawParent() {
     ${s.learned.length ? `<details class="d"><summary>영어로 배운 문장 ${s.learned.length}개</summary><ul class="fixes">${s.learned.map(l => `<li><p class="pen" lang="en">${esc(sentence(l.en))}</p>${l.ko ? `<p class="meta">${esc(l.ko)}</p>` : ''}</li>`).join('')}</ul></details>` : ''}
     ${s.good.length ? `<details class="d"><summary>잘 말한 문장 ${s.good.length}개</summary><ul class="fixes">${s.good.map(x => `<li><p class="pen" lang="en">${esc(sentence(x))}</p></li>`).join('')}</ul></details>` : ''}</div>`).join('');
   const rules = (cfg.rules || []).map(r => `<li><b>${esc(r.t)}</b> · ${esc(r.d)}</li>`).join('');
+  const notes = c.notes.map(x => `<p><b>${short(x.date)} ${esc(x.title || '')}</b><br>${esc(x.body)}</p>`).join('');
   $('v-parent').innerHTML = `<p class="date"><a href="#today">← 아이 화면으로</a></p>
     <h1 class="pt">어른용</h1>
     <p class="meta">${md(c.start)} 시작 · 세션 ${c.sessions.length}회 · ${c.minutes}분 · 먼저 하자고 한 날 ${c.asked}회</p>
+    <p class="meta">아이 화면은 카드 묶음 두 개예요. ☀️ 오늘: 세션 전엔 새 표현과 오늘 질문, 세션 뒤엔 그날 배운·고친·잘 말한 문장. 🔁 복습: 복습할 차례인 문장 먼저, 나머지는 날마다 돌아가며. 각각 최대 ${DECK}장이고 끝 카드에 스티커가 나와요.</p>
     ${c.problems.length ? `<div class="warn">읽지 못한 기록 파일이 있어요. 내일 아침 Claude가 고쳐요.${c.problems.map(p => `<br><b>${esc(p.file)}</b> · ${esc(p.err.join(' / '))}`).join('')}</div>` : ''}
     <div class="panel"><h2>뮤즈 연결</h2>
       <p class="meta">뮤즈는 세션마다 ${esc(brief)}를 읽고, 끝나면 ${esc(cfg.sessionsDir || 'kid/sessions')}에 기록을 저장해요. Claude는 매일 아침 5시 43분에 기록을 정리하고, 세션이 있었으면 새 문장을 만들어요.</p>
@@ -312,7 +334,8 @@ function drawParent() {
         <label class="meta" for="logIn">세션 기록</label><textarea id="logIn" spellcheck="false" placeholder='{ "date": "${T}", "minutes": 10, ... }'>${esc(pasted || '')}</textarea>
         <button class="btn pri" type="button" id="logCheck" style="width:100%;margin-top:10px">확인하기</button><div id="logOut"></div></details>
       <details class="d"><summary>운영 규칙</summary><ul>${rules}</ul></details></div>
-    <div class="panel"><h2>세션 ${c.sessions.length}회 · ${c.minutes}분</h2>${sess || '<p class="meta">아직 없어요.</p>'}</div>`;
+    <div class="panel"><h2>세션 ${c.sessions.length}회 · ${c.minutes}분</h2>${sess || '<p class="meta">아직 없어요.</p>'}</div>
+    <div class="panel"><h2>코치 노트</h2>${notes || '<p class="meta">아직 없어요.</p>'}</div>`;
   if (pasted) drawPaste();
 }
 function drawPaste() {
@@ -342,21 +365,53 @@ function drawPaste() {
   $('logCopy').onclick = () => copy(json, 'JSON을 복사했어요');
 }
 
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800); }
+async function copy(text, msg = '복사했어요') {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast(msg);
+}
+function say(text, slow) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = slow ? 0.6 : 0.9;
+  const vs = speechSynthesis.getVoices().filter(v => /^en[-_]US/i.test(v.lang));
+  const v = vs.find(v => /Samantha|Google US English|Aria|Jenny/i.test(v.name)) || vs[0];
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+  // 소리 내는 동안 앵무새가 콩콩
+  document.body.classList.remove('talk'); void document.body.offsetWidth; document.body.classList.add('talk');
+  clearTimeout(say.h); say.h = setTimeout(() => document.body.classList.remove('talk'), 1200);
+}
+
 /* ── 화면 전환·이벤트 ── */
 function route() {
   const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : OLD[h] || 'today';
+  cur = v;
   VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
   document.querySelectorAll('#tabs a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (v === 'parent') $('gear').setAttribute('aria-current', 'page'); else $('gear').removeAttribute('aria-current');
 }
+// 밀어서 넘기기: 왼쪽으로 밀면 다음 카드, 오른쪽으로 밀면 앞 카드. 밀고 난 뒤의 탭은 뒤집기로 치지 않는다.
+let sx = null, sy = 0, swiped = false;
+document.addEventListener('pointerdown', e => { if (e.target.closest('.cardbtn,.endcard')) { sx = e.clientX; sy = e.clientY; } else sx = null; });
+document.addEventListener('pointercancel', () => { sx = null; });
+document.addEventListener('pointerup', e => {
+  if (sx === null) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) { swiped = true; setTimeout(() => { swiped = false; }, 350); move(dx < 0 ? 1 : -1); }
+});
+document.addEventListener('keydown', e => {
+  if (!D[cur] || e.target.closest('textarea,input') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1);
+});
 document.addEventListener('click', e => {
   const t = e.target.closest('button,a');
   if (!t) return;
-  if (t.hasAttribute('data-flip')) {
-    const cd = t.closest('.card'), open = cd.classList.toggle('open'), eye = cd.querySelector('.eye');
-    eye.setAttribute('aria-label', open ? '영어 가리기' : '영어 보기');
-    if (t !== eye) eye.focus();
-  }
+  if (t.classList.contains('cardbtn')) { if (!swiped) flip(t); }
+  else if (t.dataset.nav) move(+t.dataset.nav);
+  else if (t.hasAttribute('data-again')) { D[cur].i = 0; drawDeck(cur, -1); $('deck-' + cur).querySelector('.cardbtn')?.focus({ preventScroll: true }); }
   else if (t.dataset.say) say(t.dataset.say, t.hasAttribute('data-slow'));
   else if (t.dataset.copy === 'brief') copy(makeBrief(C, T, nextFile(B, T)), '브리프를 복사했어요');
   else if (t.dataset.copy === 'ask') copy(C.cfg.ask || ASK, '복사했어요. 아이 채널 뮤즈에게 보내요');
@@ -373,12 +428,12 @@ async function boot() {
     if (!r.ok) throw new Error(r.status);
     B = await r.json();
   } catch (e) {
-    $('v-today').innerHTML = hello('앗, 못 불러왔어 😢', '조금 있다가 다시 열어 줘.');
+    $('hello-today').innerHTML = hello('앗, 못 불러왔어 😢', '조금 있다가 다시 열어 줘.');
     return;
   }
   C = compile(B, T);
   $('gear').classList.toggle('dot', C.problems.length > 0);
-  drawToday(); drawBox(); drawParent();
+  drawToday(); drawReview(); drawParent();
 }
 boot();
 </script>
