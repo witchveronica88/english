@@ -58,6 +58,8 @@ main{max-width:720px;margin:0 auto;padding:0 16px 48px}
 .small{font-size:14px;color:var(--mute);margin:10px 2px 0}
 .meta{color:var(--mute);font-size:14px;margin:4px 0}
 .note{background:var(--sf);border-radius:14px;padding:12px 14px;font-size:15px}
+.note p{margin:0}.note p+p,.note ol+p{margin-top:8px}
+ol.next{margin:6px 0 0;padding-left:20px}ol.next li{margin:2px 0}
 .warn{background:var(--redbg);color:var(--red);border-radius:14px;padding:12px 14px;font-size:15px;margin:16px 0 0}
 .card{background:var(--sf);border-radius:18px;padding:16px 18px;margin-top:14px}
 .card h2{font-size:17px;line-height:1.35;margin:0 0 6px}
@@ -216,28 +218,53 @@ function say(text) {
 /* ── 오늘: 오늘 말할 문장 하나의 목록 ── */
 function drawToday() {
   const c = C, g = c.goal, m = c.material;
-  const rv = c.items.filter(i => i.kind === 'review'), ex = c.items.filter(i => i.kind === 'expr'), q = c.items.filter(i => i.kind === 'q');
-  const nx = c.upcoming[0];
-  $('v-today').innerHTML = `${problemsBox()}
-    <p class="date">${md(T)} ${wd(T)}요일</p>
-    <h1 class="vt">오늘 말할 문장 ${c.items.length}개</h1>
+  const pick = (cc, k) => cc.items.filter(i => i.kind === k);
+  // 복습 목록 (cc: 그날 기준 계산 결과)
+  const reviews = (cc, title, span) => {
+    const rv = pick(cc, 'review'), nx = cc.upcoming[0];
+    return `<h2 class="sec">${title}<span>${span}${rv.length}개</span></h2>
+    ${rv.length ? sheet(rv) : `<p class="note">복습할 문장이 없어요.${nx ? ` 다음 복습은 ${md(nx.next)}.` : ''}</p>`}
+    ${cc.later.length ? `<p class="small">그다음으로 넘김: ${cc.later.map(p => esc(p.rule)).join(' / ')}</p>` : ''}`;
+  };
+  const foot = `<p class="small">이번 주 ${c.weekCount}/${g.perWeek}회 · ${T > g.until ? `${md(g.until)} 점검 기간 끝` : `${md(g.until)} 점검까지 ${g.done}/${g.sessions}회`}${c.checkDue ? ` · ${c.todaySessions.length ? '다음 ' : ''}세션 끝에 1분 답도 해요` : ''}</p>`;
+  const head = `${problemsBox()}<p class="date">${md(T)} ${wd(T)}요일</p>`;
+  if (c.todaySessions.length) {
+    // 세션을 한 뒤: 결과 → 오늘 고친 문장(지금 따라 하기 가장 좋은 때) → 내일 기준 다음 세션 복습
+    const min = c.todaySessions.reduce((a, s) => a + (s.minutes || 0), 0), tr = c.todayReviews;
+    const fixes = c.todayFixes.map(f => ({ label: f.rule, ko: f.ko, en: f.right, wrong: f.wrong }));
+    const nd = addDays(T, 1), cn = compile(B, nd), nrv = pick(cn, 'review');
+    $('v-today').innerHTML = `${head}
+      <h1 class="vt">오늘 세션 끝 · ${min}분</h1>
+      <p class="lead">${tr.length ? `복습 ${tr.length}개 중 ${tr.filter(r => r.r === 'O').length}개 맞힘. ` : ''}${fixes.length ? `오늘 고친 문장 ${fixes.length}개를 듣고 소리 내어 따라 해 보세요.` : '오늘은 고친 문장이 없어요.'}</p>
+      ${tr.length ? `<div class="tags" style="margin-bottom:14px">${tr.map(r => `<span class="tag ${r.r === 'O' ? 'o' : 'x'}">${esc(r.rule)} · ${r.r === 'O' ? '맞힘' : '틀림'}</span>`).join('')}</div>` : ''}
+      ${tools()}
+      ${fixes.length ? `<h2 class="sec">오늘 고친 문장<span>${fixes.length}개</span></h2>${sheet(fixes)}` : ''}
+      <h2 class="sec">다음 세션<span>${md(nd)}에 하면</span></h2>
+      <div class="note">${nrv.length ? `복습 ${nrv.length}개<ol class="next">${nrv.map(r => `<li>${esc(r.label)}</li>`).join('')}</ol>` : `<p>복습할 문장이 없어요.${cn.upcoming[0] ? ` 다음 복습은 ${md(cn.upcoming[0].next)}.` : ''}</p>`}
+        <p>새 표현과 질문은 내일 아침에 올라와요. 문장은 그날 이 화면에서 볼 수 있어요.</p></div>
+      ${foot}`;
+    return;
+  }
+  // 세션 전: 오늘 말할 문장
+  const ex = pick(c, 'expr').map(e => ({ ...e, label: e.label + (e.used ? ' · 세션에서 씀' : '') }));
+  const q = [...pick(c, 'q'), ...pick(c, 'ans')];
+  $('v-today').innerHTML = `${head}
+    <h1 class="vt">오늘 말할 문장 ${pick(c, 'review').length + ex.length + pick(c, 'q').length}개</h1>
     <p class="lead">뮤즈가 이 순서로 물어봐요. 한국어 뜻을 보고 영어로 말해 본 다음, 듣고 따라 하세요.</p>
     ${tools()}
-    <h2 class="sec">복습<span>지난번에 틀린 문장 ${rv.length}개</span></h2>
-    ${rv.length ? sheet(rv) : `<p class="note">오늘은 복습할 문장이 없어요.${nx ? ` 다음 복습은 ${md(nx.next)}.` : ''}</p>`}
-    ${c.later.length ? `<p class="small">다음 세션으로 넘김: ${c.later.map(p => esc(p.rule)).join(' / ')}</p>` : ''}
+    ${reviews(c, '복습', '')}
     ${ex.length ? `<h2 class="sec">새 표현<span>${ex.length}개${m && m.date < T ? ` · ${short(m.date)} 자료` : ''}</span></h2>${sheet(ex)}` : ''}
     ${q.length ? `<h2 class="sec">오늘 질문<span>뮤즈가 이 질문으로 대화를 시작해요</span></h2>${sheet(q)}` : ''}
-    <p class="small">이번 주 ${c.weekCount}/${g.perWeek}회 · ${md(g.until)} 점검까지 ${g.done}/${g.sessions}회${c.checkDue ? ' · 이번 세션 끝에 1분 답도 해요' : ''}</p>`;
+    ${foot}`;
 }
 
 /* ── 노트: 쌓인 문장 ── */
 function drawNote() {
   const c = C;
   const nEx = c.patterns.reduce((a, p) => a + p.examples.length, 0);
-  const exprs = c.materials.flatMap(m => m.expressions.map(e => ({ label: `${e.term} · ${e.meaning} · ${short(m.date)}`, ko: e.ko, en: e.en || e.term })));
+  const exprs = c.materials.flatMap(m => m.expressions.map(e => ({ label: `${e.term} · ${e.meaning} · ${short(m.date)}${e.used ? ' · 세션에서 씀' : ''}`, ko: e.ko, en: e.en || e.term })));
   const pat = p => `<h2 class="sec">${esc(p.rule)}<span>실수 ${p.count}회 · ${p.graduated ? '익힘' : p.next <= T ? '오늘 복습' : `다음 복습 ${short(p.next)}`}</span></h2>
-    ${sheet(p.examples.slice().reverse().map(e => ({ ko: e.ko, en: e.right, wrong: e.wrong })))}`;
+    ${sheet(p.examples.length ? p.examples.slice().reverse().map(e => ({ ko: e.ko, en: e.right, wrong: e.wrong })) : p.drills.map(d => ({ ko: d.ko, en: d.en })))}`;
   const weak = c.weak.map(w => { const l = w.log.at(-1); return `<li><b>${esc(w.label)}</b> · ${esc(w.how)}${l ? `<br><span class="meta">최근 ${short(l.date)}: ${esc(l.note)}</span>` : ''}</li>`; }).join('');
   $('v-note').innerHTML = `<p class="date">쌓인 문장</p><h1 class="vt">내 문장 노트</h1>
     <p class="lead">틀렸던 문장 ${nEx}개, 배운 표현 ${exprs.length}개. 다음 복습이 가까운 순서예요.</p>
@@ -285,7 +312,7 @@ function drawLog() {
     <details><summary>운영 규칙</summary><ul>${rules}</ul></details></div>`;
   $('v-log').innerHTML = `${problemsBox()}<p class="date">${md(g.start)} 시작 · ${md(g.until)} 점검</p>
     <h1 class="vt">세션 ${g.done}/${g.sessions}회</h1>
-    <p class="lead">${g.left ? `목표까지 ${g.left}회. 남은 ${g.weeksLeft}주 동안 주 ${g.perWeekNeeded}회면 채워요. 주 ${g.perWeek}회를 지키면 ${md(g.until)}까지 ${g.projected}회, 약 ${g.projectedMin}분이에요.` : '세션 목표를 채웠어요.'}</p>
+    <p class="lead">${T > g.until ? `점검 기간이 끝났어요. ${md(g.start)}부터 ${md(g.until)}까지 ${g.done}회, ${g.minutes}분 했어요.${g.left ? '' : ' 목표 달성이에요.'}` : g.left ? `목표까지 ${g.left}회. 남은 ${g.weeksLeft}주 동안 주 ${g.perWeekNeeded}회면 채워요. 주 ${g.perWeek}회를 지키면 ${md(g.until)}까지 ${g.projected}회, 약 ${g.projectedMin}분이에요.` : '세션 목표를 채웠어요.'}</p>
     <div class="card"><div class="cal">${['월', '화', '수', '목', '금', '토', '일'].map(h => `<span class="h">${h}</span>`).join('')}${cells}</div></div>
     ${bars}
     <div class="card"><h2>세션 ${c.sessions.length}회 · ${c.minutes}분</h2>${sess || '<p class="meta">아직 없어요.</p>'}</div>

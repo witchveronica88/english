@@ -3,14 +3,33 @@
     "date": "2026-12-07",
     "source": "OECD 한국 성장률 상향 기사",
     "expressions": [
-      { "term": "on the back of", "meaning": "~에 힘입어", "en": "Korea's economy is growing **on the back of** strong chip exports.", "ko": "반도체 수출 호조에 힘입어 한국 경제가 성장하고 있어." },
-      { "term": "last through", "meaning": "~까지 이어지다", "en": "The warm weather may **last through** the spring.", "ko": "따뜻한 날씨가 봄까지 이어질지도 몰라." },
-      { "term": "try one's hand at", "meaning": "~을 시도해 보다", "en": "This week, I'm gonna **try my hand at** speaking without looking at the screen.", "ko": "이번 주엔 화면을 안 보고 말하기를 시도해 볼 거야." }
+      {
+        "term": "on the back of",
+        "meaning": "~에 힘입어",
+        "en": "Korea's economy is growing **on the back of** strong chip exports.",
+        "ko": "반도체 수출 호조에 힘입어 한국 경제가 성장하고 있어."
+      },
+      {
+        "term": "last through",
+        "meaning": "~까지 이어지다",
+        "en": "The warm weather may **last through** the spring.",
+        "ko": "따뜻한 날씨가 봄까지 이어질지도 몰라."
+      },
+      {
+        "term": "try one's hand at",
+        "meaning": "~을 시도해 보다",
+        "en": "This week, I'm gonna **try my hand at** speaking without looking at the screen.",
+        "ko": "이번 주엔 화면을 안 보고 말하기를 시도해 볼 거야."
+      }
     ],
     "question": {
       "en": "What do you love doing in your free time, and how are you going to practice it this week?",
       "ko": "여가 시간에 뭘 하는 걸 좋아해? 이번 주엔 그걸 어떻게 연습할 거야?",
-      "hint": "love 뒤에 -ing, going to 뒤에 동사원형"
+      "hint": "love 뒤에 -ing, going to 뒤에 동사원형",
+      "answer": {
+        "en": "I love **watching** dramas on Netflix. This week, I'm gonna **practice** speaking without looking at the screen.",
+        "ko": "나는 넷플릭스로 드라마 보는 걸 좋아해. 이번 주엔 화면을 안 보고 말하는 연습을 할 거야."
+      }
     }
   }
 ]

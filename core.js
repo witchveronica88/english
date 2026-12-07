@@ -75,7 +75,7 @@ export function checkSession(raw, file = '') {
 export function compile(b, today) {
   const cfg = b.config || {}, IV = cfg.intervals || [1, 3, 7, 14], cap = cfg.reviewCap || 3, focus = cfg.focus || [];
   const alias = new Map(), P = new Map();
-  const blank = p => ({ ...p, examples: (p.examples || []).map(e => ({ ...e })), stage: 0, next: null, first: null, last: null, count: 0, hits: 0, misses: 0, graduated: false, history: [] });
+  const blank = p => ({ ...p, examples: (p.examples || []).map(e => ({ ...e })), drills: (p.drills || []).map(d => ({ ...d })), stage: 0, next: null, first: null, last: null, count: 0, hits: 0, misses: 0, graduated: false, history: [] });
   for (const p of b.patterns || []) { P.set(p.id, blank(p)); for (const a of [p.id, ...(p.aliases || [])]) alias.set(key(a), p.id); }
   const idOf = k => alias.get(key(k)) || key(k);
   const get = (k, m = {}) => {
@@ -97,14 +97,19 @@ export function compile(b, today) {
     }
     for (const m of s.mistakes || []) {
       const p = get(m.pattern, m); p.first ||= s.date; p.last = s.date; p.count++;
-      const ex = p.examples.find(e => e.wrong === m.wrong);
-      if (!ex) p.examples.push({ wrong: m.wrong, right: m.right, ko: m.ko, date: s.date }); else if (!ex.ko && m.ko) ex.ko = m.ko;
+      // 같은 틀린 문장을 또 말하면 맨 뒤(가장 최근)로 옮긴다. 실수 뒤 첫 복습은 가장 최근 문장으로 한다.
+      const i = p.examples.findIndex(e => e.wrong === m.wrong);
+      const ex = i < 0 ? { wrong: m.wrong, right: m.right, ko: m.ko, date: s.date } : p.examples.splice(i, 1)[0];
+      if (!ex.ko && m.ko) ex.ko = m.ko;
+      p.examples.push(ex);
       p.stage = 0; p.graduated = false; p.next = addDays(s.date, IV[0]);
       p.history.push({ date: s.date, r: 'mistake' });
     }
   }
 
-  const seen = [...P.values()].filter(p => p.first);
+  // 문장이 하나도 없는 패턴(뮤즈가 모르는 id로 복습을 적은 경우)은 목록에서 빼고 경고로 남긴다
+  const unknown = [...P.values()].filter(p => p.first && !p.examples.length && !p.drills.length).map(p => p.id);
+  const seen = [...P.values()].filter(p => p.first && (p.examples.length || p.drills.length));
   const active = seen.filter(p => !p.graduated), grads = seen.filter(p => p.graduated);
   const isF = p => (focus.includes(p.id) ? 1 : 0);
   // 오늘 복습 순서: 집중 패턴 → 오래 밀린 것 → 실수 많은 것 → 낮은 단계
@@ -131,7 +136,7 @@ export function compile(b, today) {
 
   // 주별 집중 패턴 실수 (4주 점검: 줄고 있는지)
   const weeks = [];
-  if (me.length) for (let w = monday(me[0].date); w <= wk; w = addDays(w, 7)) {
+  if (me.length) for (let w = [monday(me[0].date), addDays(wk, -7 * 7)].sort().pop(); w <= wk; w = addDays(w, 7)) {
     const ss = me.filter(s => s.date >= w && s.date <= addDays(w, 6));
     const by = Object.fromEntries(focus.map(f => [f, 0]));
     ss.forEach(s => s.mistakes.forEach(m => { const id = idOf(m.pattern); if (id in by) by[id]++; }));
@@ -155,20 +160,41 @@ export function compile(b, today) {
     return { date: s.date, note, score: f ? [+f[1], +f[2]] : null };
   }) }));
 
+  // 세션에서 쓴 표현 (one's·my 같은 말은 빼고 비교)
+  const bareExpr = x => str(x).toLowerCase().replace(/\b(one's|someone's|my|your|his|her|their|our|something|someone|sth)\b/g, ' ').replace(/[^a-z]+/g, ' ').trim();
+  const usedSet = [...new Set(me.flatMap(s => s.used.map(bareExpr)))].filter(Boolean);
   const mats = (b.materials || []).map(normMat).sort((x, y) => (x.date < y.date ? -1 : 1));
+  mats.forEach(m => m.expressions.forEach(e => { const t = bareExpr(e.term); e.used = !!t && usedSet.some(u => u === t || u.includes(t) || (u.length >= 6 && t.includes(u))); }));
   const material = mats.filter(m => m.date <= today).pop() || mats[0] || null;
   const due = dueAll.slice(0, cap);
 
-  // 오늘 말할 문장: 복습(틀렸던 문장) → 새 표현 예문 → 오늘 질문
+  // 복습 문장 고르기: 실수 직후 첫 복습은 내가 틀렸던 문장, 그다음부터는 같은 규칙의 다른 문장(연습 문장·다른 내 문장)을 돌아가며.
+  // 같은 문장만 외우지 않고 규칙을 익히게 하려는 것.
+  for (const p of active) {
+    const own = p.examples.slice().reverse().map(e => ({ en: e.right, ko: e.ko || '', wrong: e.wrong }));
+    const pool = [...p.drills.map(d => ({ en: d.en, ko: d.ko || '', wrong: '' })), ...own.slice(1)];
+    const lastMistake = p.history.map(h => h.r).lastIndexOf('mistake');
+    const n = p.history.length - 1 - lastMistake;
+    p.pick = (n === 0 && own.length) || !pool.length ? own[0] || pool[0] : pool[(Math.max(n, 1) - 1) % pool.length];
+  }
+
+  // 오늘 세션 (이미 했으면 페이지는 결과와 다음 세션 준비를 보여 준다)
+  const todaySessions = me.filter(s => s.date === today);
+  const todayFixes = todaySessions.flatMap(s => s.mistakes.map(m => ({ ...m, rule: get(m.pattern).rule })));
+  const todayReviews = todaySessions.flatMap(s => Object.entries(s.reviews).map(([k, r]) => ({ id: idOf(k), rule: P.get(idOf(k))?.rule || k, r })));
+
+  // 오늘 말할 문장: 복습 → 새 표현 예문 → 오늘 질문(+예시 답)
+  const q = material?.question;
   const items = [
-    ...due.map(p => { const e = p.examples.at(-1) || {}; return { kind: 'review', id: p.id, label: p.rule, ko: e.ko || '', en: e.right || '', wrong: e.wrong || '' }; }),
-    ...(material?.expressions || []).map(e => ({ kind: 'expr', label: `${e.term} · ${e.meaning}`, ko: e.ko, en: e.en || e.term })),
-    ...(material?.question?.en ? [{ kind: 'q', label: material.question.hint ? `답할 때 써 보기: ${material.question.hint}` : '', ko: material.question.ko, en: material.question.en }] : []),
+    ...due.map(p => ({ kind: 'review', id: p.id, label: p.pick.wrong ? p.rule : `${p.rule} · 연습 문장`, ko: p.pick.ko, en: p.pick.en, wrong: p.pick.wrong })),
+    ...(material?.expressions || []).map(e => ({ kind: 'expr', label: `${e.term} · ${e.meaning}`, ko: e.ko, en: e.en || e.term, used: e.used })),
+    ...(q?.en ? [{ kind: 'q', label: q.hint ? `답할 때 써 보기: ${q.hint}` : '', ko: q.ko, en: q.en }] : []),
+    ...(q?.answer?.en ? [{ kind: 'ans', label: '예시 답 · 막히면 이렇게', ko: q.answer.ko, en: q.answer.en }] : []),
   ];
 
   return {
-    today, cfg, idOf, known: [...P.keys()],
-    patterns: seen, active, grads, dueAll, due, later: dueAll.slice(cap), upcoming, items,
+    today, cfg, idOf, known: [...P.keys()].filter(id => !unknown.includes(id)), unknown,
+    patterns: seen, active, grads, dueAll, due, later: dueAll.slice(cap), upcoming, items, todaySessions, todayFixes, todayReviews,
     sessions: me, minutes, avgMin, week, weekCount, goal, weeks, checks, checkDue, weak, material,
     materials: mats.filter(m => m.date <= today).reverse(),
     notes: (b.notes || []).slice().sort((x, y) => (x.date < y.date ? 1 : -1)), problems: b.problems || [],
@@ -181,7 +207,8 @@ function normMat(m) {
   return {
     date: m.date, source: m.source || m.passage?.source || '',
     expressions: (m.expressions || []).map(e => ({ term: str(e.term), meaning: str(e.meaning), en: str(e.en), ko: str(e.ko) })),
-    question: typeof q === 'string' ? { en: q, ko: '', hint: '' } : q ? { en: str(q.en), ko: str(q.ko), hint: str(q.hint) } : null,
+    question: typeof q === 'string' ? { en: q, ko: '', hint: '', answer: null } : q ? { en: str(q.en), ko: str(q.ko), hint: str(q.hint),
+      answer: q.answer?.en ? { en: str(q.answer.en), ko: str(q.answer.ko) } : null } : null,
   };
 }
 
@@ -199,12 +226,14 @@ export function makeBrief(c, today, file) {
   L.push(`[영어 세션 브리프] ${today} (${wd(today)}) 기준`);
   L.push(last ? `지난 세션 ${last.date} · ${last.minutes}분 / 지금까지 ${c.sessions.length}회 · ${c.minutes}분 / 이번 주 ${c.weekCount}/${c.goal.perWeek}회` : '아직 세션 기록 없음');
   L.push('', `■ 오늘 복습 (이 순서로, 최대 ${cfg.reviewCap || 3}개) · 한국어 뜻을 상황으로 주고 영어로 말하게 한다`);
+  L.push('판정은 문장을 똑같이 외웠는지가 아니라 그 규칙을 맞게 썼는지로 한다.');
   if (!c.due.length) L.push(`- 없음${c.upcoming[0] ? ` (다음 복습 ${c.upcoming[0].next}: ${c.upcoming[0].id})` : ''}`);
   c.due.forEach((p, i) => {
-    const e = p.examples.at(-1) || {};
+    const e = p.pick || {};
     L.push(`${i + 1}. [${p.id}] ${p.rule}`);
     if (e.ko) L.push(`   뜻: ${e.ko}`);
-    if (e.wrong) L.push(`   ✗ ${sentence(e.wrong)}`, `   ✓ ${sentence(e.right)}`);
+    L.push(`   ✓ ${sentence(e.en)}`);
+    if (e.wrong) L.push(`   (전에 이렇게 틀림: ${sentence(e.wrong)})`);
   });
   if (c.later.length) L.push(`(다음 세션으로 넘김: ${c.later.map(p => p.id).join(', ')} · 단계는 그대로)`);
   L.push('', '■ 약점 (복습 목록과 따로)');
@@ -213,6 +242,7 @@ export function makeBrief(c, today, file) {
     L.push('', `■ 오늘 표현 (${m.date}) · 대화에서 쓰게 이끈다`);
     m.expressions.forEach(e => L.push(`- ${e.term} (${e.meaning})${e.en ? `: ${sentence(e.en)}` : ''}${e.ko ? ` / ${e.ko}` : ''}`));
     if (m.question?.en) L.push('', '■ 오늘 질문 · 대화를 이 질문으로 연다', `${m.question.en}${m.question.ko ? ` / ${m.question.ko}` : ''}${m.question.hint ? ` (답할 때 써 보기: ${m.question.hint})` : ''}`);
+    if (m.question?.answer) L.push(`예시 답 (사용자가 막히거나 Korean 신호를 줄 때만): ${sentence(m.question.answer.en)}`);
   }
   L.push('', '■ 월간 점검');
   const lc = c.checks.at(-1);

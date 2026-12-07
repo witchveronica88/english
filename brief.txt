@@ -2,18 +2,19 @@
 지난 세션 2026-12-04 · 15분 / 지금까지 1회 · 15분 / 이번 주 0/3회
 
 ■ 오늘 복습 (이 순서로, 최대 3개) · 한국어 뜻을 상황으로 주고 영어로 말하게 한다
+판정은 문장을 똑같이 외웠는지가 아니라 그 규칙을 맞게 썼는지로 한다.
 1. [ing] 전치사·love 뒤에는 동사+ing
    뜻: 나는 그거 보는 걸 정말 좋아해.
-   ✗ I love to watching it.
    ✓ I love watching it.
+   (전에 이렇게 틀림: I love to watching it.)
 2. [gonna] gonna 뒤에는 동사원형 (be를 붙이지 않는다)
    뜻: 그 일은 일어날 거야.
-   ✗ It's gonna be happen.
    ✓ It's gonna happen.
+   (전에 이렇게 틀림: It's gonna be happen.)
 3. [s3] she·he·it 뒤 현재형 동사엔 -s
    뜻: 그 애는 더 나아져야 해.
-   ✗ She need to be better.
    ✓ She needs to be better.
+   (전에 이렇게 틀림: She need to be better.)
 (다음 세션으로 넘김: my, dreams · 단계는 그대로)
 
 ■ 약점 (복습 목록과 따로)
@@ -27,6 +28,7 @@
 
 ■ 오늘 질문 · 대화를 이 질문으로 연다
 What do you love doing in your free time, and how are you going to practice it this week? / 여가 시간에 뭘 하는 걸 좋아해? 이번 주엔 그걸 어떻게 연습할 거야? (답할 때 써 보기: love 뒤에 -ing, going to 뒤에 동사원형)
+예시 답 (사용자가 막히거나 Korean 신호를 줄 때만): I love watching dramas on Netflix. This week, I'm gonna practice speaking without looking at the screen.
 
 ■ 월간 점검
 이번 세션 끝에 1분 답을 받아 check에 적는다: "Tell me about your typical weekday."

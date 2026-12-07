@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { checkSession, compile, makeBrief, kstToday, nextFile } from '../core.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,10 +38,14 @@ const c = compile(bundle, today);
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'data'), { recursive: true });
-for (const f of ['index.html', 'core.js', 'MUSE.md']) fs.copyFileSync(path.join(root, f), path.join(out, f));
+for (const f of ['core.js', 'MUSE.md']) fs.copyFileSync(path.join(root, f), path.join(out, f));
+// core.js가 바뀌면 브라우저가 옛 파일을 쓰지 않게 주소에 버전을 붙인다
+const ver = createHash('sha1').update(fs.readFileSync(path.join(root, 'core.js'))).digest('hex').slice(0, 8);
+fs.writeFileSync(path.join(out, 'index.html'), fs.readFileSync(path.join(root, 'index.html'), 'utf8').replace("from './core.js'", `from './core.js?v=${ver}'`));
 fs.writeFileSync(path.join(out, 'data/bundle.json'), JSON.stringify(bundle));
 fs.writeFileSync(path.join(out, 'brief.txt'), makeBrief(c, today, nextFile(bundle, today)));
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 
 console.log(`${today} 기준 · 세션 ${c.sessions.length}회 ${c.minutes}분 · 패턴 ${c.active.length}개(졸업 ${c.grads.length}) · 오늘 복습 ${c.due.map(p => p.id).join(', ') || '없음'}`);
+if (c.unknown.length) console.warn(`! reviews에 문장이 없는 패턴 id: ${c.unknown.join(', ')} (patterns.json에 추가하거나 aliases로 연결)`);
 for (const p of problems) console.error(`✗ ${p.file}: ${p.err.join(' / ')}`);
