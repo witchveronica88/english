@@ -20,7 +20,7 @@ const key = v => str(v).toLowerCase();
 const num = v => (v === '' || v == null || isNaN(+v) ? null : +v);
 const FILL = /\b(?:u+m+|u+h+|e+r+m*|h+m+)\b/gi;
 // 한국어로 말한 것을 영어로 배운 문장(learned)은 이 패턴의 문장으로 복습한다
-const SAY = { id: 'say', rule: '한국어로 말했던 것을 영어로', cat: 'expression' };
+const SAY = { id: 'say', name: '영어로 배운 문장', rule: '한국어로 말했던 것을 영어로', cat: 'expression' };
 
 // 화면·브리프용 문장: 첫 글자 대문자, 끝에 마침표 (조각처럼 보이지 않게)
 export const sentence = v => { const t = str(v).replace(/\*\*/g, ''); if (!t) return t; const u = t[0].toUpperCase() + t.slice(1); return /[.?!…"')]$/.test(u) ? u : u + '.'; };
@@ -90,12 +90,12 @@ export function checkSession(raw, file = '') {
 export function compile(b, today) {
   const cfg = b.config || {}, IV = cfg.intervals || [1, 3, 7, 14], cap = cfg.reviewCap || 3, focus = cfg.focus || [];
   const alias = new Map(), P = new Map();
-  const blank = p => ({ ...p, examples: (p.examples || []).map(e => ({ ...e })), drills: (p.drills || []).map(d => ({ ...d })), stage: 0, next: null, first: null, last: null, count: 0, hits: 0, misses: 0, graduated: false, history: [] });
+  const blank = p => ({ ...p, name: str(p.name) || str(p.rule) || p.id, examples: (p.examples || []).map(e => ({ ...e })), drills: (p.drills || []).map(d => ({ ...d })), stage: 0, next: null, first: null, last: null, count: 0, hits: 0, misses: 0, graduated: false, history: [] });
   for (const p of b.patterns || []) { P.set(p.id, blank(p)); for (const a of [p.id, ...(p.aliases || [])]) alias.set(key(a), p.id); }
   const idOf = k => alias.get(key(k)) || key(k);
   const get = (k, m = {}) => {
     const id = idOf(k);
-    if (!P.has(id)) P.set(id, blank({ id, rule: m.rule || id, cat: m.cat || 'grammar', provisional: true }));
+    if (!P.has(id)) P.set(id, blank({ id, name: m.name, rule: m.rule || id, cat: m.cat || 'grammar', provisional: true }));
     return P.get(id);
   };
   const order = (x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : str(x.file) < str(y.file) ? -1 : 1);
@@ -110,7 +110,7 @@ export function compile(b, today) {
       else { p.misses++; p.stage = 0; p.graduated = false; p.next = addDays(s.date, IV[0]); }
       p.history.push({ date: s.date, r });
     }
-    const learnedAsMistakes = (s.learned || []).map(l => ({ pattern: SAY.id, wrong: '', right: l.en, ko: l.ko, rule: SAY.rule, cat: SAY.cat }));
+    const learnedAsMistakes = (s.learned || []).map(l => ({ pattern: SAY.id, wrong: '', right: l.en, ko: l.ko, name: SAY.name, rule: SAY.rule, cat: SAY.cat }));
     for (const m of [...(s.mistakes || []), ...learnedAsMistakes]) {
       const p = get(m.pattern, m); p.first ||= s.date; p.last = s.date; p.count++;
       // 같은 문장을 또 틀리면 맨 뒤(가장 최근)로 옮긴다. 실수 뒤 첫 복습은 가장 최근 문장으로 한다.
@@ -208,17 +208,17 @@ export function compile(b, today) {
 
   // 오늘 세션 (이미 했으면 페이지는 결과와 다음 세션 준비를 보여 준다)
   const todaySessions = me.filter(s => s.date === today);
-  const todayFixes = todaySessions.flatMap(s => s.mistakes.map(m => ({ ...m, rule: get(m.pattern).rule })));
+  const todayFixes = todaySessions.flatMap(s => s.mistakes.map(m => ({ ...m, rule: get(m.pattern).rule, name: get(m.pattern).name })));
   const todayLearned = todaySessions.flatMap(s => s.learned), todayGood = todaySessions.flatMap(s => s.good);
-  const todayReviews = todaySessions.flatMap(s => Object.entries(s.reviews).map(([k, r]) => ({ id: idOf(k), rule: P.get(idOf(k))?.rule || k, r })));
+  const todayReviews = todaySessions.flatMap(s => Object.entries(s.reviews).map(([k, r]) => ({ id: idOf(k), rule: P.get(idOf(k))?.rule || k, name: P.get(idOf(k))?.name || k, r })));
 
   // 오늘 말할 문장: 복습 → 새 표현 예문 → 오늘 질문(+예시 답)
   const q = material?.question;
   const items = [
-    ...due.map(p => ({ kind: 'review', id: p.id, label: p.pick.drill ? `${p.rule} · 연습 문장` : p.rule, ko: p.pick.ko, en: p.pick.en, wrong: p.pick.wrong })),
+    ...due.map(p => ({ kind: 'review', id: p.id, label: p.pick.drill ? `${p.name} · 연습 문장` : p.name, ko: p.pick.ko, en: p.pick.en, wrong: p.pick.wrong })),
     ...(material?.expressions || []).map(e => ({ kind: 'expr', label: `${e.term} · ${e.meaning}`, ko: e.ko, en: e.en || e.term, used: e.used })),
-    ...(q?.en ? [{ kind: 'q', label: q.hint ? `답할 때 써 보기: ${q.hint}` : '', ko: q.ko, en: q.en }] : []),
-    ...(q?.answer?.en ? [{ kind: 'ans', label: '예시 답 · 막히면 이렇게', ko: q.answer.ko, en: q.answer.en }] : []),
+    ...(q?.en ? [{ kind: 'q', label: q.hint ? `쓸 패턴 · ${q.hint}` : '', ko: q.ko, en: q.en }] : []),
+    ...(q?.answer?.en ? [{ kind: 'ans', label: '예시 답', ko: q.answer.ko, en: q.answer.en }] : []),
   ];
 
   return {

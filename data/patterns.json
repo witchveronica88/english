@@ -1,55 +1,55 @@
 [
   {
-    "id": "ing", "rule": "전치사·love 뒤에는 동사+ing", "cat": "grammar", "tip": "by practicing, I love watching",
+    "id": "ing", "name": "전치사·love 뒤 -ing", "rule": "전치사·love 뒤에는 동사+ing", "cat": "grammar", "tip": "by practicing, I love watching",
     "drills": [
       { "en": "Thanks for **picking** me up.", "ko": "데리러 와 줘서 고마워." },
       { "en": "I'm tired of **sitting** in traffic.", "ko": "차 막히는 데 앉아 있는 거 지겨워." }
     ]
   },
   {
-    "id": "gonna", "rule": "gonna 뒤에는 동사원형 (be를 붙이지 않는다)", "cat": "grammar", "tip": "gonna go, gonna happen",
+    "id": "gonna", "name": "gonna 뒤 동사원형", "rule": "gonna 뒤에는 동사원형 (be를 붙이지 않는다)", "cat": "grammar", "tip": "gonna go, gonna happen",
     "drills": [
       { "en": "I'm gonna **pick up** my daughter at four.", "ko": "4시에 딸을 데리러 갈 거야." },
       { "en": "It's gonna **rain** this afternoon.", "ko": "오늘 오후에 비가 올 거야." }
     ]
   },
   {
-    "id": "s3", "rule": "she·he·it 뒤 현재형 동사엔 -s", "cat": "grammar", "tip": "she needs, it takes",
+    "id": "s3", "name": "she·he·it 뒤 동사 -s", "rule": "she·he·it 뒤 현재형 동사엔 -s", "cat": "grammar", "tip": "she needs, it takes",
     "drills": [
       { "en": "My daughter **watches** this drama every night.", "ko": "딸은 매일 밤 이 드라마를 봐." },
       { "en": "It **takes** twenty minutes to get there.", "ko": "거기까지 20분 걸려." }
     ]
   },
   {
-    "id": "my", "rule": "day·time 앞에 my를 빠뜨리지 않는다", "cat": "expression", "tip": "my day, my free time",
+    "id": "my", "name": "day·time 앞 my", "rule": "day·time 앞에 my를 빠뜨리지 않는다", "cat": "expression", "tip": "my day, my free time",
     "drills": [
       { "en": "**My** day was really busy.", "ko": "오늘 하루 정말 바빴어." },
       { "en": "I study English in **my** free time.", "ko": "나는 여가 시간에 영어 공부를 해." }
     ]
   },
   {
-    "id": "dreams", "rule": "'꿈에서나 있는 일' = That only happens in my dreams.", "cat": "expression",
+    "id": "dreams", "name": "꿈에서나 있는 일", "rule": "'꿈에서나 있는 일' = That only happens in my dreams.", "cat": "expression",
     "drills": [
       { "en": "A whole day off? **That only happens in my dreams.**", "ko": "하루 통째로 쉬는 날? 그건 꿈에서나 있는 일이야." },
       { "en": "Driving with no traffic? **That only happens in my dreams.**", "ko": "안 막히는 길을 운전하는 거? 꿈에서나 있는 일이지." }
     ]
   },
   {
-    "id": "keep-ing", "rule": "keep 뒤에는 동사-ing, 앞에 am·is·are를 붙이지 않는다 (I keep speaking)", "cat": "grammar", "tip": "I keep forgetting, she keeps asking",
+    "id": "keep-ing", "name": "keep 뒤 -ing", "rule": "keep 뒤에는 동사-ing, 앞에 am·is·are를 붙이지 않는다 (I keep speaking)", "cat": "grammar", "tip": "I keep forgetting, she keeps asking",
     "drills": [
       { "en": "I **keep forgetting** where I parked.", "ko": "주차한 곳을 자꾸 잊어버려." },
       { "en": "My daughter **keeps asking** me for a snack.", "ko": "딸이 자꾸 간식을 달라고 해." }
     ]
   },
   {
-    "id": "article", "rule": "명사 앞에는 a·the·my 중 하나만, 셀 수 있는 명사 하나 앞엔 a", "cat": "grammar", "tip": "a time limit, my office",
+    "id": "article", "name": "명사 앞 a·the·my", "rule": "명사 앞에는 a·the·my 중 하나만, 셀 수 있는 명사 하나 앞엔 a", "cat": "grammar", "tip": "a time limit, my office",
     "drills": [
       { "en": "Let's set **a** time limit for today.", "ko": "오늘은 시간 제한을 정하자." },
       { "en": "I dropped my daughter off and drove to **my** office.", "ko": "딸을 내려 주고 사무실로 갔어." }
     ]
   },
   {
-    "id": "word", "rule": "상황에 맞는 단어·표현 고르기 (schedule, fill in)", "cat": "expression", "tip": "write my schedule, fill in the blanks",
+    "id": "word", "name": "단어·표현 선택", "rule": "상황에 맞는 단어·표현 고르기 (schedule, fill in)", "cat": "expression", "tip": "write my schedule, fill in the blanks",
     "aliases": ["word-choice", "expression", "phrasal-verb"],
     "drills": [
       { "en": "I **filled in** the form at the front desk.", "ko": "안내 데스크에서 서류를 작성했어." },

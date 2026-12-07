@@ -1,26 +1,26 @@
 [
   {
-    "id": "past", "rule": "지난 일은 과거형으로 (go → went, play → played)", "cat": "grammar", "tip": "I went, I played, I ate",
+    "id": "past", "name": "과거형", "rule": "지난 일은 과거형으로 (go → went, play → played)", "cat": "grammar", "tip": "I went, I played, I ate",
     "drills": [
       { "en": "I **played** a game with my friend yesterday.", "ko": "어제 친구랑 게임을 했어." },
       { "en": "We **went** to the mall last weekend.", "ko": "지난 주말에 우리는 쇼핑몰에 갔어." }
     ]
   },
   {
-    "id": "s3", "rule": "he·she·it 뒤 현재형 동사엔 -s", "cat": "grammar", "tip": "she likes, it looks",
+    "id": "s3", "name": "he·she·it 뒤 동사 -s", "rule": "he·she·it 뒤 현재형 동사엔 -s", "cat": "grammar", "tip": "she likes, it looks",
     "drills": [
       { "en": "My friend **likes** K-pop a lot.", "ko": "내 친구는 케이팝을 엄청 좋아해." },
       { "en": "My mom **drives** me to school.", "ko": "엄마가 학교까지 차로 데려다줘." }
     ]
   },
   {
-    "id": "be", "rule": "형용사 앞에 am·is·are를 빠뜨리지 않는다 (I'm hungry)", "cat": "grammar", "tip": "I'm hungry, it's fun",
+    "id": "be", "name": "형용사 앞 am·is·are", "rule": "형용사 앞에 am·is·are를 빠뜨리지 않는다 (I'm hungry)", "cat": "grammar", "tip": "I'm hungry, it's fun",
     "drills": [
       { "en": "**I'm** so hungry right now.", "ko": "지금 너무 배고파." },
       { "en": "This game **is** really fun.", "ko": "이 게임 진짜 재밌어." }
     ]
   },
   {
-    "id": "say", "rule": "한국어로 말했던 것을 영어로", "cat": "expression", "tip": "모르는 말은 한국어로 하고, 영어로 들은 문장을 따라 한다"
+    "id": "say", "name": "영어로 배운 문장", "rule": "한국어로 말했던 것을 영어로", "cat": "expression", "tip": "모르는 말은 한국어로 하고, 영어로 들은 문장을 따라 한다"
   }
 ]
