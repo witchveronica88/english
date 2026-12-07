@@ -15,7 +15,7 @@
    PICTURE 한 장씩 넘기는 카드와 진행 막대. 기록 탭은 4주 달력.
    COLOUR 흰 종이, 먹 검정, 공책 파랑(영어 면·고친 곳·버튼), 첨삭 빨강(여백선).
    TYPE IBM Plex Serif(영어 문장) + IBM Plex Sans KR(화면 글·한국어 문장).
-   LAYOUT 한 단, 읽기 폭 720px(카드 560px). 폰은 얇은 앱바와 아래 탭 3개(오늘·복습·기록), 넓은 화면은 위 탭. */
+   LAYOUT 한 단, 읽기 폭 720px(카드 560px). 폰은 얇은 앱바와 아래 탭 4개(오늘·복습·모닝스페셜·기록), 넓은 화면은 위 탭. */
 :root{color-scheme:light dark;
   --bg:light-dark(#fff,#111318);--sf:light-dark(#f2f3f7,#1b1e25);--sf2:light-dark(#e4e7ef,#2a2e38);--paper:light-dark(#fff,#171a21);
   --ink:light-dark(#16181d,#eceef3);--mute:light-dark(#5b6170,#a5abb8);--line:light-dark(#e3e5eb,#2f333e);
@@ -120,6 +120,15 @@ del{color:var(--red);text-decoration-thickness:2px}
 .endcard p{margin:0;font-size:20px;font-weight:700}
 .endcard .tags{margin:0;justify-content:center}
 .endcard .tag{font-size:15px;padding:4px 12px}
+/* 모닝스페셜: 붙여 넣은 본문. 영어 줄은 누르면 읽어 준다 */
+#msIn{font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;min-height:220px}
+.msctl{display:grid;grid-template-columns:1fr auto;gap:10px}
+.btn svg{width:22px;height:22px}
+.btn[aria-pressed=true]{background:var(--penbg);color:var(--pen)}
+.mstext{display:grid;gap:2px;margin:10px -8px}
+.ml{display:block;width:100%;padding:7px 8px;border:0;border-radius:10px;background:none;text-align:left;font:400 18px/1.5 "IBM Plex Serif",Georgia,serif;color:var(--ink);overflow-wrap:anywhere;word-break:keep-all}
+.ml.on{background:var(--penbg);color:var(--pen)}
+.mk{margin:0;padding:0 8px 6px;font-size:15px;line-height:1.5;color:var(--mute);word-break:keep-all}
 /* 기록 */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal .h{font-size:13px;color:var(--mute);text-align:center}
@@ -173,12 +182,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menl
   <nav class="tabs" id="tabs" aria-label="화면">
     <a href="#today" data-v="today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>오늘</span></a>
     <a href="#review" data-v="review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="14" height="12" rx="2"/><path d="M7 4h11a3 3 0 0 1 3 3v9"/></svg><span>복습</span></a>
+    <a href="#morning" data-v="morning"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M6 9l11-5"/><circle cx="9" cy="15" r="2.5"/><path d="M15 13.5h3M15 16.5h3"/></svg><span>모닝스페셜</span></a>
     <a href="#log" data-v="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/></svg><span>기록</span></a>
   </nav>
 </div></header>
 <main>
   <section class="view" id="v-today"><div id="head-today"><p class="date">불러오는 중…</p></div><div class="deck" id="deck-today"></div></section>
   <section class="view" id="v-review" hidden><div id="head-review"></div><div class="deck" id="deck-review"></div></section>
+  <section class="view" id="v-morning" hidden></section>
   <section class="view" id="v-log" hidden></section>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -197,7 +208,7 @@ const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 
 const AGAIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4.5h4.5"/></svg>';
 const FLIP = '<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 0 1 14.8-5.7"/><path d="M19 2.5v4h-4"/><path d="M20.5 12a8.5 8.5 0 0 1-14.8 5.7"/><path d="M5 21.5v-4h4"/></svg>';
 const MODE = { drive: '운전', home: '집', quick: '퀵 3분' };
-const VIEWS = ['today', 'review', 'log'], OLD = { note: 'review', practice: 'review', muse: 'log' };
+const VIEWS = ['today', 'review', 'morning', 'log'], OLD = { note: 'review', practice: 'review', muse: 'log' };
 const ASK = 'witchveronica88/english 저장소의 MUSE.md를 읽고, 이 채팅에서 하는 통화는 모두 영어 세션으로 이 안내대로 해 줘.';
 const ask = () => C?.cfg?.ask || ASK;
 const qd = new URLSearchParams(location.search).get('today');
@@ -364,16 +375,77 @@ async function copy(text, msg = '복사 완료') {
   catch { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
   toast(msg);
 }
-function say(text, slow) {
-  if (!('speechSynthesis' in window)) { toast('읽어 주기 미지원'); return; }
-  speechSynthesis.cancel();
+function utter(text, slow) {
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'en-US'; u.rate = slow ? 0.7 : 0.95;
   const vs = speechSynthesis.getVoices().filter(v => /^en[-_]US/i.test(v.lang));
   const v = vs.find(v => /Samantha|Google US English|Aria|Jenny/i.test(v.name)) || vs[0];
   if (v) u.voice = v;
-  speechSynthesis.speak(u);
+  return u;
 }
+function say(text, slow) {
+  if (!('speechSynthesis' in window)) { toast('읽어 주기 미지원'); return; }
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utter(text, slow));
+}
+
+/* ── 모닝스페셜: 사용자가 붙여 넣은 EBS 모닝스페셜 본문을 읽고 듣는다. 카드로 만들지 않는다.
+      본문은 저작권이 있어 저장소에 올리지 않고 이 기기에만 둔다(최근 14일치). 영어 줄은 누르면 읽어 주고, 전체 듣기는 차례로 읽는다.
+      '뮤즈에게 줄 글 복사'로 뮤즈 채팅에 붙여 넣으면 그날 대화 주제가 된다(MUSE.md). 붙여 넣은 글에 주소가 있으면 EBS 열기. ── */
+const MSK = 'en.ms', MS_KEEP = 14;
+let msDay = null, msEdit = false, msSlow = false, msPlaying = false;
+const HAN = '\u3131-\u318E\uAC00-\uD7A3';
+// 읽어 줄 영어만 남긴다: 주소, 줄 앞 말한 사람 표시(A:, Host:), 한국어가 든 괄호, 한국어 낱말과 그 뒤 기호
+const enPart = l => l.replace(/https?:\/\/\S+/g, ' ').replace(/^\s*[A-Za-z][A-Za-z .]{0,14}:\s+/, '')
+  .replace(new RegExp(`[(\\[（【][^)\\]）】]*[${HAN}][^)\\]）】]*[)\\]）】]`, 'g'), ' ').replace(new RegExp(`[${HAN}][^A-Za-z]*`, 'g'), ' ')
+  .replace(/^[^A-Za-z0-9"']+|[^A-Za-z0-9.!?"')]+$/g, '').replace(/\s+/g, ' ').trim();
+const msLines = text => text.split(/\r?\n/).map(l => l.trim()).filter(l => l && !/^https?:\/\/\S+$/.test(l))
+  .map(l => { const en = enPart(l); return { l, en: /[A-Za-z]{2,}/.test(en) ? en : '' }; });
+function drawMorning() {
+  const all = readLS(MSK, {}), d = msDay && all[msDay] ? msDay : T, e = all[d];
+  const ta = $('msIn'), draft = ta?.dataset.day === d ? ta.value : undefined; // 고치던 글은 같은 날 칸에만 다시 넣는다
+  const past = Object.keys(all).sort().reverse().filter(x => x !== d && x !== T);
+  let body;
+  if (!e || msEdit) body = `<textarea id="msIn" data-day="${d}" spellcheck="false" aria-label="본문" placeholder="본문 붙여넣기">${esc(draft ?? e?.text ?? '')}</textarea>
+    <button class="btn pri" type="button" data-ms="save" style="width:100%;margin-top:10px">저장</button>`;
+  else {
+    const url = e.text.match(/https?:\/\/[^\s<>"']+/)?.[0], edit = '<button class="btn" type="button" data-ms="edit">본문 고치기</button>';
+    body = `<div class="msctl"><button class="btn pri" type="button" data-ms="play">${SAY}<span>${msPlaying ? '멈춤' : '전체 듣기'}</span></button><button class="btn" type="button" data-ms="slow" aria-pressed="${msSlow}">천천히</button></div>
+      <div class="mstext">${msLines(e.text).map(x => x.en ? `<button class="ml" type="button" data-line="${esc(x.en)}" lang="en">${esc(x.l)}</button>` : `<p class="mk">${esc(x.l)}</p>`).join('')}</div>
+      <div class="row" style="grid-template-columns:1fr"><button class="btn" type="button" data-ms="copy">뮤즈에게 줄 글 복사</button></div>
+      <div class="row"${url ? '' : ' style="grid-template-columns:1fr"'}>${url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">EBS 열기</a>` : ''}${edit}</div>`;
+  }
+  $('v-morning').innerHTML = `<h1 class="vt">모닝스페셜${d !== T ? ` · ${short(d)}` : ''}</h1><div class="card">${body}</div>
+    ${d !== T ? `<div class="row" style="grid-template-columns:1fr"><button class="btn" type="button" data-ms-day="${T}">오늘 본문</button></div>` : ''}
+    ${past.length ? `<details><summary>지난 본문 ${past.length}개</summary><div class="tags">${past.map(x => `<button class="tag" type="button" data-ms-day="${x}">${short(x)}</button>`).join('')}</div></details>` : ''}`;
+}
+function msSave() {
+  const ta = $('msIn'); if (!ta) return;
+  const d = ta.dataset.day || T, t = ta.value.trim(), all = readLS(MSK, {});
+  if (t) all[d] = { text: t }; else delete all[d];
+  writeLS(MSK, Object.fromEntries(Object.keys(all).sort().slice(-MS_KEEP).map(k => [k, all[k]])));
+  ta.remove(); // 다시 그릴 때 이 글을 고치던 글로 읽지 않게
+  msEdit = false; msDay = d === T ? null : d; drawMorning(); toast(t ? '저장 완료' : '삭제 완료'); // 오늘 것은 날이 바뀌면 새 날 칸으로
+}
+function msStop() {
+  msPlaying = false;
+  document.querySelectorAll('#v-morning .ml.on').forEach(x => x.classList.remove('on'));
+  const b = document.querySelector('[data-ms="play"] span'); if (b) b.textContent = '전체 듣기';
+}
+function msPlay() {
+  if (!('speechSynthesis' in window)) { toast('읽어 주기 미지원'); return; }
+  speechSynthesis.cancel();
+  if (msPlaying) { msStop(); return; }
+  const ls = [...document.querySelectorAll('#v-morning .ml')]; if (!ls.length) return;
+  msPlaying = true; document.querySelector('[data-ms="play"] span').textContent = '멈춤';
+  ls.forEach((el, k) => {
+    const u = utter(el.dataset.line, msSlow);
+    u.onstart = () => { if (!msPlaying) return; document.querySelectorAll('#v-morning .ml.on').forEach(x => x.classList.remove('on')); el.classList.add('on'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+    if (k === ls.length - 1) u.onend = () => { if (msPlaying) msStop(); };
+    speechSynthesis.speak(u);
+  });
+}
+const msHalt = () => { if (msPlaying) { speechSynthesis.cancel(); msStop(); } };
 
 /* ── 기록: 진행, 세션 목록(최근 5개, 나머지는 접힌 칸), 코치 노트, 뮤즈 연결 ── */
 function drawLog() {
@@ -464,6 +536,7 @@ function route() {
   const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : OLD[h] || 'today';
   cur = v;
   VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
+  if (v !== 'morning') msHalt(); // 다른 탭으로 가면 전체 듣기를 멈춘다
   document.querySelectorAll('#tabs a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
 // 밀어서 넘기기: 왼쪽으로 밀면 다음 카드, 오른쪽으로 밀면 앞 카드. 밀고 난 뒤의 탭은 뒤집기로 치지 않는다.
@@ -486,6 +559,13 @@ document.addEventListener('click', e => {
   else if (t.dataset.nav) move(+t.dataset.nav);
   else if (t.dataset.grade) grade(t.dataset.grade === '1');
   else if (t.hasAttribute('data-again')) { M[cur].i = 0; saveMemo(); drawDeck(cur, -1); $('deck-' + cur).querySelector('.cardbtn')?.focus({ preventScroll: true }); }
+  else if (t.dataset.line) { msHalt(); say(t.dataset.line, msSlow); }
+  else if (t.dataset.ms === 'play') msPlay();
+  else if (t.dataset.ms === 'slow') { msSlow = !msSlow; t.setAttribute('aria-pressed', String(msSlow)); }
+  else if (t.dataset.ms === 'save') msSave();
+  else if (t.dataset.ms === 'edit') { msHalt(); msEdit = true; drawMorning(); $('msIn')?.focus(); }
+  else if (t.dataset.ms === 'copy') { const all = readLS(MSK, {}), d = msDay && all[msDay] ? msDay : T; if (all[d]) copy(`[모닝스페셜 ${d}] 오늘 대화 주제\n${all[d].text}`, '복사 완료'); }
+  else if (t.dataset.msDay) { msHalt(); msDay = t.dataset.msDay === T ? null : t.dataset.msDay; msEdit = false; drawMorning(); window.scrollTo(0, 0); }
   else if (t.dataset.say) say(t.dataset.say, t.hasAttribute('data-slow'));
   else if (t.dataset.copy === 'brief') copy(makeBrief(C, T, nextFile(B, T)), '브리프 복사 완료');
   else if (t.dataset.copy === 'ask') copy(ask(), '복사 완료');
@@ -503,7 +583,7 @@ async function load() {
   return r.json();
 }
 async function refresh() {
-  if (document.hidden || document.activeElement?.id === 'logIn') return;
+  if (document.hidden || ['logIn', 'msIn'].includes(document.activeElement?.id)) return;
   if (Date.now() > until) { clearInterval(timer); timer = null; return; }
   try { const nb = await load(); if (!B || sig(nb) !== sig(B) || today() !== T) { B = nb; render(); } } catch {}
 }
@@ -514,9 +594,11 @@ function render() {
   T = today(); C = compile(B, T); S = readLS(SRS, {});
   $('chip').textContent = `이번 주 ${C.weekCount}${C.goal ? `/${C.goal.perWeek}` : '회'}`;
   drawToday(); drawReview(); drawLog();
+  if (!msPlaying) drawMorning(); // 날이 바뀌면 오늘 본문으로
 }
 async function boot() {
   route();
+  drawMorning(); // 모닝스페셜은 기록 묶음 없이도 쓴다
   if ('speechSynthesis' in window) speechSynthesis.getVoices(); // 목소리 목록을 미리 불러 둔다
   watch();
   try { B = await load(); } catch (e) {

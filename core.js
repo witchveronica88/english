@@ -300,12 +300,15 @@ export function makeBrief(c, today, file) {
     L.push('', `■ 다시 써 볼 말 (${rw.date} 세션에서 다듬은 말) · 대화에서 자연스럽게 쓰게 이끈다. 쓰면 그 표현(: 앞)을 used에 적는다`);
     ks.forEach(x => { const b = [...x.better.matchAll(/\*\*(.+?)\*\*/g)].map(v => v[1].trim()); L.push(`- ${b.length ? `${b.join(', ')}: ` : ''}${sentence(x.better)}${x.ko ? ` / ${x.ko}` : ''}`); });
   }
+  // 최근 대화 주제: 세션마다 같은 이야기를 되풀이하지 않게
+  const tops = c.sessions.slice(-5).reverse().filter(s => s.topic);
+  if (tops.length) { L.push('', '■ 최근 대화 주제 · 같은 이야기를 되풀이하지 않는다'); tops.forEach(s => L.push(`- ${s.date} ${s.topic}`)); }
   if (m) {
     if (m.expressions.length) {
       L.push('', `■ 오늘 표현 (${m.date}) · 대화에서 쓰게 이끈다`);
       m.expressions.forEach(e => L.push(`- ${e.term} (${e.meaning})${e.en ? `: ${sentence(e.en)}` : ''}${e.ko ? ` / ${e.ko}` : ''}`));
     }
-    if (m.question?.en) L.push('', '■ 오늘 질문 · 대화를 이 질문으로 연다', `${m.question.en}${m.question.ko ? ` / ${m.question.ko}` : ''}${m.question.hint ? ` (답할 때 써 보기: ${m.question.hint})` : ''}`);
+    if (m.question?.en) L.push('', `■ 오늘 질문 · ${cfg.kid ? '' : '모닝스페셜이 없으면 '}대화를 이 질문으로 연다`, `${m.question.en}${m.question.ko ? ` / ${m.question.ko}` : ''}${m.question.hint ? ` (답할 때 써 보기: ${m.question.hint})` : ''}`);
     if (m.question?.answer) L.push(`예시 답 (${cfg.kid ? '아이' : '사용자'}가 막히거나 Korean 신호를 줄 때만): ${sentence(m.question.answer.en)}`);
   }
   if (cfg.monthlyQuestion) {
