@@ -1,5 +1,5 @@
 [영어 세션 브리프] 2026-12-07 (월) 기준
-지난 세션 2026-12-04 · 15분 / 지금까지 1회 · 15분 / 이번 주 0/3회
+지난 세션 2026-12-07 · 5분 / 지금까지 2회 · 20분 / 이번 주 1/3회
 
 ■ 오늘 복습 (이 순서로, 최대 3개) · 한국어 뜻을 상황으로 주고 영어로 말하게 한다
 판정은 문장을 똑같이 외웠는지가 아니라 그 규칙을 맞게 썼는지로 한다.
@@ -19,7 +19,7 @@
 
 ■ 약점 (복습 목록과 따로)
 - [rl] r/l 구분: 문맥 없이 단어 하나씩 말하고, 뮤즈가 들은 단어를 그대로 적어 확인한다. 메모는 '맞힌 수/전체'로 시작한다. (최근 2026-12-04: 집중 연습 (점수 기록 없음))
-- [practicing] practicing 발음: 단어 → 짧은 구 → 문장 순서로 늘려 연습한다. (최근 2026-12-04: 집중 연습)
+- [practicing] practicing 발음: 단어 → 짧은 구 → 문장 순서로 늘려 연습한다. (최근 2026-12-07: daughter 발음이 어렵다고 했고, 문장을 반복한 뒤 끝까지 읽음)
 
 ■ 오늘 표현 (2026-12-07) · 대화에서 쓰게 이끈다
 - on the back of (~에 힘입어): Korea's economy is growing on the back of strong chip exports. / 반도체 수출 호조에 힘입어 한국 경제가 성장하고 있어.
@@ -34,8 +34,8 @@ What do you love doing in your free time, and how are you going to practice it t
 이번 세션 끝에 1분 답을 받아 check에 적는다: "Tell me about your typical weekday."
 
 ■ 세션 끝에 할 일
-MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: sessions/2026-12-07.json
-알려진 패턴 id: ing, gonna, s3, my, dreams
+MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: sessions/2026-12-07-2.json
+알려진 패턴 id: ing, gonna, s3, my, dreams, article, word-choice, phrasal-verb
 새 실수는 짧은 영어 id(소문자)와 rule(한국어 한 줄)을 함께 적는다.
 
 ■ 운영 규칙
