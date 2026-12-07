@@ -225,7 +225,7 @@ function normMat(m) {
   const q = m.question;
   return {
     date: m.date, source: m.source || m.passage?.source || '',
-    expressions: (m.expressions || []).map(e => ({ term: str(e.term), meaning: str(e.meaning), en: str(e.en), ko: str(e.ko) })),
+    expressions: (m.expressions || []).map(e => ({ term: str(e.term), meaning: str(e.meaning), en: str(e.en), ko: str(e.ko), en2: str(e.en2), ko2: str(e.ko2) })),
     question: typeof q === 'string' ? { en: q, ko: '', hint: '', answer: null } : q ? { en: str(q.en), ko: str(q.ko), hint: str(q.hint),
       answer: q.answer?.en ? { en: str(q.answer.en), ko: str(q.answer.ko) } : null } : null,
   };

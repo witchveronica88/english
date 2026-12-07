@@ -2,9 +2,12 @@
   {
     "date": "2026-12-07",
     "expressions": [
-      { "term": "after school", "meaning": "학교 끝나고", "en": "I usually have a snack **after school**.", "ko": "나는 보통 학교 끝나고 간식을 먹어." },
-      { "term": "I can't wait", "meaning": "너무 기다려져", "en": "**I can't wait** for winter vacation.", "ko": "겨울방학이 너무 기다려져." },
-      { "term": "It's my turn", "meaning": "내 차례야", "en": "**It's my turn** to pick the show tonight.", "ko": "오늘 밤엔 내가 볼 프로그램을 고를 차례야." }
+      { "term": "after school", "meaning": "학교 끝나고", "en": "I usually have a snack **after school**.", "ko": "나는 보통 학교 끝나고 간식을 먹어.",
+        "en2": "We play tag on the playground **after school**.", "ko2": "우리는 학교 끝나고 운동장에서 술래잡기를 해." },
+      { "term": "I can't wait", "meaning": "너무 기다려져", "en": "**I can't wait** for winter vacation.", "ko": "겨울방학이 너무 기다려져.",
+        "en2": "**I can't wait** to open my birthday present.", "ko2": "생일 선물 열어 보는 게 너무 기다려져." },
+      { "term": "It's my turn", "meaning": "내 차례야", "en": "**It's my turn** to pick the show tonight.", "ko": "오늘 밤엔 내가 볼 프로그램을 고를 차례야.",
+        "en2": "Give me the controller. **It's my turn**!", "ko2": "컨트롤러 줘. 내 차례야!" }
     ],
     "question": {
       "en": "What do you usually do after school?",
