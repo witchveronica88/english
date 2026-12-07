@@ -71,7 +71,7 @@ details{margin-top:10px}
 details summary{cursor:pointer;font-weight:600;font-size:15px;padding:6px 0}
 mark,strong{background:none;color:var(--pen);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 del{color:var(--red);text-decoration-thickness:2px}
-/* 카드 묶음: 진행 막대 → 카드 한 장 → 앞·듣기·천천히·다음. 끝에는 끝 카드 */
+/* 카드 묶음: 진행 막대 → 카드 한 장 → 앞면이면 앞·듣기·천천히·다음, 뒷면이면 틀림·듣기·천천히·맞힘. 끝에는 끝 카드 */
 .deck{max-width:560px;margin:0 auto}
 .prog{--p:0%;display:flex;align-items:center;gap:12px;margin:0 0 12px}
 .prog .t{flex:1;height:6px;border-radius:3px;background:var(--sf2);overflow:hidden}
@@ -88,8 +88,6 @@ del{color:var(--red);text-decoration-thickness:2px}
 .face{grid-area:1/1;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:28px 22px 42px 46px;border-radius:20px;border:1px solid var(--line);background:var(--paper);-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px rgba(35,52,127,.07)}
 .face::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:2px;background:var(--strike);opacity:.6}
 .back{transform:rotateY(180deg);background:var(--penbg);border-color:transparent}
-.cue{font-size:14px;line-height:1.4;color:var(--pen);background:var(--penbg);border-radius:8px;padding:3px 10px}
-.cue b{font:600 15px/1.4 "IBM Plex Serif",serif}
 .ask{font:italic 400 17px/1.5 "IBM Plex Serif",serif;color:var(--mute)}
 .face .ko{font-size:22px;line-height:1.55;font-weight:600;word-break:keep-all}
 .face .ko.l{font-size:19px}
@@ -109,12 +107,19 @@ del{color:var(--red);text-decoration-thickness:2px}
 .nav:disabled{opacity:.35;cursor:default}
 .sb{min-width:52px;height:52px;border-radius:14px;border:0;padding:0 12px;display:grid;place-items:center;background:var(--sf);color:var(--pen);font-size:14px;font-weight:600}
 .sb svg{width:22px;height:22px}
+.gr{min-width:76px;height:52px;border-radius:14px;border:0;padding:0 14px;font-weight:700;font-size:16px}
+.gr.no{background:var(--redbg);color:var(--red)}
+.gr.yes{background:var(--cover);color:#fff}
+.deck:not(.flipped) .gr,.deck.flipped .nav{display:none}
+@media(max-width:350px){.ctrl{gap:8px}.gr{min-width:64px}}
 .again{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:var(--cover);color:#fff;font-weight:600;font-size:16px}
 .again svg{width:20px;height:20px}
 .endcard{min-height:clamp(250px,42vh,370px);border-radius:20px;background:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
 .endcard .ok{width:64px;height:64px;border-radius:50%;background:var(--cover);color:#fff;display:grid;place-items:center}
 .endcard .ok svg{width:32px;height:32px;stroke-width:2.4}
 .endcard p{margin:0;font-size:20px;font-weight:700}
+.endcard .tags{margin:0;justify-content:center}
+.endcard .tag{font-size:15px;padding:4px 12px}
 /* 기록 */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal .h{font-size:13px;color:var(--mute);text-align:center}
@@ -178,11 +183,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menl
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
-import { compile, checkSession, parseLoose, makeBrief, nextFile, sentence, localToday, md, wd, short, monday, addDays, dn } from './core.js';
+import { compile, checkSession, parseLoose, makeBrief, nextFile, sentence, localToday, md, wd, short, monday, addDays, cardKey, gradeCard, cardDeck } from './core.js';
 
 // 한 묶음 카드 수. 한 장에 15~20초쯤: 오늘 4분 안쪽, 복습 5분 안쪽.
 const TODAY_CARDS = 15;
-const REVIEW_CARDS = 15, RECENT = 10; // 복습 15장 가운데 최근 7일 문장은 10장까지, 나머지는 그 앞의 문장
+const REVIEW_CARDS = 15, NEW_CARDS = 10; // 복습은 하루 15장까지, 그 가운데 처음 보는 카드는 10장까지
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -199,7 +204,11 @@ const qd = new URLSearchParams(location.search).get('today');
 const today = () => /^\d{4}-\d{2}-\d{2}$/.test(qd || '') ? qd : localToday();
 let T = today();
 let B, C, pasted = null, cur = 'today';
-const D = {}; // 카드 묶음: { cards, i(지금 카드, cards.length면 끝 카드), empty, sig, at }
+const readLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+// 맞힘·틀림 기록(이 기기에만): { 문장: { b 단계, due 다음 볼 날, last 마지막으로 본 날, ok } }. 다음 볼 날 계산은 core.js(gradeCard).
+const SRS = 'en.srs';
+let S = readLS(SRS, {});
 
 // 틀린 문장과 고친 문장을 단어 단위로 비교: 빠진 곳은 빨간 줄, 고친 곳은 파란 밑줄
 const words = s => s.split(/\s+/).filter(Boolean);
@@ -216,17 +225,17 @@ function diff(a, b) {
 }
 // 표시용 문장: 첫 글자 대문자, 끝에 마침표 (**표현** 굵게 표시는 남긴다)
 function whole(v) { const t = String(v ?? '').trim(); if (!t) return t; const u = t[0].toUpperCase() + t.slice(1); return /[.?!…"')]$/.test(u.replace(/\*+$/, '')) ? u : u + '.'; }
-const same = s => sentence(s).toLowerCase();
+const same = cardKey; // 같은 문장인지(대소문자·끝 마침표·굵게 표시 무시). 맞힘·틀림 기록의 열쇠
 const saidN = s => s.said?.length || s.saidN || 0; // 페이지 묶음에는 한 말(said) 글 없이 개수만 온다
 const problemsBox = () => C.problems.length ? `<details class="warn"><summary>읽지 못한 기록 파일 ${C.problems.length}개</summary>${C.problems.map(p => `<p><b>${esc(p.file)}</b> · ${esc(p.err.join(' / '))}</p>`).join('')}</details>` : '';
 
-/* ── 카드 한 장: 앞은 한국어 뜻(새 표현은 위에 작은 표, 예시 답은 위에 오늘 질문), 뒤는 영어 문장과 배울 곳 한 줄.
+/* ── 카드 한 장: 앞은 한국어 뜻(예시 답은 위에 오늘 질문), 뒤는 영어 문장과 배울 곳 한 줄.
       탭하면 뒤집힌다(소리는 듣기 버튼으로만). 고친 문장은 고친 곳에 밑줄(틀렸던 문장은 내지 않는다). ── */
 function cardHtml(it) {
   const d = it.wrong ? diff(sentence(it.wrong), sentence(it.en)) : null, n = sentence(it.en).length, k = it.ko.length;
   // 한 말을 그대로 살린 긴 카드는 글자와 여백을 줄여 작은 폰에서도 버튼이 가리지 않게
   return `<button class="cardbtn${k > 140 || n > 240 ? ' long' : ''}" type="button"><span class="card3d">
-    <span class="face front">${it.cue ? `<span class="cue">${it.cue}</span>` : ''}${it.ask ? `<span class="ask" lang="en">${esc(it.ask)}</span>` : ''}<span class="ko${k > 140 ? ' xxl' : k > 90 ? ' xl' : k > 36 ? ' l' : ''}">${esc(it.ko)}</span>${FLIP}</span>
+    <span class="face front">${it.ask ? `<span class="ask" lang="en">${esc(it.ask)}</span>` : ''}<span class="ko${k > 140 ? ' xxl' : k > 90 ? ' xl' : k > 36 ? ' l' : ''}">${esc(it.ko)}</span>${FLIP}</span>
     <span class="face back" aria-hidden="true"><span class="en${n > 240 ? ' xxl' : n > 150 ? ' xl' : n > 60 ? ' l' : ''}" lang="en">${d ? d.r : bold(whole(it.en))}</span>${it.why ? `<span class="why">${esc(it.why)}</span>` : ''}</span>
   </span></button>`;
 }
@@ -234,44 +243,69 @@ const nav = (k, off = false) => `<button class="nav${k > 0 ? ' next' : ''}" type
 const sayBtns = en => { const s = esc(sentence(en)); return `<button class="sb" type="button" data-say="${s}" aria-label="듣기">${SAY}</button><button class="sb" type="button" data-say="${s}" data-slow>천천히</button>`; };
 
 /* ── 카드 묶음 ── */
-// 보던 자리: 같은 날 같은 묶음이면 다시 그리거나 페이지를 다시 열어도 그 카드부터
-const POS = 'en.deck';
-const savedPos = () => { try { return JSON.parse(localStorage.getItem(POS)) || {}; } catch { return {}; } };
-const savePos = () => { try { localStorage.setItem(POS, JSON.stringify(Object.fromEntries(Object.entries(D).map(([k, d]) => [k, { day: T, sig: d.sig, i: d.i }])))); } catch {} };
-function setDeck(name, cards, empty) {
-  const sig = cards.map(c => c.en).join('|'), sp = savedPos()[name], old = D[name] || (sp?.day === T ? sp : null);
-  D[name] = { cards, empty, sig, i: old && old.sig === sig ? Math.min(old.i, cards.length) : 0, at: null };
+// 그날의 묶음은 처음 만든 그대로 이 기기에 둔다(맞힘·틀림을 눌러도 카드가 빠지거나 순서가 바뀌지 않게). 보던 자리와 판정도 함께.
+// 재료(세션·다듬은 말·자료)가 바뀌면 다시 만든다. 복습 묶음은 하던 카드를 그대로 두고 남은 자리만 채운다.
+const MEMO = 'en.day';
+let M = readLS(MEMO, {}); // { day, today: 묶음, review: 묶음 }. 묶음: { sig, cards, i(지금 카드, cards.length면 끝 카드), res(문장별 첫 판정 1·0), empty, at }
+try { localStorage.removeItem('en.deck'); } catch {} // 예전 보던 자리 기록
+const saveMemo = () => writeLS(MEMO, M);
+const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+const sigOf = list => hash(JSON.stringify(list.map(c => [c.en, c.ko, c.why || '', c.wrong || '', c.ask || ''])));
+const uniq = cards => new Set(cards.map(c => same(c.en))).size;
+function setDeck(name, sig, make, empty) {
+  if (M.day !== T) M = { day: T };
+  const old = Array.isArray(M[name]?.cards) ? M[name] : null;
+  if (!old || old.sig !== sig) {
+    const cards = make(old), keep = !!old && old.cards.every((c, j) => cards[j] && same(cards[j].en) === same(c.en));
+    M[name] = { sig, cards, i: keep ? Math.min(old.i, cards.length) : 0, res: keep ? old.res || {} : {} };
+    saveMemo();
+  }
+  Object.assign(M[name], { empty, at: null });
   drawDeck(name);
 }
 // 진행 막대: 넘길 때는 앞 자리에서 새 자리로 움직인다
 const prog = (i, n, at) => `<div class="prog" style="--p:${at * 100}%" aria-hidden="true"><span class="t"><i></i></span><span class="n">${Math.min(i + 1, n)}/${n}</span></div>`;
+const gradeBtn = ok => `<button class="gr ${ok ? 'yes' : 'no'}" type="button" data-grade="${ok ? 1 : 0}">${ok ? '맞힘' : '틀림'}</button>`;
 function drawDeck(name, dir = 0) {
-  const d = D[name], n = d.cards.length, el = $('deck-' + name), anim = dir > 0 ? ' in-next' : dir < 0 ? ' in-prev' : '';
+  const d = M[name], n = d.cards.length, el = $('deck-' + name), anim = dir > 0 ? ' in-next' : dir < 0 ? ' in-prev' : '';
   const at = n ? Math.min(d.i, n) / n : 0, from = dir && d.at != null ? d.at : at; d.at = at;
   const bar = n ? prog(d.i, n, from) : '';
+  el.classList.remove('flipped');
   if (d.i >= n) {
-    el.innerHTML = `${bar}<div class="stage${anim}"><div class="endcard">${n ? `<span class="ok">${CHECK}</span><p>${n}장 완료</p>` : `<p>${esc(d.empty)}</p>`}</div></div>
+    const r = Object.values(d.res || {}), o = r.filter(Boolean).length;
+    el.innerHTML = `${bar}<div class="stage${anim}"><div class="endcard">${n ? `<span class="ok">${CHECK}</span><p>${uniq(d.cards)}장 완료</p>${r.length ? `<div class="tags"><span class="tag o">맞힘 ${o}</span><span class="tag x">틀림 ${r.length - o}</span></div>` : ''}` : `<p>${esc(d.empty)}</p>`}</div></div>
       ${n ? `<div class="ctrl">${nav(-1)}<button class="again" type="button" data-again>${AGAIN}다시 보기</button></div>` : ''}`;
   } else {
     const it = d.cards[d.i];
-    el.innerHTML = `${bar}<div class="stage${anim}">${cardHtml(it)}</div><div class="ctrl">${nav(-1, d.i === 0)}${sayBtns(it.en)}${nav(1)}</div>`;
+    el.innerHTML = `${bar}<div class="stage${anim}">${cardHtml(it)}</div><div class="ctrl">${nav(-1, d.i === 0)}${gradeBtn(0)}${sayBtns(it.en)}${gradeBtn(1)}${nav(1)}</div>`;
   }
   if (n && from !== at) { const pr = el.querySelector('.prog'); void pr.offsetWidth; pr.style.setProperty('--p', at * 100 + '%'); }
 }
 function move(k) {
-  const d = D[cur]; if (!d) return;
+  const d = M[cur]; if (!d?.cards) return;
   const i = Math.max(0, Math.min(d.cards.length, d.i + k));
   if (i === d.i) return;
   if ('speechSynthesis' in window) speechSynthesis.cancel(); // 앞 카드 소리가 다음 카드에 겹치지 않게
-  d.i = i; savePos(); drawDeck(cur, k);
+  d.i = i; saveMemo(); drawDeck(cur, k);
   const el = $('deck-' + cur);
   (el.querySelector(`[data-nav="${k}"]:not(:disabled)`) || el.querySelector('[data-again]') || el.querySelector('.cardbtn'))?.focus({ preventScroll: true });
 }
-// 뒤집기만 한다. 소리는 듣기·천천히 버튼을 누를 때만 난다.
+// 뒤집기만 한다. 소리는 듣기·천천히 버튼을 누를 때만 난다. 뒷면에서는 앞·다음 대신 틀림·맞힘.
 function flip(btn) {
   const on = btn.classList.toggle('flip');
   btn.querySelector('.front').setAttribute('aria-hidden', String(on));
   btn.querySelector('.back').setAttribute('aria-hidden', String(!on));
+  btn.closest('.deck')?.classList.toggle('flipped', on);
+}
+// 맞힘·틀림: 그 문장을 다음에 볼 날을 정하고 다음 카드로. 틀린 카드는 묶음 끝에 한 번 더 넣는다.
+function grade(ok) {
+  if (today() !== T) { render(); return; } // 자정을 넘겼으면 새 날 묶음으로
+  const d = M[cur], it = d?.cards?.[d.i]; if (!it) return;
+  const k = same(it.en);
+  S = readLS(SRS, {}); S[k] = gradeCard(S[k], ok, T); writeLS(SRS, S); // 다른 창에서 누른 것도 살린다
+  d.res ||= {}; if (!(k in d.res)) d.res[k] = ok ? 1 : 0;
+  if (!ok && d.cards.filter(c => same(c.en) === k).length < 2) d.cards.push(it);
+  move(1);
 }
 
 /* ── 카드 고르기 ── */
@@ -281,65 +315,47 @@ function deck(list, max, seen = new Set()) {
   for (const it of list) { if (!it.en || !it.ko) continue; const k = same(it.en); if (seen.has(k)) continue; seen.add(k); out.push(it); if (out.length >= max) break; }
   return out;
 }
-const fresh = (list, seen) => deck(list, Infinity, new Set(seen));
-// 그날 안에서는 늘 같은 순서, 날이 바뀌면 다른 순서
-function mix(list, seed) {
-  const a = list.slice(); let s = seed >>> 0;
-  const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
-}
-// 하루 몫: 줄 세운 목록에서 날마다 다음 자리부터 k개. 며칠에 걸쳐 모두 고루 돌아간다.
-const turn = (list, k, day) => { k = Math.min(k, list.length); if (k <= 0) return []; const s0 = (day * k) % list.length; return Array.from({ length: k }, (_, j) => list[(s0 + j) % list.length]); };
-const byDate = (x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0);
-
-// 카드 재료. 새로 배우는 표현은 앞면 위에 표(cue)를 달고, 복습 때는 표 없이 뒷면에 배울 곳으로.
-const termCue = e => `<b lang="en">${esc(e.term)}</b> ${esc(e.meaning)}`;
-const exprCards = (m, isNew) => (m?.expressions || []).flatMap(e => [[e.en || e.term, e.ko], [e.en2, e.ko2]].filter(([en]) => en)
-  .map(([en, ko]) => ({ ko, en, date: m.date, ...(isNew ? { cue: termCue(e) } : { why: `${e.term} · ${e.meaning}` }) })));
 // 오늘 질문은 예시 답 카드 앞면 위에 영어로 둔다: 질문을 읽고 → 한국어 뜻을 보고 답을 영어로 → 뒤집어 맞춰 보기
 const qCards = m => { const q = m?.question, a = q?.answer; return a?.en ? [{ ask: q.en ? sentence(q.en) : '', ko: a.ko, en: a.en, why: q.hint, date: m.date }] : []; };
 const rwCards = r => r.items.map(x => ({ ko: x.ko, en: x.better, why: x.why, key: x.key, date: r.date }));
 const pickCard = p => ({ ko: p.pick.ko, en: p.pick.en, wrong: p.pick.wrong, why: p.name });
+// 맞힘·틀림 기록으로 볼 날이 된 카드(처음 보는 카드 포함). 졸업한 카드는 내지 않는다.
+const isDue = it => { const s = S[same(it.en)]; return !s || (!!s.due && s.due <= T); };
 
-/* ── 오늘: 세션 전에는 복습할 문장 → 지난 세션 다듬은 말의 꼭 익힐 말 → 새 표현 → 오늘 질문의 예시 답.
+/* ── 오늘: 세션 전에는 오늘 복습할 패턴 문장 → 지난 세션 다듬은 말의 꼭 익힐 말(볼 날이 된 것만) → 오늘 질문의 예시 답.
       세션 뒤에는 그날 배운 문장과 고친 문장. ── */
-function todayCards() {
-  const c = C, m = c.material;
+function todayRaw() {
+  const c = C;
   if (c.todaySessions.length) {
     const cards = deck([...c.todayLearned.map(l => ({ ko: l.ko, en: l.en })), ...c.todayFixes.map(f => ({ ko: f.ko, en: f.right, wrong: f.wrong, why: f.name }))], TODAY_CARDS);
     if (cards.length) return cards;
   }
-  const rw = c.rewrites[0] ? rwCards(c.rewrites[0]) : [], keys = rw.filter(x => x.key);
-  return deck([...c.due.map(pickCard), ...(keys.length ? keys : rw.slice(0, 5)), ...exprCards(m, true), ...qCards(m)], TODAY_CARDS);
+  const keys = c.rewrites[0] ? rwCards(c.rewrites[0]).filter(x => x.key) : [];
+  return deck([...c.due.map(pickCard), ...keys, ...qCards(c.material)], TODAY_CARDS);
 }
 function drawToday() {
-  const c = C, cards = todayCards(), min = c.todaySessions.reduce((a, s) => a + (s.minutes || 0), 0);
-  $('head-today').innerHTML = `${problemsBox()}<h1 class="vt">${c.todaySessions.length ? `오늘 세션 · ${min}분` : `오늘 말할 문장 ${cards.length}개`}</h1>`;
-  setDeck('today', cards, '오늘 카드 없음');
+  const c = C, raw = todayRaw(), min = c.todaySessions.reduce((a, s) => a + (s.minutes || 0), 0);
+  setDeck('today', sigOf(raw), () => raw.filter(it => !it.key || isDue(it)), '오늘 카드 없음');
+  $('head-today').innerHTML = `${problemsBox()}<h1 class="vt">${c.todaySessions.length ? `오늘 세션 · ${min}분` : `오늘 말할 문장 ${uniq(M.today.cards)}개`}</h1>`;
 }
 
-/* ── 복습: 쌓인 문장에서 날마다 최대 15장. 데이터가 늘어도 화면은 그대로다.
-      미뤄진 복습 문장 → 최근 7일 문장(고친·배운 문장, 다듬은 말) → 그 앞의 문장(연습 문장, 지난 표현 포함)을 날마다 돌아가며.
+/* ── 복습: 내가 한 말에서 나온 문장(고친 문장, 영어로 배운 문장, 다듬은 말)만. 데이터가 늘어도 하루 15장.
+      맞힘·틀림 기록으로 볼 날이 된 카드(오래 밀린 것부터) → 남는 자리에 처음 보는 카드 10장까지(최근 세션부터, 꼭 익힐 말 → 고친 문장 → 나머지).
       오늘 카드에 나온 문장은 뺀다. ── */
-function reviewCards() {
-  const c = C, day = dn(T), seen = new Set(todayCards().map(it => same(it.en)));
-  const head = deck(c.later.map(pickCard), REVIEW_CARDS, seen);
-  const mine = [...c.patterns.flatMap(p => p.examples.map(e => ({ ko: e.ko, en: e.right, wrong: e.wrong, why: p.id === 'say' ? '' : p.name, date: e.date }))), ...c.rewrites.flatMap(rwCards)];
-  const isNew = it => it.date && day - dn(it.date) <= 7;
-  const recent = fresh(mine.filter(isNew).sort(byDate).reverse(), seen);
-  const older = fresh([...c.patterns.flatMap(p => p.drills.map(d => ({ ko: d.ko, en: d.en, why: p.name, date: '' }))), ...mine.filter(it => !isNew(it)),
-    ...c.materials.filter(mt => mt !== c.material).flatMap(mt => [...exprCards(mt, false), ...qCards(mt)])].sort(byDate), [...seen, ...recent.map(it => same(it.en))]);
-  const room = REVIEW_CARDS - head.length;
-  let kOld = Math.min(older.length, Math.max(room - RECENT, 0));
-  const kNew = Math.min(recent.length, room - kOld);
-  kOld = Math.min(older.length, room - kNew);
-  return [...head, ...mix([...turn(recent, kNew, day), ...turn(older, kOld, day)], day)];
+function reviewPool() {
+  const c = C;
+  const ex = c.patterns.flatMap(p => p.examples.map(e => ({ ko: e.ko, en: e.right, wrong: e.wrong, why: p.id === 'say' ? '' : p.name, date: e.date || '', r: 1 })));
+  const rw = c.rewrites.flatMap(r => rwCards(r).map(x => ({ ...x, r: x.key ? 0 : 2 })));
+  return deck([...ex, ...rw].sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : x.r - y.r)).map(({ r, ...x }) => x), Infinity);
 }
 function drawReview() {
-  const cards = reviewCards();
-  $('head-review').innerHTML = `<h1 class="vt">복습 문장 ${cards.length}개</h1>`;
-  setDeck('review', cards, '복습 카드 없음');
+  const pool = reviewPool(), tk = M.today.cards.map(c => same(c.en));
+  setDeck('review', sigOf(pool) + hash(tk.join('|')), old => {
+    const prev = old?.cards || [], skip = new Set([...tk, ...prev.map(c => same(c.en))]);
+    const add = cardDeck(pool.filter(it => !skip.has(same(it.en))), S, T, REVIEW_CARDS - uniq(prev), NEW_CARDS - uniq(prev.filter(c => c.n)));
+    return [...prev, ...add.map(it => S[same(it.en)] ? it : { ...it, n: 1 })]; // n: 그날 처음 본 카드(하루 몫 세기)
+  }, '복습 카드 없음');
+  $('head-review').innerHTML = `<h1 class="vt">복습 문장 ${uniq(M.review.cards)}개</h1>`;
 }
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800); }
@@ -460,7 +476,7 @@ document.addEventListener('pointerup', e => {
   if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) { swiped = true; setTimeout(() => { swiped = false; }, 350); move(dx < 0 ? 1 : -1); }
 });
 document.addEventListener('keydown', e => {
-  if (!D[cur] || e.target.closest('textarea,input') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (!M[cur]?.cards || e.target.closest('textarea,input') || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1);
 });
 document.addEventListener('click', e => {
@@ -468,7 +484,8 @@ document.addEventListener('click', e => {
   if (!t) return;
   if (t.classList.contains('cardbtn')) { if (!swiped) flip(t); }
   else if (t.dataset.nav) move(+t.dataset.nav);
-  else if (t.hasAttribute('data-again')) { D[cur].i = 0; savePos(); drawDeck(cur, -1); $('deck-' + cur).querySelector('.cardbtn')?.focus({ preventScroll: true }); }
+  else if (t.dataset.grade) grade(t.dataset.grade === '1');
+  else if (t.hasAttribute('data-again')) { M[cur].i = 0; saveMemo(); drawDeck(cur, -1); $('deck-' + cur).querySelector('.cardbtn')?.focus({ preventScroll: true }); }
   else if (t.dataset.say) say(t.dataset.say, t.hasAttribute('data-slow'));
   else if (t.dataset.copy === 'brief') copy(makeBrief(C, T, nextFile(B, T)), '브리프 복사 완료');
   else if (t.dataset.copy === 'ask') copy(ask(), '복사 완료');
@@ -494,7 +511,7 @@ function watch() { until = Date.now() + 10 * 60e3; timer ||= setInterval(refresh
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { watch(); refresh(); } });
 
 function render() {
-  T = today(); C = compile(B, T);
+  T = today(); C = compile(B, T); S = readLS(SRS, {});
   $('chip').textContent = `이번 주 ${C.weekCount}${C.goal ? `/${C.goal.perWeek}` : '회'}`;
   drawToday(); drawReview(); drawLog();
 }

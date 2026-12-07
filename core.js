@@ -25,6 +25,28 @@ const SAY = { id: 'say', name: '영어로 배운 문장', rule: '한국어로 �
 // 화면·브리프용 문장: 첫 글자 대문자, 끝에 마침표 (조각처럼 보이지 않게)
 export const sentence = v => { const t = str(v).replace(/\*\*/g, ''); if (!t) return t; const u = t[0].toUpperCase() + t.slice(1); return /[.?!…"')]$/.test(u) ? u : u + '.'; };
 
+// ── 카드 복습: 엄마 페이지에서 카드 뒷면을 보고 맞힘·틀림을 누르면 그 문장을 다음에 볼 날을 정한다. 기록은 그 기기의 브라우저에만 남는다.
+// 맞히면 3 → 7 → 14 → 30일 뒤, 30일 단계에서 또 맞히면 졸업(더 내지 않는다). 틀리면 다음 날 다시(그날 묶음 끝에서도 한 번 더),
+// 그다음 맞히면 다시 3일부터. 같은 날 다시 맞힌 것은 단계를 올리지 않는다.
+// 상태 { b: 단계(0 = 틀린 뒤), due: 다음 볼 날('' = 졸업), last: 마지막으로 본 날, ok: 마지막 판정 }
+export const CARD_STEPS = [1, 3, 7, 14, 30]; // [0]은 틀린 뒤, [1]~[4]는 맞힐 때마다
+export const cardKey = en => sentence(en).toLowerCase();
+export function gradeCard(st, ok, today) {
+  if (!ok) return { b: 0, due: addDays(today, CARD_STEPS[0]), last: today, ok: false };
+  if (st?.last === today) return { ...st, ok: true };
+  const b = (st?.b || 0) + 1;
+  return { b, due: b >= CARD_STEPS.length ? '' : addDays(today, CARD_STEPS[b]), last: today, ok: true };
+}
+// 그날 복습할 카드: 볼 날이 된 카드(간격에 비해 오래 안 본 것부터, 같으면 낮은 단계부터) → 남는 자리에 처음 보는 카드(목록 순서대로 fresh장까지). 모두 cap장 안.
+export function cardDeck(pool, states, today, cap, fresh) {
+  const t = dn(today), risk = s => { const l = dn(s.last); return (t - l) / Math.max(1, dn(s.due) - l) || 0; };
+  const due = [], neu = [];
+  for (const c of pool) { const s = states[cardKey(c.en)]; if (!s) neu.push(c); else if (s.due && s.due <= today) due.push([risk(s), s.b || 0, c]); }
+  due.sort((x, y) => y[0] - x[0] || x[1] - y[1]);
+  const a = due.slice(0, cap).map(x => x[2]);
+  return [...a, ...neu.slice(0, Math.max(0, Math.min(fresh, cap - a.length)))];
+}
+
 // 뮤즈가 준 글에서 JSON 기록만 꺼낸다 (```json 울타리, 앞뒤 말, 끝 쉼표, 둥근 따옴표 허용)
 export function parseLoose(text) {
   const t = String(text || '');
@@ -272,9 +294,17 @@ export function makeBrief(c, today, file) {
     L.push('', '■ 약점 (복습 목록과 따로)');
     c.weak.forEach(w => { const l = w.log.at(-1); L.push(`- [${w.id}] ${w.label}: ${w.how}${l ? ` (최근 ${l.date}: ${l.note})` : ''}`); });
   }
+  // 다시 써 볼 말: 가장 최근 세션에서 다듬은 말 가운데 꼭 익힐 말(key). 페이지 카드로 연습한 것을 대화에서 다시 쓰게 한다(엄마 몫).
+  const rw = cfg.kid ? null : c.rewrites[0], ks = rw ? rw.items.filter(x => x.key) : [];
+  if (ks.length) {
+    L.push('', `■ 다시 써 볼 말 (${rw.date} 세션에서 다듬은 말) · 대화에서 자연스럽게 쓰게 이끈다. 쓰면 그 표현(: 앞)을 used에 적는다`);
+    ks.forEach(x => { const b = [...x.better.matchAll(/\*\*(.+?)\*\*/g)].map(v => v[1].trim()); L.push(`- ${b.length ? `${b.join(', ')}: ` : ''}${sentence(x.better)}${x.ko ? ` / ${x.ko}` : ''}`); });
+  }
   if (m) {
-    L.push('', `■ 오늘 표현 (${m.date}) · 대화에서 쓰게 이끈다`);
-    m.expressions.forEach(e => L.push(`- ${e.term} (${e.meaning})${e.en ? `: ${sentence(e.en)}` : ''}${e.ko ? ` / ${e.ko}` : ''}`));
+    if (m.expressions.length) {
+      L.push('', `■ 오늘 표현 (${m.date}) · 대화에서 쓰게 이끈다`);
+      m.expressions.forEach(e => L.push(`- ${e.term} (${e.meaning})${e.en ? `: ${sentence(e.en)}` : ''}${e.ko ? ` / ${e.ko}` : ''}`));
+    }
     if (m.question?.en) L.push('', '■ 오늘 질문 · 대화를 이 질문으로 연다', `${m.question.en}${m.question.ko ? ` / ${m.question.ko}` : ''}${m.question.hint ? ` (답할 때 써 보기: ${m.question.hint})` : ''}`);
     if (m.question?.answer) L.push(`예시 답 (${cfg.kid ? '아이' : '사용자'}가 막히거나 Korean 신호를 줄 때만): ${sentence(m.question.answer.en)}`);
   }
