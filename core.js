@@ -251,6 +251,7 @@ export function compile(b, today) {
     sessions: me, minutes, avgMin, week, weekCount, goal, start, asked, weeks, checks, checkDue: !!cfg.monthlyQuestion && checkDue, weak, material,
     materials: mats.filter(m => m.date <= today).reverse(), rewrites, waiting,
     notes: (b.notes || []).slice().sort((x, y) => (x.date < y.date ? 1 : -1)), problems: b.problems || [],
+    morning: (b.morning || []).filter(x => x.date <= today),
   };
 }
 
@@ -263,6 +264,28 @@ function normMat(m) {
     question: typeof q === 'string' ? { en: q, ko: '', hint: '', answer: null } : q ? { en: str(q.en), ko: str(q.ko), hint: str(q.hint),
       answer: q.answer?.en ? { en: str(q.answer.en), ko: str(q.answer.ko) } : null } : null,
   };
+}
+
+// 모닝스페셜 노트 (morning/YYYY-MM-DD.json, 뮤즈가 평일 아침에 쓴다): 제목, 주제, 요지, 표현, 이야기할 질문, 원문 주소.
+// 뮤즈가 자기 말로 쓴 것만 둔다(본문 원문은 저작권이 있어 저장소에 두지 않는다). 형식이 틀리면 err, 빠진 것은 warn.
+export function checkMorning(raw, file) {
+  const err = [], warn = [];
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { err: ['JSON 객체가 아니에요'], warn, m: null };
+  const date = str(raw.date), want = (file.match(/(\d{4}-\d{2}-\d{2})\.json$/) || [])[1];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) err.push('date가 YYYY-MM-DD가 아니에요');
+  else if (want && want !== date) warn.push(`date(${date})가 파일 이름과 달라요`);
+  const pair = x => (x && typeof x === 'object' ? { en: str(x.en), ko: str(x.ko) } : { en: str(x), ko: '' });
+  const list = v => (Array.isArray(v) ? v : []).map(pair).filter(x => x.en);
+  const m = {
+    date, url: /^https:\/\/\S+$/.test(str(raw.url)) ? str(raw.url) : '', title: str(raw.title), topic: pair(raw.topic),
+    summary: list(raw.summary),
+    expressions: (Array.isArray(raw.expressions) ? raw.expressions : []).map(e => ({ term: str(e?.term), meaning: str(e?.meaning), en: str(e?.en), ko: str(e?.ko) })).filter(e => e.term),
+    questions: list(raw.questions),
+  };
+  if (!m.topic.en && !m.summary.length) err.push('topic이나 summary가 없어요');
+  if (!m.expressions.length) warn.push('expressions가 없어요');
+  [m.topic, ...m.summary, ...m.expressions, ...m.questions].forEach(x => { if (x.en && !x.ko) warn.push(`ko(뜻)가 없는 문장: ${x.en.slice(0, 40)}`); });
+  return { err, warn, m: err.length ? null : m };
 }
 
 // 같은 날 두 번째 세션이면 -2, -3 …
@@ -299,6 +322,15 @@ export function makeBrief(c, today, file) {
   if (ks.length) {
     L.push('', `■ 다시 써 볼 말 (${rw.date} 세션에서 다듬은 말) · 대화에서 자연스럽게 쓰게 이끈다. 쓰면 그 표현(: 앞)을 used에 적는다`);
     ks.forEach(x => { const b = [...x.better.matchAll(/\*\*(.+?)\*\*/g)].map(v => v[1].trim()); L.push(`- ${b.length ? `${b.join(', ')}: ` : ''}${sentence(x.better)}${x.ko ? ` / ${x.ko}` : ''}`); });
+  }
+  // 오늘 모닝스페셜: 뮤즈가 아침에 올린 노트. 오늘 것이 없으면(주말·휴일) 사흘 안의 가장 최근 것. 그 방송분으로 이미 이야기했으면 넣지 않는다.
+  const mo = cfg.kid ? null : c.morning.at(-1);
+  if (mo && mo.date >= addDays(today, -3) && !c.sessions.some(s => s.date >= mo.date && s.topic.includes('모닝스페셜') && s.topic.includes(short(mo.date)))) {
+    L.push('', `■ 오늘 모닝스페셜 (${short(mo.date)} 방송${mo.title ? ` · ${mo.title}` : ''}) · 이 주제로 대화한다. topic은 '모닝스페셜 ${short(mo.date)}: 주제'${mo.url ? ` · 원문 ${mo.url}` : ''}`);
+    if (mo.topic.en) L.push(`주제: ${mo.topic.en}${mo.topic.ko ? ` / ${mo.topic.ko}` : ''}`);
+    if (mo.summary.length) L.push(`요지: ${mo.summary.map(x => sentence(x.en)).join(' ')}`);
+    if (mo.expressions.length) { L.push('표현 (1~2개를 써 보게 이끈다):'); mo.expressions.forEach(e => L.push(`- ${e.term}${e.meaning ? ` (${e.meaning})` : ''}${e.en ? `: ${sentence(e.en)}` : ''}`)); }
+    if (mo.questions.length) { L.push('이야기할 질문:'); mo.questions.forEach(q => L.push(`- ${sentence(q.en)}`)); }
   }
   // 최근 대화 주제: 세션마다 같은 이야기를 되풀이하지 않게
   const tops = c.sessions.slice(-5).reverse().filter(s => s.topic);

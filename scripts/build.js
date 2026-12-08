@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { checkSession, compile, makeBrief, kstToday, nextFile } from '../core.js';
+import { checkSession, checkMorning, compile, makeBrief, kstToday, nextFile } from '../core.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, '_site');
@@ -57,7 +57,19 @@ function build(dir) {
     if (warn.length) console.warn(`! ${file}: ${warn.join(' / ')}`);
   }
 
-  const bundle = { builtAt: new Date().toISOString(), today, config, patterns, materials, notes, rewrites, sessions, problems };
+  // 모닝스페셜 노트 (엄마 몫, 뮤즈가 평일 아침에 쓴다). 읽지 못한 파일은 건너뛰고 경고만. 페이지에는 최근 30개만.
+  const mdir = path.join(base, 'morning'), morning = [];
+  for (const name of fs.existsSync(mdir) ? fs.readdirSync(mdir).filter(f => f.endsWith('.json')).sort() : []) {
+    const file = `${dir ? dir + '/' : ''}morning/${name}`;
+    let raw;
+    try { raw = JSON.parse(fs.readFileSync(path.join(mdir, name), 'utf8')); } catch (e) { console.warn(`! ${file}: JSON 형식 오류: ${e.message}`); continue; }
+    const { err, warn, m } = checkMorning(raw, file);
+    if (err.length) console.warn(`! ${file}: ${err.join(' / ')}`); else morning.push(m);
+    if (warn.length) console.warn(`! ${file}: ${warn.join(' / ')}`);
+  }
+  morning.sort((x, y) => (x.date < y.date ? -1 : 1));
+
+  const bundle = { builtAt: new Date().toISOString(), today, config, patterns, materials, notes, rewrites, sessions, problems, morning: morning.slice(-30) };
   const c = compile(bundle, today);
 
   // 페이지: 그 폴더의 index.html (없으면 맨 위 것). core.js 주소에는 버전을 붙인다.

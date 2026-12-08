@@ -121,11 +121,13 @@ del{color:var(--red);text-decoration-thickness:2px}
 .endcard .tags{margin:0;justify-content:center}
 .endcard .tag{font-size:15px;padding:4px 12px}
 /* 모닝스페셜: 붙여 넣은 본문. 영어 줄은 누르면 읽어 준다 */
-#msIn{font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;min-height:220px}
-.msctl{display:grid;grid-template-columns:1fr auto;gap:10px}
+.msctl{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:12px}
 .btn svg{width:22px;height:22px}
 .btn[aria-pressed=true]{background:var(--penbg);color:var(--pen)}
-.mstext{display:grid;gap:2px;margin:10px -8px}
+.mstext{display:grid;gap:2px;margin:4px -8px 0}
+.mt{margin:10px 0 0;padding:0 8px;font-size:15px;color:var(--mute);word-break:keep-all}
+.mt b{margin-right:8px;font:600 18px/1.4 "IBM Plex Serif",Georgia,serif;color:var(--ink)}
+.mt:first-child{margin-top:0}
 .ml{display:block;width:100%;padding:7px 8px;border:0;border-radius:10px;background:none;text-align:left;font:400 18px/1.5 "IBM Plex Serif",Georgia,serif;color:var(--ink);overflow-wrap:anywhere;word-break:keep-all}
 .ml.on{background:var(--penbg);color:var(--pen)}
 .mk{margin:0;padding:0 8px 6px;font-size:15px;line-height:1.5;color:var(--mute);word-break:keep-all}
@@ -389,42 +391,26 @@ function say(text, slow) {
   speechSynthesis.speak(utter(text, slow));
 }
 
-/* ── 모닝스페셜: 사용자가 붙여 넣은 EBS 모닝스페셜 본문을 읽고 듣는다. 카드로 만들지 않는다.
-      본문은 저작권이 있어 저장소에 올리지 않고 이 기기에만 둔다(최근 14일치). 영어 줄은 누르면 읽어 주고, 전체 듣기는 차례로 읽는다.
-      뮤즈는 모닝스페셜을 직접 찾아 읽고 그날 대화 주제로 쓴다(MUSE.md). 붙여 넣은 글에 주소가 있으면 EBS 열기. ── */
-const MSK = 'en.ms', MS_KEEP = 14;
-let msDay = null, msEdit = false, msSlow = false, msPlaying = false;
-const HAN = '\u3131-\u318E\uAC00-\uD7A3';
-// 읽어 줄 영어만 남긴다: 주소, 줄 앞 말한 사람 표시(A:, Host:), 한국어가 든 괄호, 한국어 낱말과 그 뒤 기호
-const enPart = l => l.replace(/https?:\/\/\S+/g, ' ').replace(/^\s*[A-Za-z][A-Za-z .]{0,14}:\s+/, '')
-  .replace(new RegExp(`[(\\[（【][^)\\]）】]*[${HAN}][^)\\]）】]*[)\\]）】]`, 'g'), ' ').replace(new RegExp(`[${HAN}][^A-Za-z]*`, 'g'), ' ')
-  .replace(/^[^A-Za-z0-9"']+|[^A-Za-z0-9.!?"')]+$/g, '').replace(/\s+/g, ' ').trim();
-const msLines = text => text.split(/\r?\n/).map(l => l.trim()).filter(l => l && !/^https?:\/\/\S+$/.test(l))
-  .map(l => { const en = enPart(l); return { l, en: /[A-Za-z]{2,}/.test(en) ? en : '' }; });
+/* ── 모닝스페셜: 뮤즈가 평일 아침마다 올리는 노트(morning/*.json: 제목, 주제, 요지, 표현, 이야기할 질문. 뮤즈가 자기 말로 쓴 것)를
+      읽고 듣는다. 본문 원문과 음성은 저작권이 있어 저장소에 두지 않고 EBS 열기로 본다. 카드로 만들지 않는다.
+      오늘 노트가 없으면(주말, 올라오기 전) 가장 최근 노트. 지난 노트는 접힌 칸에서 고른다. ── */
+let msDay = null, msSlow = false, msPlaying = false;
+const plain = s => String(s ?? '').replace(/\*\*/g, '');
+const msLine = x => x?.en ? `<button class="ml" type="button" data-line="${esc(plain(x.en))}" lang="en">${bold(x.en)}</button>${x.ko ? `<p class="mk">${esc(x.ko)}</p>` : ''}` : '';
+const msCard = (h, inner) => inner ? `<div class="card"><h2>${h}</h2><div class="mstext">${inner}</div></div>` : '';
 function drawMorning() {
-  const all = readLS(MSK, {}), d = msDay && all[msDay] ? msDay : T, e = all[d];
-  const ta = $('msIn'), draft = ta?.dataset.day === d ? ta.value : undefined; // 고치던 글은 같은 날 칸에만 다시 넣는다
-  const past = Object.keys(all).sort().reverse().filter(x => x !== d && x !== T);
-  let body;
-  if (!e || msEdit) body = `<textarea id="msIn" data-day="${d}" spellcheck="false" aria-label="본문" placeholder="본문 붙여넣기">${esc(draft ?? e?.text ?? '')}</textarea>
-    <button class="btn pri" type="button" data-ms="save" style="width:100%;margin-top:10px">저장</button>`;
-  else {
-    const url = e.text.match(/https?:\/\/[^\s<>"']+/)?.[0], edit = '<button class="btn" type="button" data-ms="edit">본문 고치기</button>';
-    body = `<div class="msctl"><button class="btn pri" type="button" data-ms="play">${SAY}<span>${msPlaying ? '멈춤' : '전체 듣기'}</span></button><button class="btn" type="button" data-ms="slow" aria-pressed="${msSlow}">천천히</button></div>
-      <div class="mstext">${msLines(e.text).map(x => x.en ? `<button class="ml" type="button" data-line="${esc(x.en)}" lang="en">${esc(x.l)}</button>` : `<p class="mk">${esc(x.l)}</p>`).join('')}</div>
-      <div class="row"${url ? '' : ' style="grid-template-columns:1fr"'}>${url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">EBS 열기</a>` : ''}${edit}</div>`;
-  }
-  $('v-morning').innerHTML = `<h1 class="vt">모닝스페셜${d !== T ? ` · ${short(d)}` : ''}</h1><div class="card">${body}</div>
-    ${d !== T ? `<div class="row" style="grid-template-columns:1fr"><button class="btn" type="button" data-ms-day="${T}">오늘 본문</button></div>` : ''}
-    ${past.length ? `<details><summary>지난 본문 ${past.length}개</summary><div class="tags">${past.map(x => `<button class="tag" type="button" data-ms-day="${x}">${short(x)}</button>`).join('')}</div></details>` : ''}`;
-}
-function msSave() {
-  const ta = $('msIn'); if (!ta) return;
-  const d = ta.dataset.day || T, t = ta.value.trim(), all = readLS(MSK, {});
-  if (t) all[d] = { text: t }; else delete all[d];
-  writeLS(MSK, Object.fromEntries(Object.keys(all).sort().slice(-MS_KEEP).map(k => [k, all[k]])));
-  ta.remove(); // 다시 그릴 때 이 글을 고치던 글로 읽지 않게
-  msEdit = false; msDay = d === T ? null : d; drawMorning(); toast(t ? '저장 완료' : '삭제 완료'); // 오늘 것은 날이 바뀌면 새 날 칸으로
+  const all = (B?.morning || []).filter(x => x.date <= T), by = Object.fromEntries(all.map(x => [x.date, x]));
+  const top = by[T] || all.at(-1), e = by[msDay] || top, d = e?.date;
+  const past = all.map(x => x.date).filter(x => x !== d).reverse();
+  const body = !e ? '<div class="card"><p class="mk">노트 없음</p></div>' : `<div class="msctl"><button class="btn pri" type="button" data-ms="play">${SAY}<span>${msPlaying ? '멈춤' : '전체 듣기'}</span></button><button class="btn" type="button" data-ms="slow" aria-pressed="${msSlow}">천천히</button></div>
+    ${msCard(e.title ? `<span lang="en">${esc(e.title)}</span>` : '주제', msLine(e.topic))}
+    ${msCard('요지', e.summary.map(msLine).join(''))}
+    ${msCard('표현', e.expressions.map(x => `<p class="mt"><b lang="en">${esc(x.term)}</b>${esc(x.meaning)}</p>${msLine(x)}`).join(''))}
+    ${msCard('이야기할 질문', e.questions.map(msLine).join(''))}
+    ${e.url ? `<div class="row" style="grid-template-columns:1fr"><a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener">EBS 열기</a></div>` : ''}`;
+  $('v-morning').innerHTML = `<h1 class="vt">모닝스페셜${d && d !== T ? ` · ${short(d)}` : ''}</h1>${body}
+    ${e && e !== top ? `<div class="row" style="grid-template-columns:1fr"><button class="btn" type="button" data-ms-day="">최근 모닝스페셜</button></div>` : ''}
+    ${past.length ? `<details><summary>지난 모닝스페셜 ${past.length}개</summary><div class="tags">${past.map(x => `<button class="tag" type="button" data-ms-day="${x}">${short(x)}</button>`).join('')}</div></details>` : ''}`;
 }
 function msStop() {
   msPlaying = false;
@@ -561,9 +547,7 @@ document.addEventListener('click', e => {
   else if (t.dataset.line) { msHalt(); say(t.dataset.line, msSlow); }
   else if (t.dataset.ms === 'play') msPlay();
   else if (t.dataset.ms === 'slow') { msSlow = !msSlow; t.setAttribute('aria-pressed', String(msSlow)); }
-  else if (t.dataset.ms === 'save') msSave();
-  else if (t.dataset.ms === 'edit') { msHalt(); msEdit = true; drawMorning(); $('msIn')?.focus(); }
-  else if (t.dataset.msDay) { msHalt(); msDay = t.dataset.msDay === T ? null : t.dataset.msDay; msEdit = false; drawMorning(); window.scrollTo(0, 0); }
+  else if (t.hasAttribute('data-ms-day')) { msHalt(); msDay = t.dataset.msDay || null; drawMorning(); window.scrollTo(0, 0); }
   else if (t.dataset.say) say(t.dataset.say, t.hasAttribute('data-slow'));
   else if (t.dataset.copy === 'brief') copy(makeBrief(C, T, nextFile(B, T)), '브리프 복사 완료');
   else if (t.dataset.copy === 'ask') copy(ask(), '복사 완료');
@@ -581,7 +565,7 @@ async function load() {
   return r.json();
 }
 async function refresh() {
-  if (document.hidden || ['logIn', 'msIn'].includes(document.activeElement?.id)) return;
+  if (document.hidden || document.activeElement?.id === 'logIn') return;
   if (Date.now() > until) { clearInterval(timer); timer = null; return; }
   try { const nb = await load(); if (!B || sig(nb) !== sig(B) || today() !== T) { B = nb; render(); } } catch {}
 }
@@ -592,11 +576,10 @@ function render() {
   T = today(); C = compile(B, T); S = readLS(SRS, {});
   $('chip').textContent = `이번 주 ${C.weekCount}${C.goal ? `/${C.goal.perWeek}` : '회'}`;
   drawToday(); drawReview(); drawLog();
-  if (!msPlaying) drawMorning(); // 날이 바뀌면 오늘 본문으로
+  if (!msPlaying) drawMorning(); // 새 노트가 올라오거나 날이 바뀌면 다시 그린다
 }
 async function boot() {
   route();
-  drawMorning(); // 모닝스페셜은 기록 묶음 없이도 쓴다
   if ('speechSynthesis' in window) speechSynthesis.getVoices(); // 목소리 목록을 미리 불러 둔다
   watch();
   try { B = await load(); } catch (e) {
