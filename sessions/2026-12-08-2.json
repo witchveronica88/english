@@ -1,0 +1,284 @@
+{
+  "date": "2026-12-08",
+  "minutes": 15,
+  "mode": "home",
+  "topic": "모닝스페셜 12/8: 마이클 케인, 뜨개모임과 여름 스웨터",
+  "reviews": {
+    "gonna": "O",
+    "s3": "X"
+  },
+  "mistakes": [
+    {
+      "pattern": "past-tense",
+      "rule": "이미 다녀온 것은 과거형 went를 쓴다",
+      "cat": "grammar",
+      "wrong": "I want to a knitting club.",
+      "right": "I went to a knitting club.",
+      "ko": "뜨개모임에 다녀왔어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "I been in that knitting club for about seven years.",
+      "right": "I have been in that knitting club for about seven years.",
+      "ko": "그 뜨개모임에 7년쯤 다녔어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "I'm using cotton yarns so that on summer it's not gonna be that warm.",
+      "right": "I'm using cotton yarn so that in summer it's not gonna be that warm.",
+      "ko": "여름에 덥지 않게 면사를 쓰고 있어."
+    },
+    {
+      "pattern": "past-tense",
+      "rule": "두 달 전 시작은 과거형 started를 쓴다",
+      "cat": "grammar",
+      "wrong": "My group starts together two months ago.",
+      "right": "My group started together two months ago.",
+      "ko": "우리 모임은 두 달 전에 함께 시작했어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "So it took long time to finish.",
+      "right": "So it took a long time to finish.",
+      "ko": "그래서 끝내는 데 오래 걸렸어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "Just jean and some white sleeveless will be perfectly fit.",
+      "right": "Just jeans and a white sleeveless top will be a perfect fit.",
+      "ko": "청바지와 흰 민소매면 딱 어울릴 거야."
+    },
+    {
+      "pattern": "s3",
+      "wrong": "Some people doesn't like knitting.",
+      "right": "Some people don't like knitting.",
+      "ko": "어떤 사람들은 뜨개질을 좋아하지 않아."
+    },
+    {
+      "pattern": "article",
+      "rule": "셀 수 있는 명사 하나 앞엔 a를 쓴다",
+      "cat": "grammar",
+      "wrong": "I am very easygoing person.",
+      "right": "I am a very easygoing person.",
+      "ko": "나는 성격이 아주 편한 사람이야."
+    },
+    {
+      "pattern": "word",
+      "wrong": "No, they don't teaching me.",
+      "right": "No, they don't tease me.",
+      "ko": "아니, 나를 놀리지는 않아."
+    },
+    {
+      "pattern": "word",
+      "wrong": "They are usually they are listener.",
+      "right": "They are usually listeners.",
+      "ko": "그들은 보통 잘 들어주는 사람들이야."
+    },
+    {
+      "pattern": "word",
+      "wrong": "They are much older person who are much more older than me.",
+      "right": "They are much older people who are much older than me.",
+      "ko": "그들은 나보다 훨씬 나이가 많은 사람들이야."
+    },
+    {
+      "pattern": "word",
+      "wrong": "But for this summer sleeves, this is together project.",
+      "right": "But these summer sleeves are a group project.",
+      "ko": "그런데 이 여름 소매는 함께 하는 프로젝트야."
+    },
+    {
+      "pattern": "word",
+      "wrong": "We are decide to finish the project all together.",
+      "right": "We decided to finish the project all together.",
+      "ko": "우리는 프로젝트를 다 함께 끝내기로 정했어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "Girl project is always fun.",
+      "right": "A group project is always fun.",
+      "ko": "함께 하는 프로젝트는 늘 재미있어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "A few months ago he opened the movie about the F1.",
+      "right": "A few months ago his movie about F1 came out.",
+      "ko": "몇 달 전에 그의 F1 영화가 개봉했어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "Brad Pitt is now I think he's in 60s.",
+      "right": "Brad Pitt is now in his 60s, I think.",
+      "ko": "브래드 피트는 이제 60대인 것 같아."
+    }
+  ],
+  "used": [],
+  "said": [
+    {
+      "q": "Start",
+      "t": "Start session."
+    },
+    {
+      "q": "How has your afternoon been?",
+      "t": "Uh that's good. I want to a knitting club which is my hobby club I been in that knitting club for about I guess a seven years. So everyone is very friendly and we know each other so every Tuesday it's my healing time."
+    },
+    {
+      "q": "What are you knitting these days?",
+      "t": "These days I I'm doing crochet and I'm making sleeves. I I I'm not sure that it is sleeves."
+    },
+    {
+      "q": "Sleeves?",
+      "t": "Summer summer sweater, I guess."
+    },
+    {
+      "q": "Light yarn?",
+      "t": "Yes, I'm using cotton yarns so that on summer it's not gonna be that warm."
+    },
+    {
+      "q": "Pattern used before?",
+      "t": "It's very new and actually my group starts together two months ago but I didn't finish yet. Everyone else finished their work but for me it's not my type because I don't like crochet that much. So it took long time to finish. But I'm almost there. I think I can finish my crochet project this month."
+    },
+    {
+      "q": "What will you wear first?",
+      "t": "What will I wear first? I mean."
+    },
+    {
+      "q": "Winter in Korea",
+      "t": "But this is in Korea, it's winter so I cannot wear it."
+    },
+    {
+      "q": "Save it for next summer?",
+      "t": "Yes, I'm planning to wear it next summer. 2027."
+    },
+    {
+      "q": "What will you pair it with?",
+      "t": "I am making my summer sweater with a bright blue color so I guess just jean and some white white sleeveless will be perfectly fit."
+    },
+    {
+      "q": "Excited to wear it?",
+      "t": "Yeah, but I am nearer, so it's been ten years that I'm making my it's been ten years that I've made my clothes."
+    },
+    {
+      "q": "What made you start knitting?",
+      "t": "I don't know. I think my grandmother taught me how to do knitting. And since then I don't know. Some people doesn't like knitting but for me it's it's really good even though I am very easygoing person and I like to go out and I'm not that shy girl. But still I like knitting. I believe most of knitters are a little bit not easygoing. I mean I mean they are good but they usually don't like to be E person. Do you know MBTI? Yeah most of my group most of people in my knitting club they are I type. But I am only one who has E."
+    },
+    {
+      "q": "Do they tease you?",
+      "t": "No, they don't teaching me. They just want me to they just I don't know. They are always said, oh you are very exciting and you are very energetic and you are a little bit different. It's quite weird that you do some knitting here. Yeah, it's I think their reactions."
+    },
+    {
+      "q": "Do you like standing out?",
+      "t": "Oh yeah, sometimes it's good because I don't know. They are usually they are listener. Listeners. So I can speak when I have some trouble and I can easily speak with them because they are very good listener. But sometimes I feel I need to be more energetic or I need to do something for them. I I think I have to say more. I and I have to give them some information more. And I have to show my experience. more. That's my I don't know. How to say?"
+    },
+    {
+      "q": "What experience would you tell them?",
+      "t": "No, no, no. I I I am a knitter for ten years, but they are they are way better than me. I mean, they're a group members who has been knitting for twenty years or thirty years. They are much older person who are much more older than me."
+    },
+    {
+      "q": "What do you learn from them?",
+      "t": "Well, I I didn't think about that but I I believe I can learn something from them. They are they are very they are usually have very life with routine. When they are sad or they feel they have some trouble they are thinking. with knitting or they don't think with knitting. I so I think the hobby I learn from them that hobby is very important. Because when the day is good or bad, you can you can count on something. Not on people but something that you love."
+    },
+    {
+      "q": "Has that changed your knitting time?",
+      "t": "Yeah, but few years ago, I have some kind of burden or pressure that I had to do something. I mean I have to finish the project. I have to finish difficult I have to do some difficult project because I've been knitting for ten years. But but the years after I don't have pressure anymore. I I know that this is just hobby and this is what I have what I like. I don't have to do any burden for finishing it. I I don't have to be finished. I mean, I can I have to I can just enjoy the time. That's what I learned."
+    },
+    {
+      "q": "Freedom with summer sleeves?",
+      "t": "But for this summer sleeves, this is together project. I mean, we have agreement that we start same project and then we are decide to finish it finish the project all together. But you know I I couldn't make it. I mean, I didn't make it. So I I am just I left behind and then try to finish by myself. Because everyone else is just finished finished. So this is quite. I don't know this I feel now I have to do this so this this project is not that happy."
+    },
+    {
+      "q": "Will it feel different next summer?",
+      "t": "I feel so so I have I learned lesson that I have to do some project if we if we start same project. The I have to do it by their speed. I mean I have to keep their speed. Step by step. I have to keep the timeline."
+    },
+    {
+      "q": "Join group pace or own rhythm?",
+      "t": "Well, I I think I'm gonna protect my reading but also the there is some kind of joy that we start same project. Because everyone has different colors and different size, so every project result is different. So that is the fun and joy."
+    },
+    {
+      "q": "Balance for next project?",
+      "t": "I believe so. Girl project is always fun. Even though I am I feel I am behind now. But still it's fun."
+    },
+    {
+      "q": "Carry the feeling",
+      "t": "Okay, but I think you forgot something. Do we need to do some question?"
+    },
+    {
+      "q": "Forgot something?",
+      "t": "No, no, no, no, no. You I think you have some direction about the brief timing."
+    },
+    {
+      "q": "Brief timing",
+      "t": "Do you know today's question?"
+    },
+    {
+      "q": "Today's question?",
+      "t": "I mean can you open the brief text? on the phone?"
+    },
+    {
+      "q": "Open brief?",
+      "t": "Uh no, I actually I don't know who is Michael Caine."
+    },
+    {
+      "q": "Did you listen?",
+      "t": "Oh yes, and I didn't I don't drink tea now."
+    },
+    {
+      "q": "After tea?",
+      "t": "I guess so."
+    },
+    {
+      "q": "Curious?",
+      "t": "Does the time stop?"
+    },
+    {
+      "q": "Time stop?",
+      "t": "Uh you you said you read brief text, right?"
+    },
+    {
+      "q": "Read brief?",
+      "t": "Okay, I think there was some kind of today's question. Did you read it?"
+    },
+    {
+      "q": "Today's question read?",
+      "t": "So that's the today's question, but I don't know what Mike Caine did."
+    },
+    {
+      "q": "Michael Caine did?",
+      "t": "Uh maybe. But there are lots of today's question. Right?"
+    },
+    {
+      "q": "Lots of questions?",
+      "t": "Okay. Can you keep can you check now? Because there must be a conversation card three."
+    },
+    {
+      "q": "Check card three",
+      "t": "Uh I like Brad Pitt. He is my favorite. Uh a few months ago he opened the movie. about the F1. And it's my favorite."
+    },
+    {
+      "q": "Older actor you like?",
+      "t": "I I already watched it."
+    },
+    {
+      "q": "Watched F1 movie?",
+      "t": "Oh, I mean, two are so different so I cannot compare it. But still, Brad Pitt is now I think he's in 60s, but his shape is still gorgeous."
+    },
+    {
+      "q": "Brad Pitt in F1?",
+      "t": "Sure. I mean, the there are there were real drivers. I mean Kimi is a new one, so he is not in the movie. But there were what was the name? Anyway, there was some real real drivers and real directors. So for the F1 fan it was very fun to watch them."
+    },
+    {
+      "q": "Racing scenes?",
+      "t": "No, no, no, no. Our conversation time is limited to 15 minutes."
+    }
+  ],
+  "pron": [
+    {
+      "id": "teen",
+      "word": "fifteen",
+      "heard": "fifty",
+      "t": "50 minutes."
+    }
+  ],
+  "check": null,
+  "summary": "뜨개모임에서 함께 시작한 여름 스웨터 소매와, 10년 뜨개에서 배운 취미의 여유를 이야기했다. 모닝스페셜 마이클 케인은 모른다고 했고, 좋아하는 배우 브래드 피트와 F1 영화 이야기를 했다. 통화 카드 질문을 시간에 맞춰 묻지 못해 지적받았다.",
+  "next": "통화 카드 시간 배분대로 질문 하나씩 하기, 월간 점검 1분 답 받기"
+}
