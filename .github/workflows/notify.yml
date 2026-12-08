@@ -3,12 +3,16 @@ name: 새 기록 알림
 # 뮤즈가 세션 기록이나 모닝스페셜 노트를 올리면 Claude의 '영어 새 기록 정리' 예약 작업을 바로 깨운다.
 # 토큰(저장소 Secrets의 CLAUDE_ROUTINE_TOKEN)은 claude.ai/code/routines에서 그 작업에 API 트리거를 더할 때 받는다.
 # 토큰이 없으면 아무것도 하지 않는다(매시간 확인이 대신 정리한다).
+# 예약 작업의 저장소 칸에 witchveronica88/english가 붙어 있어야 한다(깨울 때마다 새 세션이 그 저장소를 받는다).
 on:
-  # push 알림은 그 예약 작업에 저장소를 붙여 시험한 뒤 켠다(지금은 손으로 시험만)
-  # push:
-  #   branches: [main]
-  #   paths: ['sessions/**', 'kid/sessions/**', 'morning/**']
+  push:
+    branches: [main]
+    paths: ['sessions/**', 'kid/sessions/**', 'morning/**']
   workflow_dispatch:
+
+concurrency:
+  group: notify
+  cancel-in-progress: false
 
 permissions: {}
 
