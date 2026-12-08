@@ -324,7 +324,13 @@ export function makeBrief(c, today, file) {
     L.push('1. 첫 마디 "15 minutes. Let\'s start." 하고 바로 2번');
     // 시간 배분: 복습 한 개에 1분쯤, 모닝스페셜 주제 알리기(들었는지, 리텔링) 2분, 남은 시간을 이야기할 질문(최대 3개)에 고르게 나눈다
     const r = c.due.length, qs = mo ? mo.questions.filter(x => x.en).slice(0, 3) : [];
-    L.push(r ? `2. 복습 ${r}개 (0~${r}분): '오늘 복습'의 뜻을 한국어로 읽어 주고 영어로 말하게 한다. 맞으면 "Good." 틀리면 ✓ 문장을 한 번 들려주고 다음으로` : '2. 복습 없음: 바로 3번');
+    // 복습은 뮤즈가 그대로 읽을 말로 준다. 한국어 뜻을 영어로 옮겨 읽으면 정답을 미리 알려 주게 되므로 뜻은 한국어 그대로.
+    const N = '①②③④⑤';
+    if (r) {
+      L.push(`2. 복습 ${r}개 (0~${r}분): 항목마다 따옴표 안을 그대로 말하고(한국어는 한국어 그대로, 영어로 옮기지 않는다) 사용자가 영어로 말할 때까지 기다린다. 정답을 먼저 말하지 않는다`);
+      c.due.forEach((p, i) => { const e = p.pick || {}; L.push(e.ko ? `   ${N[i] || i + 1} "In English, please. ${e.ko}" (정답: ${sentence(e.en)})` : `   ${N[i] || i + 1} (뜻 없음) 정답 문장을 쓰게 되는 짧은 질문을 영어로 한다 (정답: ${sentence(e.en)})`); });
+      L.push('   규칙이 맞으면 "Good." 하고 바로 다음 항목. 틀리면 정답을 한 번만 말하고 바로 다음 항목. 다시 말하게 하지 않는다');
+    } else L.push('2. 복습 없음: 바로 3번');
     if (mo && qs.length) {
       const t = r + 2, at = k => t + Math.round(k * (SESSION_MIN - t) / qs.length);
       L.push(`3. 대화 (${r}~${SESSION_MIN}분): 아래 시간에 맞춰 이야기할 질문을 하나씩 한다. 질문마다 대답에 이어지는 꼬리 질문(왜, 언제, 누구와, 예를 들면)을 2~3개 하고, 그 질문의 시간이 되면 자연스럽게 다음 질문으로 넘어간다. 시각을 알 수 없으면 질문마다 주고받기 3번쯤`);
@@ -333,7 +339,7 @@ export function makeBrief(c, today, file) {
     } else L.push(mo ? `3. 대화 (${r}~${SESSION_MIN}분): "${sentence(mo.topic.en || mo.title)} Did you listen to it?" → 그 주제에 대한 생각이나 경험을 하나씩`
       : q ? `3. 대화 (${r}~${SESSION_MIN}분): '오늘 질문' "${sentence(q)}"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 예를 들면)을 하나씩` : `3. 대화 (${r}~${SESSION_MIN}분): 사용자의 하루에 대한 구체적인 질문을 하나씩`);
     L.push('4. 대화 중에는 따라 말하게 하지 않는다. 틀린 말은 대답 첫머리에 고친 말을 자연스럽게 한 번 넣고(예: "I did enjoyed it." → "Oh, you did enjoy it! …") 바로 다음 질문 하나. 맞는 말은 고치지 않고, 뮤즈의 문장을 따라 하게 하지 않는다. 막연한 질문이나 끝내자는 말 없이, 운전 중이어도 짧게 이어 간다');
-    L.push('5. 따라 말하기는 하지 않는다(고친 문장은 사용자가 페이지 카드로 연습한다). 15분에 "Time\'s up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다');
+    L.push('5. 따라 말하기는 하지 않는다(고친 문장은 사용자가 페이지 카드로 연습한다). "Say it again", "Repeat after me", "Now you say it", "Say it in English" 뒤에 영어 문장 붙이기는 쓰지 않는다. 15분에 "Time\'s up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다');
   }
   L.push('', `■ 오늘 복습 (이 순서로, 최대 ${cfg.reviewCap || 3}개) · 하나씩: '뜻'을 한국어로 읽어 주고 영어로 말하게 한다. 규칙을 먼저 설명하지 않는다`);
   L.push('판정은 문장을 똑같이 외웠는지가 아니라 그 규칙을 맞게 썼는지로 한다.');
