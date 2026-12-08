@@ -131,6 +131,16 @@ del{color:var(--red);text-decoration-thickness:2px}
 .ml{display:block;width:100%;padding:7px 8px;border:0;border-radius:10px;background:none;text-align:left;font:400 18px/1.5 "IBM Plex Serif",Georgia,serif;color:var(--ink);overflow-wrap:anywhere;word-break:keep-all}
 .ml.on{background:var(--penbg);color:var(--pen)}
 .mk{margin:0;padding:0 8px 6px;font-size:15px;line-height:1.5;color:var(--mute);word-break:keep-all}
+/* 복습 탭 발음 */
+.pron{margin-top:16px}
+.pi+.pi{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.pi h3{margin:0;font-size:16px}
+.pi .tip{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--mute);word-break:keep-all}
+.pl{margin-top:12px}
+.pl .en{margin:0;font:400 18px/1.45 "IBM Plex Serif",Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+.pl .ko{margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--mute);word-break:keep-all}
+.pb{display:flex;gap:6px;margin-top:6px}
+.pb .sb{height:40px;min-width:44px;background:var(--sf2)}
 /* 기록 */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal .h{font-size:13px;color:var(--mute);text-align:center}
@@ -190,7 +200,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menl
 </div></header>
 <main>
   <section class="view" id="v-today"><div id="head-today"><p class="date">불러오는 중…</p></div><div class="deck" id="deck-today"></div></section>
-  <section class="view" id="v-review" hidden><div id="head-review"></div><div class="deck" id="deck-review"></div></section>
+  <section class="view" id="v-review" hidden><div id="head-review"></div><div class="deck" id="deck-review"></div><div id="pron-review"></div></section>
   <section class="view" id="v-morning" hidden></section>
   <section class="view" id="v-log" hidden></section>
 </main>
@@ -369,6 +379,14 @@ function drawReview() {
     return [...prev, ...add.map(it => S[same(it.en)] ? it : { ...it, n: 1 })]; // n: 그날 처음 본 카드(하루 몫 세기)
   }, '복습 카드 없음');
   $('head-review').innerHTML = `<h1 class="vt">복습 문장 ${uniq(M.review.cards)}개</h1>`;
+  drawPron();
+}
+// 발음: 뮤즈가 대화 중 알아챈 소리(config.weaknesses의 칸과 연습 문장, Claude가 아침에 채운다). 최근에 걸린 칸부터 5개까지.
+// 문장마다 듣기·천천히 버튼으로 듣고 따라 말한다. 카드처럼 판정하지 않는다.
+function drawPron() {
+  const ws = C.weak.filter(w => w.drills.length).map((w, k) => ({ w, k }))
+    .sort((a, b) => (a.w.last === b.w.last ? a.k - b.k : a.w.last < b.w.last ? 1 : -1)).map(x => x.w).slice(0, 5);
+  $('pron-review').innerHTML = ws.length ? `<div class="card pron"><h2>발음</h2>${ws.map(w => `<div class="pi"><h3>${esc(w.label)}</h3>${w.tip ? `<p class="tip">${esc(w.tip)}</p>` : ''}${w.drills.map(d => `<div class="pl"><p class="en" lang="en">${bold(d.en)}</p>${d.ko ? `<p class="ko">${esc(d.ko)}</p>` : ''}<div class="pb">${sayBtns(d.en)}</div></div>`).join('')}</div>`).join('')}</div>` : '';
 }
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800); }
@@ -465,7 +483,6 @@ function drawLog() {
   const checks = !cfg.monthlyQuestion ? '' : `<div class="card"><h2>1분 답</h2><p class="en" style="font-size:18px">${esc(cfg.monthlyQuestion)}</p>
     ${ck.length ? `<div class="scroll"><table><thead><tr><th>날짜</th><th>단어</th><th>분당</th><th>멈칫</th><th>군말</th><th>한국어</th><th>집중 실수</th></tr></thead><tbody>
       ${ck.map(x => `<tr><td>${short(x.date)}</td><td>${x.words}</td><td>${x.wpm ?? '-'}</td><td>${x.pauses ?? '-'}</td><td>${x.fillers}</td><td>${x.korean ?? '-'}</td><td>${x.focusErrors}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;
-  const weak = c.weak.map(w => { const l = w.log.at(-1); return `<li><b>${esc(w.label)}</b>${l ? ` · ${esc(l.note)}` : ''}</li>`; }).join('');
   const [n, ...old] = c.notes;
   const notes = n ? `<div class="card"><h2>코치 노트</h2><p>${esc(n.body)}</p>${old.length ? `<details><summary>지난 노트 ${old.length}개</summary>${old.map(x => `<p><b>${short(x.date)} ${esc(x.title || '')}</b><br>${esc(x.body)}</p>`).join('')}</details>` : ''}</div>` : '';
   const rules = (cfg.rules || []).map(r => `<li><b>${esc(r.t)}</b> · ${esc(r.d)}</li>`).join('');
@@ -484,7 +501,7 @@ function drawLog() {
     <div class="card"><div class="cal">${['월', '화', '수', '목', '금', '토', '일'].map(h => `<span class="h">${h}</span>`).join('')}${cells}</div></div>
     ${bars}
     <div class="card"><h2>세션 ${c.sessions.length}회 · ${c.minutes}분</h2>${sess}</div>
-    ${checks}${weak ? `<div class="card"><h2>발음 연습</h2><ul>${weak}</ul></div>` : ''}${notes}${muse}`;
+    ${checks}${notes}${muse}`;
   if (pasted) drawPaste();
 }
 function drawPaste() {

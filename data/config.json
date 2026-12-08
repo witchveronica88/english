@@ -26,17 +26,96 @@
     {
       "id": "rl",
       "label": "r/l 구분",
-      "how": "문맥 없이 단어 하나씩 말하고, 뮤즈가 들은 단어를 그대로 적어 확인한다. 메모는 '맞힌 수/전체'로 시작한다."
+      "tip": "r은 혀를 어디에도 대지 않고 입술을 살짝 둥글게, l은 혀끝을 윗니 뒤에 댄다.",
+      "words": [
+        "right",
+        "light",
+        "read",
+        "lead",
+        "really",
+        "rain",
+        "long",
+        "late",
+        "rice"
+      ],
+      "drills": [
+        {
+          "en": "I **really like** the **light rain** today.",
+          "ko": "오늘 내리는 가랑비가 정말 좋아요."
+        },
+        {
+          "en": "Can you **read** the **long list** on the **right**?",
+          "ko": "오른쪽에 있는 긴 목록을 읽어 줄래요?"
+        },
+        {
+          "en": "I **drove** my daughter to school **early**.",
+          "ko": "딸을 일찍 학교에 데려다줬어요."
+        }
+      ]
     },
     {
       "id": "practicing",
       "label": "practicing 발음",
-      "how": "단어 → 짧은 구 → 문장 순서로 늘려 연습한다."
+      "tip": "PRAC-ti-cing, 첫 음절을 세게 하고 가운데 ti는 약하게 짧게.",
+      "words": [
+        "practicing",
+        "practice"
+      ],
+      "drills": [
+        {
+          "en": "I'm **practicing** English every morning.",
+          "ko": "매일 아침 영어를 연습하고 있어요."
+        },
+        {
+          "en": "**Practicing** a little every day really helps.",
+          "ko": "매일 조금씩 연습하는 게 정말 도움이 돼요."
+        }
+      ]
     },
     {
       "id": "teen",
       "label": "fifteen·fifty 구분",
-      "how": "fifteen(끝을 길고 세게, fif-TEEN)과 fifty(앞을 세게, FIF-ty)처럼 -teen과 -ty 숫자를 번갈아 말하고, 뮤즈가 들은 숫자를 그대로 적어 확인한다. 메모는 '맞힌 수/전체'로 시작한다."
+      "tip": "fifteen은 끝을 길고 세게(fif-TEEN), fifty는 앞을 세게(FIF-ty).",
+      "words": [
+        "fifteen",
+        "fifty",
+        "thirteen",
+        "thirty",
+        "fourteen",
+        "forty"
+      ],
+      "drills": [
+        {
+          "en": "I talk with Muse for **fifteen** minutes.",
+          "ko": "뮤즈와 15분 동안 이야기해요."
+        },
+        {
+          "en": "It takes **fifteen** minutes to drive to school.",
+          "ko": "학교까지 차로 15분 걸려요."
+        },
+        {
+          "en": "The tea set was **fifty** dollars, not **fifteen**.",
+          "ko": "그 찻잔 세트는 15달러가 아니라 50달러였어요."
+        }
+      ]
+    },
+    {
+      "id": "daughter",
+      "label": "daughter 발음",
+      "tip": "DAUGH-ter, gh는 소리 내지 않고 '도-러'에 가깝게. 끝의 er은 혀를 살짝 만다.",
+      "words": [
+        "daughter"
+      ],
+      "drills": [
+        {
+          "en": "I picked up my **daughter** after school.",
+          "ko": "방과 후에 딸을 데리러 갔어요."
+        },
+        {
+          "en": "My **daughter** loves quince tea.",
+          "ko": "딸은 모과차를 정말 좋아해요."
+        }
+      ]
     }
   ],
   "rules": [
@@ -98,7 +177,7 @@
     },
     {
       "t": "발음 판정",
-      "d": "맞았는지 확실하지 않으면 맞다고 하지 않고 확실하지 않다고 말한다."
+      "d": "발음은 세션에서 연습시키지 않는다. 대화 중 사용자 발음이 이상하거나 다른 낱말로 들리면 대화를 멈추지 말고 pron에 적는다. 맞았는지 확실하지 않으면 맞다고 하지 않고 heard에 '불확실'이라고 적는다. 사용자는 페이지 복습 탭 '발음'에서 연습한다."
     },
     {
       "t": "발음기호",

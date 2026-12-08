@@ -66,7 +66,7 @@ export function checkSession(raw, file = '') {
   const s = {
     file, date: str(raw.date), minutes: num(raw.minutes) || 0, mode: raw.mode ? key(raw.mode) : null,
     topic: str(raw.topic), summary: str(raw.summary), next: str(raw.next),
-    reviews: {}, mistakes: [], used: [], weak: {}, check: null,
+    reviews: {}, mistakes: [], used: [], weak: {}, pron: [], check: null,
     askedFirst: raw.askedFirst === true, learned: [], good: [], said: [],
   };
   if (!DATE.test(s.date) || isNaN(dn(s.date))) err.push('date는 2026-12-07 같은 형식이어야 해요');
@@ -99,6 +99,8 @@ export function checkSession(raw, file = '') {
   if (raw.said != null && !Array.isArray(raw.said)) warn.push('said는 [ ] 목록이에요');
   (Array.isArray(raw.said) ? raw.said : []).forEach(x => { const t = str(typeof x === 'string' ? x : x?.t); if (t) s.said.push({ q: typeof x === 'string' ? '' : str(x?.q), t }); });
   if (raw.weak && typeof raw.weak === 'object') for (const [k, v] of Object.entries(raw.weak)) if (str(v)) s.weak[key(k)] = str(v);
+  // 발음: 뮤즈가 대화 중 알아챈 것. word 그 낱말, heard 들린 소리, t 그 말, id 브리프 '발음'의 칸(있으면)
+  if (Array.isArray(raw.pron)) s.pron = raw.pron.map(x => (x && typeof x === 'object' ? { id: str(x.id), word: str(x.word), heard: str(x.heard), t: str(x.t) } : { id: '', word: str(x), heard: '', t: '' })).filter(x => x.word);
   if (raw.check && typeof raw.check === 'object') {
     const c = raw.check, e = {};
     if (c.errors && typeof c.errors === 'object') for (const [k, v] of Object.entries(c.errors)) e[key(k)] = num(v) || 0;
@@ -200,10 +202,19 @@ export function compile(b, today) {
   const lastCheck = checks.at(-1);
   const checkDue = !lastCheck || dn(today) - dn(lastCheck.date) >= (cfg.checkEvery || 28);
 
-  const weak = (cfg.weaknesses || []).map(w => ({ ...w, log: me.filter(s => s.weak?.[w.id]).map(s => {
-    const note = s.weak[w.id], f = note.match(/^\s*(\d+)\s*\/\s*(\d+)/);
-    return { date: s.date, note, score: f ? [+f[1], +f[2]] : null };
-  }) }));
+  // 발음 칸(config.weaknesses): label, tip(소리 내는 법), words(이 칸의 낱말), drills(연습 문장). 세션 pron이 id나 낱말로 이 칸에 걸리면 hits.
+  const wordOf = x => str(x).toLowerCase().replace(/[^a-z']+/g, '');
+  const pronHit = (w, x) => x.id === w.id || (w.words || []).some(v => wordOf(v) === wordOf(x.word));
+  const weak = (cfg.weaknesses || []).map(w => {
+    const hits = me.flatMap(s => s.pron.filter(x => pronHit(w, x)).map(x => ({ date: s.date, ...x })));
+    return { ...w, tip: str(w.tip), words: w.words || [], drills: (w.drills || []).map(d => ({ en: str(d.en), ko: str(d.ko) })).filter(d => d.en), hits,
+      last: hits.at(-1)?.date || '', log: me.filter(s => s.weak?.[w.id]).map(s => {
+        const note = s.weak[w.id], f = note.match(/^\s*(\d+)\s*\/\s*(\d+)/);
+        return { date: s.date, note, score: f ? [+f[1], +f[2]] : null };
+      }) };
+  });
+  // 아직 발음 칸이 없는 낱말: Claude가 아침 정리 때 칸을 만들거나 같은 소리 칸의 words에 더한다
+  const pronNew = me.flatMap(s => s.pron.filter(x => !weak.some(w => pronHit(w, x))).map(x => ({ file: s.file, ...x })));
 
   // 세션에서 쓴 표현 (one's·my 같은 말은 빼고 비교)
   const bareExpr = x => str(x).toLowerCase().replace(/\b(one's|someone's|my|your|his|her|their|our|something|someone|sth)\b/g, ' ').replace(/[^a-z]+/g, ' ').trim();
@@ -248,7 +259,7 @@ export function compile(b, today) {
   return {
     today, cfg, idOf, known: [...P.keys()].filter(id => !unknown.includes(id)), unknown,
     patterns: seen, active, grads, dueAll, due, later: dueAll.slice(cap), upcoming, items, todaySessions, todayFixes, todayReviews, todayLearned, todayGood,
-    sessions: me, minutes, avgMin, week, weekCount, goal, start, asked, weeks, checks, checkDue: !!cfg.monthlyQuestion && checkDue, weak, material,
+    sessions: me, minutes, avgMin, week, weekCount, goal, start, asked, weeks, checks, checkDue: !!cfg.monthlyQuestion && checkDue, weak, pronNew, material,
     materials: mats.filter(m => m.date <= today).reverse(), rewrites, waiting,
     notes: (b.notes || []).slice().sort((x, y) => (x.date < y.date ? 1 : -1)), problems: b.problems || [],
     morning: (b.morning || []).filter(x => x.date <= today),
@@ -327,9 +338,12 @@ export function makeBrief(c, today, file) {
     if (e.wrong) L.push(`   (전에 이렇게 틀림: ${sentence(e.wrong)})`);
   });
   if (c.later.length) L.push(`(다음 세션으로 넘김: ${c.later.map(p => p.id).join(', ')} · 단계는 그대로)`);
-  if (c.weak.length) {
-    L.push('', cfg.kid ? '■ 약점 (복습 목록과 따로)' : '■ 약점 (사용자가 하자고 할 때만 연습한다)');
-    c.weak.forEach(w => { const l = w.log.at(-1); L.push(`- [${w.id}] ${w.label}: ${w.how}${l ? ` (최근 ${l.date}: ${l.note})` : ''}`); });
+  if (c.weak.length && cfg.kid) {
+    L.push('', '■ 약점 (복습 목록과 따로)');
+    c.weak.forEach(w => { const l = w.log.at(-1); L.push(`- [${w.id}] ${w.label}: ${w.how || w.tip}${l ? ` (최근 ${l.date}: ${l.note})` : ''}`); });
+  } else if (c.weak.length) {
+    L.push('', "■ 발음 · 세션에서 연습시키지 않는다. 대화 중 사용자 발음이 이상하거나 다른 낱말로 들리면 대화를 멈추지 말고 pron에 적는다(사용자가 페이지 복습 탭 '발음'에서 연습한다). 아래는 사용자가 어려워하는 소리");
+    c.weak.forEach(w => L.push(`- [${w.id}] ${w.label}${w.words.length ? `: ${w.words.join(', ')}` : ''}`));
   }
   // 다시 써 볼 말: 가장 최근 세션에서 다듬은 말 가운데 꼭 익힐 말(key). 페이지 카드로 연습한 것을 대화에서 다시 쓰게 한다(엄마 몫).
   const rw = cfg.kid ? null : c.rewrites[0], ks = rw ? rw.items.filter(x => x.key) : [];
@@ -366,6 +380,7 @@ export function makeBrief(c, today, file) {
   L.push(`알려진 패턴 id: ${c.known.join(', ')}`);
   L.push('새 실수는 짧은 영어 id(소문자)와 rule(한국어 한 줄)을 함께 적는다.');
   if (!cfg.kid) L.push('사용자가 영어로 한 말은 said에 빠짐없이 말한 순서대로 들은 그대로 적는다(따라 말한 문장, Yes·Okay 같은 한두 단어 대답은 뺀다. 주소와 아이 학교·학원 이름만 "her school"처럼 바꾼다). Claude가 다음 날 아침 더 나은 영어로 다듬어 페이지에 올린다.');
+  if (!cfg.kid) L.push('발음이 이상하거나 다른 낱말로 들린 곳은 pron에 { "word": 낱말, "heard": 들린 소리, "t": 그 말, "id": 위 발음 칸 id(있으면) }로 적는다. 확실하지 않으면 heard에 "불확실".');
   if ((cfg.rules || []).length) { L.push('', '■ 운영 규칙'); cfg.rules.forEach(r => L.push(`- ${r.t}: ${r.d}`)); }
   return L.join('\n') + '\n';
 }

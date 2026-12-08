@@ -86,6 +86,7 @@ function build(dir) {
   fs.copyFileSync(path.join(base, 'MUSE.md'), path.join(dst, 'MUSE.md'));
 
   console.log(`[${tag}] ${today} 기준 · 세션 ${c.sessions.length}회 ${c.minutes}분 · 패턴 ${c.active.length}개(졸업 ${c.grads.length}) · 오늘 복습 ${c.due.map(p => p.id).join(', ') || '없음'}`);
+  if (c.pronNew.length) console.warn(`! [${tag}] 발음 칸이 없는 pron 낱말: ${[...new Set(c.pronNew.map(x => x.word))].join(', ')} (config.json weaknesses에 칸을 만들거나 같은 소리 칸의 words에 더하기)`);
   if (c.unknown.length) console.warn(`! [${tag}] reviews에 문장이 없는 패턴 id: ${c.unknown.join(', ')} (patterns.json에 추가하거나 aliases로 연결)`);
   for (const p of problems) console.error(`✗ ${p.file}: ${p.err.join(' / ')}`);
 }
