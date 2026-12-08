@@ -22,5 +22,17 @@
         "ko": "딸은 방과 후에 보통 친구들이랑 놀아. 오늘은 여가 시간에 넷플릭스를 볼 거야."
       }
     }
+  },
+  {
+    "date": "2026-12-09",
+    "question": {
+      "en": "What would a perfect day look like for you, and does it ever really happen?",
+      "ko": "너한테 완벽한 하루는 어떤 모습이야? 그런 날이 실제로 있기는 해?",
+      "hint": "day 앞 my, she 뒤 동사 -s, '꿈에서나 있는 일'",
+      "answer": {
+        "en": "On **my** perfect day, my daughter **sleeps** in and I drive to the sea by myself. But that only happens **in my dreams**!",
+        "ko": "내 완벽한 하루엔 딸은 늦잠을 자고 나는 혼자 바다로 드라이브를 가. 근데 그건 꿈에서나 있는 일이야!"
+      }
+    }
   }
 ]
