@@ -1,19 +1,20 @@
-[영어 세션 브리프] 2026-12-08 (화) 기준
+[영어 세션 브리프] 2026-12-09 (수) 기준
 지난 세션 2026-12-08 · 15분 / 지금까지 5회 · 62분 / 이번 주 4/3회
 
 ■ 통화 카드 · 통화마다 이 순서대로. 영어로 자연스럽게, 사용자가 많이 말하게 한다. 복습 문장을 묻거나 따라 말하게 하지 않는다(문장 연습은 사용자가 페이지 카드로 한다)
 1. 스몰토크 (0~2분): 첫 마디 "Hi! 15 minutes today." 하고 지금이나 오늘 하루를 묻는 구체적인 질문 하나(예: "What have you been up to this morning?"). 꼬리 질문 한두 개로 2~3번 주고받고 2번으로. 차·날씨처럼 지난 대화 이야기로 길게 머물지 않는다
-2. 대화 (2~15분): '오늘 질문' "What does your daughter usually do after school, and what are you gonna do in your free time today?"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 누구와, 예를 들면)을 하나씩
+2. 대화 (2~15분): '오늘 질문' "What would a perfect day look like for you, and does it ever really happen?"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 누구와, 예를 들면)을 하나씩
 3. 틀린 말은 대답 첫머리에 고친 말을 자연스럽게 한 번 넣고(예: "I did enjoyed it." → "Oh, you did enjoy it! …") 바로 다음 질문 하나. 맞는 말은 고치지 않는다. 막연한 질문이나 끝내자는 말 없이, 운전 중이어도 짧게 이어 간다
 4. "Say it again", "Repeat after me", "Now you say it", "Say it in English"는 쓰지 않는다. 15분에 "Time's up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다
 
 ■ 대화 중에 볼 규칙 (최대 3개) · 따로 묻거나 연습시키지 않는다. 사용자가 대화에서 이 규칙이 걸리는 말을 하면 처음 그 말로 판정해 reviews에 O(맞게 씀)·X(틀림)를 적는다. 나오지 않은 규칙은 적지 않는다
-1. [my] day·time 앞에 my를 빠뜨리지 않는다
+1. [s3] she·he·it 뒤 현재형 동사엔 -s
+   예: Some people don't like knitting.
+2. [my] day·time 앞에 my를 빠뜨리지 않는다
    예: I watch Netflix in my free time.
-2. [dreams] '꿈에서나 있는 일' = That only happens in my dreams.
+3. [dreams] '꿈에서나 있는 일' = That only happens in my dreams.
    예: That only happens in my dreams.
-3. [keep-ing] keep 뒤에는 동사-ing, 앞에 am·is·are를 붙이지 않는다 (I keep speaking)
-   예: I keep speaking English.
+(다음 세션으로 넘김: keep-ing, word, article, past-tense, did-base, question-order · 단계는 그대로)
 
 ■ 발음 · 세션에서 연습시키지 않는다. 대화 중 사용자 발음이 이상하거나 다른 낱말로 들리면 대화를 멈추지 말고 pron에 적는다(사용자가 페이지 복습 탭 '발음'에서 연습한다). 아래는 사용자가 어려워하는 소리
 - [rl] r/l 구분: right, light, read, lead, really, rain, long, late, rice
@@ -40,14 +41,14 @@
 - 2026-12-04 오늘 하루 · 운전하며 딸 픽업, 넷플릭스 드라마
 
 ■ 오늘 질문 · 모닝스페셜을 쉬는 날 대화를 이 질문으로 연다
-What does your daughter usually do after school, and what are you gonna do in your free time today? / 딸은 방과 후에 보통 뭘 해? 오늘 여가 시간에는 뭘 할 거야? (답할 때 써 보기: she 뒤 동사 -s, gonna 뒤 동사원형, free time 앞 my)
-예시 답 (사용자가 막히거나 Korean 신호를 줄 때만): My daughter usually plays with her friends after school. Today, I'm gonna watch Netflix in my free time.
+What would a perfect day look like for you, and does it ever really happen? / 너한테 완벽한 하루는 어떤 모습이야? 그런 날이 실제로 있기는 해? (답할 때 써 보기: day 앞 my, she 뒤 동사 -s, '꿈에서나 있는 일')
+예시 답 (사용자가 막히거나 Korean 신호를 줄 때만): On my perfect day, my daughter sleeps in and I drive to the sea by myself. But that only happens in my dreams!
 
 ■ 월간 점검
 이번 세션 끝에 1분 답을 받아 check에 적는다: "Tell me about your typical weekday."
 
 ■ 세션 끝에 할 일
-MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: sessions/2026-12-08-3.json
+MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: sessions/2026-12-09.json
 알려진 패턴 id: ing, gonna, s3, my, dreams, keep-ing, article, word, past-tense, did-base, question-order
 새 실수는 짧은 영어 id(소문자)와 rule(한국어 한 줄)을 함께 적는다.
 사용자가 영어로 한 말은 said에 빠짐없이 말한 순서대로 들은 그대로 적는다(따라 말한 문장, Yes·Okay 같은 한두 단어 대답은 뺀다. 주소와 아이 학교·학원 이름만 "her school"처럼 바꾼다). Claude가 다음 날 아침 더 나은 영어로 다듬어 페이지에 올린다.
