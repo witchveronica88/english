@@ -309,6 +309,7 @@ export function nextFile(b, date) {
 }
 
 // 뮤즈가 세션 시작 때 읽는 브리프 (brief.txt, 페이지의 '브리프 복사')
+const SESSION_MIN = 15; // 엄마 세션 길이(분). 통화 카드의 시간 배분 기준
 export function makeBrief(c, today, file) {
   const L = [], cfg = c.cfg, last = c.sessions.at(-1), m = c.material;
   L.push(`[${cfg.briefTitle || '영어 세션 브리프'}] ${today} (${wd(today)}) 기준`);
@@ -321,9 +322,16 @@ export function makeBrief(c, today, file) {
     const q = m?.question?.en;
     L.push('', '■ 통화 카드 · 통화마다 이 순서대로. 영어로 자연스럽게, 사용자가 많이 말하게 한다. 아래 항목들은 이 순서에 쓸 재료다');
     L.push('1. 첫 마디 "15 minutes. Let\'s start." 하고 바로 2번');
-    L.push(c.due.length ? `2. 복습 ${c.due.length}개: '오늘 복습'의 뜻을 한국어로 읽어 주고 영어로 말하게 한다. 맞으면 "Good." 틀리면 ✓ 문장을 한 번 들려주고 다음으로` : '2. 복습 없음: 바로 3번');
-    L.push(mo ? `3. 대화: "${sentence(mo.topic.en || mo.title)} Did you listen to it?" → '오늘 모닝스페셜'의 이야기할 질문을 하나씩`
-      : q ? `3. 대화: '오늘 질문' "${sentence(q)}"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 예를 들면)을 하나씩` : '3. 대화: 사용자의 하루에 대한 구체적인 질문을 하나씩');
+    // 시간 배분: 복습 한 개에 1분쯤, 모닝스페셜 주제 알리기(들었는지, 리텔링) 2분, 남은 시간을 이야기할 질문(최대 3개)에 고르게 나눈다
+    const r = c.due.length, qs = mo ? mo.questions.filter(x => x.en).slice(0, 3) : [];
+    L.push(r ? `2. 복습 ${r}개 (0~${r}분): '오늘 복습'의 뜻을 한국어로 읽어 주고 영어로 말하게 한다. 맞으면 "Good." 틀리면 ✓ 문장을 한 번 들려주고 다음으로` : '2. 복습 없음: 바로 3번');
+    if (mo && qs.length) {
+      const t = r + 2, at = k => t + Math.round(k * (SESSION_MIN - t) / qs.length);
+      L.push(`3. 대화 (${r}~${SESSION_MIN}분): 아래 시간에 맞춰 이야기할 질문을 하나씩 한다. 질문마다 대답에 이어지는 꼬리 질문(왜, 언제, 누구와, 예를 들면)을 2~3개 하고, 그 질문의 시간이 되면 자연스럽게 다음 질문으로 넘어간다. 시각을 알 수 없으면 질문마다 주고받기 3번쯤`);
+      L.push(`   ${r}~${t}분 "${sentence(mo.topic.en || mo.title)} Did you listen to it?" Home 모드면 들은 내용을 2~3문장으로 말해 보게 한다(안 들었으면 '요지'를 쉬운 영어로 들려주고 자기 말로)`);
+      qs.forEach((x, k) => L.push(`   ${at(k)}~${at(k + 1)}분 ${sentence(x.en)}`));
+    } else L.push(mo ? `3. 대화 (${r}~${SESSION_MIN}분): "${sentence(mo.topic.en || mo.title)} Did you listen to it?" → 그 주제에 대한 생각이나 경험을 하나씩`
+      : q ? `3. 대화 (${r}~${SESSION_MIN}분): '오늘 질문' "${sentence(q)}"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 예를 들면)을 하나씩` : `3. 대화 (${r}~${SESSION_MIN}분): 사용자의 하루에 대한 구체적인 질문을 하나씩`);
     L.push('4. 대화 중에는 따라 말하게 하지 않는다. 틀린 말은 대답 첫머리에 고친 말을 자연스럽게 한 번 넣고(예: "I did enjoyed it." → "Oh, you did enjoy it! …") 바로 다음 질문 하나. 맞는 말은 고치지 않고, 뮤즈의 문장을 따라 하게 하지 않는다. 막연한 질문이나 끝내자는 말 없이, 운전 중이어도 짧게 이어 간다');
     L.push('5. 따라 말하기는 하지 않는다(고친 문장은 사용자가 페이지 카드로 연습한다). 15분에 "Time\'s up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다');
   }
@@ -356,7 +364,7 @@ export function makeBrief(c, today, file) {
     if (mo.topic.en) L.push(`주제: ${mo.topic.en}${mo.topic.ko ? ` / ${mo.topic.ko}` : ''}`);
     if (mo.summary.length) L.push(`요지: ${mo.summary.map(x => sentence(x.en)).join(' ')}`);
     if (mo.expressions.length) { L.push('표현 (1~2개를 써 보게 이끈다):'); mo.expressions.forEach(e => L.push(`- ${e.term}${e.meaning ? ` (${e.meaning})` : ''}${e.en ? `: ${sentence(e.en)}` : ''}`)); }
-    if (mo.questions.length) { L.push('이야기할 질문:'); mo.questions.forEach(q => L.push(`- ${sentence(q.en)}`)); }
+    if (mo.questions.some(x => x.en)) L.push('이야기할 질문: 통화 카드 3번(시간 배분과 함께)');
   }
   // 최근 대화 주제: 세션마다 같은 이야기를 되풀이하지 않게
   const tops = c.sessions.slice(-5).reverse().filter(s => s.topic);
