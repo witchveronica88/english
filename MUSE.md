@@ -117,7 +117,7 @@
 ## 4. 매일 아침: 모닝스페셜 노트 (예약 작업)
 평일 새벽 6시(한국 시간) 사용자가 채팅을 시작하지 않아도 예약 작업으로 한다. 그날 방송분 글은 보통 전날 밤에 올라온다. 페이지 '모닝스페셜' 탭과 그날 세션 브리프의 '오늘 모닝스페셜'이 이 노트로 만들어진다.
 1. EBS 모닝스페셜 게시판(home.ebs.co.kr/morning/board/6/502387)에서 오늘(한국 시간) 방송분 글을 찾아 읽는다. 오늘 글이 없으면(주말·휴일, 아직 안 올라옴) 아무것도 저장하지 않는다.
-2. 아래 형식의 JSON을 만든다. **본문 문장을 옮기지 않는다.** 본문은 저작권이 있고 저장소는 공개다. 제목과 표현(낱말·짧은 구)만 그대로 쓰고, 주제·요지·연습 문장·질문은 뮤즈가 자기 말로 쓴다.
+2. 아래 형식과 '노트 쓰는 법'대로 JSON을 만든다. **본문 문장을 옮기지 않는다.** 본문은 저작권이 있고 저장소는 공개다. 제목과 표현(낱말·짧은 구)만 그대로 쓰고, 주제·요지·연습 문장·질문은 뮤즈가 자기 말로 쓴다.
 3. 저장소 `main` 브랜치에 새 파일 `morning/YYYY-MM-DD.json`(방송 날짜)으로 저장한다. 커밋 메시지는 `모닝스페셜 YYYY-MM-DD`. 같은 이름의 파일이 이미 있으면 저장하지 않는다. 다른 파일은 건드리지 않는다.
 4. 저장에 승인이 필요하면 사용자에게 승인을 부탁한다.
 
@@ -128,14 +128,17 @@
   "title": "Small Talk at the Bus Stop",
   "topic": { "en": "Today's episode is about starting small talk with people you don't know.", "ko": "오늘 방송은 모르는 사람과 가볍게 대화를 시작하는 이야기예요." },
   "summary": [
-    { "en": "Two neighbors meet at a bus stop and start talking about the weather.", "ko": "두 이웃이 버스 정류장에서 만나 날씨 이야기를 시작해요." },
-    { "en": "They find out they both like hiking.", "ko": "둘 다 등산을 좋아한다는 걸 알게 돼요." }
+    { "en": "Today's story was about small talk.", "ko": "오늘 이야기는 가벼운 대화에 관한 거였어요." },
+    { "en": "Two neighbors talked about the weather at a bus stop.", "ko": "두 이웃이 버스 정류장에서 날씨 이야기를 했어요." },
+    { "en": "Then they found out they both like hiking.", "ko": "그러다 둘 다 등산을 좋아한다는 걸 알게 됐어요." }
   ],
   "expressions": [
     { "term": "break the ice", "meaning": "어색함을 깨다", "en": "I asked about her weekend to **break the ice**.", "ko": "어색함을 깨려고 그녀의 주말에 대해 물어봤어요." }
   ],
   "questions": [
-    { "en": "How do you usually start a conversation with other parents at pickup?", "ko": "픽업할 때 다른 학부모와 보통 어떻게 대화를 시작해요?" }
+    { "en": "Do you think small talk is important?", "ko": "가벼운 대화가 중요하다고 생각해요?" },
+    { "en": "How do you start a conversation with other parents at pickup?", "ko": "픽업할 때 다른 학부모와 어떻게 대화를 시작해요?" },
+    { "en": "What do you say to break the ice with a new person?", "ko": "처음 만난 사람과 어색함을 깰 때 뭐라고 말해요?" }
   ]
 }
 ```
@@ -144,10 +147,18 @@
 | `date` | 방송 날짜 `YYYY-MM-DD` (파일 이름과 같게) |
 | `url` | 그날 게시판 글 주소 (페이지 'EBS 열기'로 원문과 음성을 연다) |
 | `title` | 방송 제목 |
-| `topic` | 주제 한 문장, `en`과 `ko` |
-| `summary` | 요지 2~3문장, 각 `en`과 `ko`. 뮤즈가 자기 말로 쉬운 영어로 쓴다 |
-| `expressions` | 그 방송의 핵심 표현 3~5개. `term` 표현, `meaning` 짧은 한국어 뜻, `en` 그 표현을 쓴 연습 문장(뮤즈가 만든 문장, 사용자 생활에 맞게, 표현은 `**굵게**`), `ko` 그 뜻 |
-| `questions` | 세션에서 이야기할 질문 2~3개, 각 `en`과 `ko`. 사용자 생활(운전, 넷플릭스, 아이 픽업, 영어 공부)과 잇는다 |
+| `topic` | 메인 이야기의 주제 한 문장(15단어 안쪽), `en`과 `ko` |
+| `summary` | 요지 2~3문장, 각 `en`과 `ko`. 사용자가 리텔링할 때 따라 말할 본보기 |
+| `expressions` | 핵심 표현 3개. `term` 표현, `meaning` 짧은 한국어 뜻, `en` 그 표현을 쓴 연습 문장(뮤즈가 만든 문장, 표현은 `**굵게**`), `ko` 그 뜻 |
+| `questions` | 세션에서 이야기할 질문 3개, 각 `en`과 `ko` |
+
+### 노트 쓰는 법
+노트는 원문 정리가 아니라 사용자가 세션에서 **입으로 말해 볼 거리**다. 사용자 수준은 짧은 문장을 이어 말하는 정도이고, 집중 패턴은 브리프 '오늘 복습'에 있다.
+- **메인 이야기 하나만.** 헤드라인(날씨·경제 같은 짧은 뉴스)은 넣지 않는다.
+- **요지는 리텔링 본보기.** 친구에게 들은 이야기를 전하듯 과거형으로, 2~3문장, 문장마다 12단어 안쪽, 쉬운 낱말로 쓴다. 관계대명사나 긴 수식어로 문장을 늘이지 않는다(예: "Today's story was about Michael Caine. He made movies for more than fifty years.").
+- **표현은 3개.** 메인 이야기에 나온 것 가운데 일상 대화에서 다시 쓸 만한 것부터 고른다. 뉴스에서만 쓰는 말은 뺀다.
+- **연습 문장은 사용자 생활로.** 운전, 딸 픽업, 넷플릭스, 영어 공부, 회사처럼 사용자 생활의 장면으로 12단어 안쪽. 자연스러우면 브리프 '오늘 복습' 규칙을 맞게 쓴다(예: "My daughter **plugs away at** her homework every night.").
+- **질문은 3개, 한 항목에 질문 하나**(15단어 안쪽, 두 질문을 붙이지 않는다). ① 이야기에 대한 생각, ② 사용자의 경험, ③ 표현 하나를 쓰게 되는 질문 순서로.
 
 ## JSON 규칙
 - 큰따옴표만 쓴다. 주석, 끝 쉼표를 넣지 않는다. 파일에는 JSON만 넣는다 (```나 설명 문장 없이).
