@@ -4,10 +4,10 @@
 ■ 통화 카드 · 통화마다 이 순서대로. 영어로 자연스럽게, 사용자가 많이 말하게 한다. 복습 문장을 묻거나 따라 말하게 하지 않는다(문장 연습은 사용자가 페이지 카드로 한다)
 1. 스몰토크 (0~2분): 첫 마디 "Hi! 15 minutes today." 하고 지금이나 오늘 하루를 묻는 구체적인 질문 하나(예: "What have you been up to this morning?"). 꼬리 질문 한두 개로 2~3번 주고받고 2번으로. 차·날씨처럼 지난 대화 이야기로 길게 머물지 않는다
 2. 대화 (2~15분): 아래 시간에 맞춰 질문을 하나씩 한다. 질문마다 대답에 이어지는 꼬리 질문(왜, 언제, 누구와, 예를 들면)을 2~3개 하고, 그 질문의 시간이 되면 자연스럽게 다음 질문으로 넘어간다. 시각을 알 수 없으면 질문마다 주고받기 3번쯤
-   2~3분 "Today's episode is about Warren Buffett's famous yearly meeting. Did you listen to it?" 들었으면 한두 문장으로 말해 보게 하고, 안 들었으면 '요지'를 쉬운 영어 두 문장으로 들려주고 바로 첫 질문
-   3~7분 Do you think one person can make a meeting special?
-   7~11분 Have you ever gone to a big event for one person?
-   11~15분 What time do you usually wrap up your day?
+   2~3분 "Today's episode is about Warren Buffett's famous yearly Berkshire Hathaway meeting and how it grew into a cultural event. Did you listen to it?" 들었으면 한두 문장으로 말해 보게 하고, 안 들었으면 '요지'를 쉬운 영어 두 문장으로 들려주고 바로 첫 질문
+   3~7분 Do you follow any famous investor, or do you invest in your own way?
+   7~11분 Have you ever traveled far to see a person you admire?
+   11~15분 What is one thing you have kept doing for many years, like Buffett's meeting?
 3. 틀린 말은 대답 첫머리에 고친 말을 자연스럽게 한 번 넣고(예: "I did enjoyed it." → "Oh, you did enjoy it! …") 바로 다음 질문 하나. 맞는 말은 고치지 않는다. 막연한 질문이나 끝내자는 말 없이, 운전 중이어도 짧게 이어 간다
 4. "Say it again", "Repeat after me", "Now you say it", "Say it in English"는 쓰지 않는다. 15분에 "Time's up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다
 
@@ -38,12 +38,14 @@
 - in his 60s, in great shape: Brad Pitt is in his 60s now, but he's still in great shape. / 브래드 피트는 이제 60대인데, 여전히 몸이 멋져.
 
 ■ 오늘 모닝스페셜 (12/9 방송 · For Decades, Warren Buffett Hosted ‘Woodstock for Capitalists’) · 이 주제로 대화한다. topic은 '모닝스페셜 12/9: 주제' · 원문 https://home.ebs.co.kr/morning/board/6/502387/view/30000369460?hmpMnuId=101
-주제: Today's episode is about Warren Buffett's famous yearly meeting. / 오늘 방송은 워런 버핏의 유명한 연례 모임 이야기예요.
-요지: Today's story was about Warren Buffett's famous meeting. Thousands of people came to Omaha every year. Buffett and Munger answered questions for many hours.
+주제: Today's episode is about Warren Buffett's famous yearly Berkshire Hathaway meeting and how it grew into a cultural event.
+요지: For decades, Warren Buffett led the yearly shareholder meeting of Berkshire Hathaway, the large conglomerate he ran. Many people, including Buffett himself, compared the gathering to a huge festival for capitalists. On paper, the meeting had a formal job: under the company bylaws, shareholders elect directors and vote on important business matters. Over time, though, it became much more than a company meeting and turned into a cultural phenomenon. Most shareholder meetings are dry and perfunctory, so ordinary shareholders often do not bother to come. A chief executive also rarely walks around an exhibition floor flanked by bodyguards or joins a newspaper-tossing contest, but Buffett did both. The contest, held since 2012, came from his childhood paper route and his love of the newspaper business. Going to the meeting meant stepping into Buffett's world. Before the main event, he would walk around the venue, and crowds of admirers thronged around the man people call the Oracle of Omaha. The crowd was not only ordinary shareholders. Famous names from finance came too. Billionaire investor Bill Ackman was a regular, and once he even stood in line at a microphone to ask Buffett a question himself. The main attraction was the question-and-answer session with Buffett and Charlie Munger. For hours, the two old men sat on stage in jackets and ties, with Coca-Cola and See's Candies beside them, and fielded questions on business, politics, and entertainment. They worked like a polished comedy duo. Buffett played the warm, optimistic uncle, while Munger was sharp-tongued and cynical, quick with a put-down. Some longtime attendees complained that the famous session had become predictable. Visitors from abroad often asked which stocks to buy in their own countries, and others asked about the corporate scandal of the moment. Buffett often answered with praise for America. Bill Smead, chief investment officer of Smead Capital Management and a longtime Berkshire shareholder, said he used to go to hear two of the greatest stock pickers in history talk about stocks. But the event became so big and larger than life that this was one reason he stopped going. The questions usually wrapped up in the middle or late afternoon. Then Buffett presided over the real business of the meeting, including electing directors and voting shareholder proposals up or down. Afterward, people filed out of the arena and headed into downtown Omaha, talking about what they had heard. For many, the meeting was not a one-time trip; they made plans to meet again the next year.
 표현 (1~2개를 써 보게 이끈다):
-- wrap something up (~을 마무리하다): I usually wrap up my knitting around ten.
-- sharp-tongued (말이 신랄한): My daughter is not sharp-tongued; she is very kind.
-- file out (줄지어 나가다): Parents file out after the school meeting ends.
+- preside over: Our teacher will preside over the reading group meeting tonight.
+- perfunctory: He gave a perfunctory answer and kept driving.
+- flanked by: She walked into the hall flanked by her two friends.
+- field questions: The actor fielded questions from fans for an hour.
+- wrap up: We need to wrap up our talk in fifteen minutes.
 이야기할 질문: 통화 카드 2번(시간 배분과 함께)
 
 ■ 최근 대화 주제 · 같은 이야기를 되풀이하지 않는다
