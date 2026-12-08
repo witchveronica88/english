@@ -1,5 +1,5 @@
 [영어 세션 브리프] 2026-12-08 (화) 기준
-지난 세션 2026-12-07 · 15분 / 지금까지 3회 · 35분 / 이번 주 2/3회
+지난 세션 2026-12-08 · 12분 / 지금까지 4회 · 47분 / 이번 주 3/3회
 
 ■ 오늘 복습 (이 순서로, 최대 3개) · 하나씩: ✓ 문장을 말하게 되는 짧은 영어 상황이나 질문을 준다. '뜻'은 참고만 하고 한국어로 읽어 주지 않는다. 규칙을 먼저 설명하지 않는다
 판정은 문장을 똑같이 외웠는지가 아니라 그 규칙을 맞게 썼는지로 한다.
@@ -15,7 +15,7 @@
    뜻(참고): 나는 여가 시간에 넷플릭스를 봐.
    ✓ I watch Netflix in my free time.
    (전에 이렇게 틀림: I watch Netflix in the left time.)
-(다음 세션으로 넘김: dreams, word, keep-ing, article · 단계는 그대로)
+(다음 세션으로 넘김: dreams, keep-ing, article · 단계는 그대로)
 
 ■ 약점 (복습 목록과 따로)
 - [rl] r/l 구분: 문맥 없이 단어 하나씩 말하고, 뮤즈가 들은 단어를 그대로 적어 확인한다. 메모는 '맞힌 수/전체'로 시작한다. (최근 2026-12-04: 집중 연습 (점수 기록 없음))
@@ -44,6 +44,7 @@
 - The weather is unseasonably mild this week. Does rainy winter weather change your drive to pick up your daughter?
 
 ■ 최근 대화 주제 · 같은 이야기를 되풀이하지 않는다
+- 2026-12-08 비 오는 날 모과차, 모닝스페셜 루틴 확인
 - 2026-12-07 AI 활용과 영어 세션 진행 방식
 - 2026-12-07 월요일 일과와 다이어리 정리
 - 2026-12-04 오늘 하루 · 운전하며 딸 픽업, 넷플릭스 드라마
@@ -56,8 +57,8 @@ What does your daughter usually do after school, and what are you gonna do in yo
 이번 세션 끝에 1분 답을 받아 check에 적는다: "Tell me about your typical weekday."
 
 ■ 세션 끝에 할 일
-MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: sessions/2026-12-08.json
-알려진 패턴 id: ing, gonna, s3, my, dreams, keep-ing, article, word
+MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: sessions/2026-12-08-2.json
+알려진 패턴 id: ing, gonna, s3, my, dreams, keep-ing, article, word, past-tense, did-base, question-order
 새 실수는 짧은 영어 id(소문자)와 rule(한국어 한 줄)을 함께 적는다.
 사용자가 영어로 한 말은 said에 빠짐없이 말한 순서대로 들은 그대로 적는다(따라 말한 문장, Yes·Okay 같은 한두 단어 대답은 뺀다. 주소와 아이 학교·학원 이름만 "her school"처럼 바꾼다). Claude가 다음 날 아침 더 나은 영어로 다듬어 페이지에 올린다.
 
