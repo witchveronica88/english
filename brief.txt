@@ -1,24 +1,19 @@
 [영어 세션 브리프] 2026-12-08 (화) 기준
-지난 세션 2026-12-08 · 12분 / 지금까지 4회 · 47분 / 이번 주 3/3회
+지난 세션 2026-12-08 · 15분 / 지금까지 5회 · 62분 / 이번 주 4/3회
 
 ■ 통화 카드 · 통화마다 이 순서대로. 영어로 자연스럽게, 사용자가 많이 말하게 한다. 복습 문장을 묻거나 따라 말하게 하지 않는다(문장 연습은 사용자가 페이지 카드로 한다)
 1. 스몰토크 (0~2분): 첫 마디 "Hi! 15 minutes today." 하고 지금이나 오늘 하루를 묻는 구체적인 질문 하나(예: "What have you been up to this morning?"). 꼬리 질문 한두 개로 2~3번 주고받고 2번으로. 차·날씨처럼 지난 대화 이야기로 길게 머물지 않는다
-2. 대화 (2~15분): 아래 시간에 맞춰 질문을 하나씩 한다. 질문마다 대답에 이어지는 꼬리 질문(왜, 언제, 누구와, 예를 들면)을 2~3개 하고, 그 질문의 시간이 되면 자연스럽게 다음 질문으로 넘어간다. 시각을 알 수 없으면 질문마다 주고받기 3번쯤
-   2~3분 "Today's episode looks back at actor Michael Caine and the many different roles he played over more than fifty years. Did you listen to it?" 들었으면 한두 문장으로 말해 보게 하고, 안 들었으면 '요지'를 쉬운 영어 두 문장으로 들려주고 바로 첫 질문
-   3~7분 Have you seen any Michael Caine movies, or is there an older actor you really like?
-   7~11분 What is one thing you have kept plugging away at for a long time, like knitting or studying tea?
-   11~15분 The weather is unseasonably mild this week. Does rainy winter weather change your drive to pick up your daughter?
+2. 대화 (2~15분): '오늘 질문' "What does your daughter usually do after school, and what are you gonna do in your free time today?"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 누구와, 예를 들면)을 하나씩
 3. 틀린 말은 대답 첫머리에 고친 말을 자연스럽게 한 번 넣고(예: "I did enjoyed it." → "Oh, you did enjoy it! …") 바로 다음 질문 하나. 맞는 말은 고치지 않는다. 막연한 질문이나 끝내자는 말 없이, 운전 중이어도 짧게 이어 간다
 4. "Say it again", "Repeat after me", "Now you say it", "Say it in English"는 쓰지 않는다. 15분에 "Time's up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다
 
 ■ 대화 중에 볼 규칙 (최대 3개) · 따로 묻거나 연습시키지 않는다. 사용자가 대화에서 이 규칙이 걸리는 말을 하면 처음 그 말로 판정해 reviews에 O(맞게 씀)·X(틀림)를 적는다. 나오지 않은 규칙은 적지 않는다
-1. [gonna] gonna 뒤에는 동사원형 (be를 붙이지 않는다)
-   예: It's gonna happen.
-2. [s3] she·he·it 뒤 현재형 동사엔 -s
-   예: She needs to be better.
-3. [my] day·time 앞에 my를 빠뜨리지 않는다
+1. [my] day·time 앞에 my를 빠뜨리지 않는다
    예: I watch Netflix in my free time.
-(다음 세션으로 넘김: dreams, keep-ing, article · 단계는 그대로)
+2. [dreams] '꿈에서나 있는 일' = That only happens in my dreams.
+   예: That only happens in my dreams.
+3. [keep-ing] keep 뒤에는 동사-ing, 앞에 am·is·are를 붙이지 않는다 (I keep speaking)
+   예: I keep speaking English.
 
 ■ 발음 · 세션에서 연습시키지 않는다. 대화 중 사용자 발음이 이상하거나 다른 낱말로 들리면 대화를 멈추지 말고 pron에 적는다(사용자가 페이지 복습 탭 '발음'에서 연습한다). 아래는 사용자가 어려워하는 소리
 - [rl] r/l 구분: right, light, read, lead, really, rain, long, late, rice
@@ -33,18 +28,8 @@
 - my grammar isn't good, get my meaning across: I know my grammar isn't good. I can get my meaning across to you, but I don't use English words very well. / 제 문법이 좋지 않은 거 알아요. 뜻은 전달할 수 있지만, 영어 단어를 잘 쓰지는 못해요.
 - I've been speaking: Okay, but I've been speaking this whole time. / 네, 그런데 저 지금까지 계속 말하고 있었어요.
 
-■ 오늘 모닝스페셜 (12/8 방송 · Michael Caine Made Every Movie a Michael Caine Movie) · 이 주제로 대화한다. topic은 '모닝스페셜 12/8: 주제' · 원문 https://home.ebs.co.kr/morning/board/6/502387/view/30000369366?hmpMnuId=101
-주제: Today's episode looks back at actor Michael Caine and the many different roles he played over more than fifty years. / 오늘 방송은 배우 마이클 케인이 50년 넘게 맡아 온 여러 배역을 돌아보는 이야기예요.
-요지: The headlines talk about mild, rainy winter weather this week, followed by much colder days, and about Korea's exports passing a big mark this year. The main story says Michael Caine made every character feel natural and charming, from his early films to the wise older man he often played in Christopher Nolan's movies. Even when good roles became harder to find as he got older, he kept working steadily for a very long time.
-표현 (1~2개를 써 보게 이끈다):
-- unseasonably mild (계절에 맞지 않게 포근한): It feels unseasonably mild for December, so I drove with the window open a little.
-- on track to (~할 것으로 보이는, 순조롭게 ~해 가는): I am on track to practice English three times this week.
-- plug away at (꾸준히 계속하다): I just plug away at my English a little every day.
-- every bit as good as (~만큼이나 좋은): This old movie is every bit as good as the new ones on Netflix.
-- spot on (정확히 맞는, 딱 맞는): Your guess about the rain today was spot on.
-이야기할 질문: 통화 카드 2번(시간 배분과 함께)
-
 ■ 최근 대화 주제 · 같은 이야기를 되풀이하지 않는다
+- 2026-12-08 모닝스페셜 12/8: 마이클 케인, 뜨개모임과 여름 스웨터
 - 2026-12-08 비 오는 날 모과차, 모닝스페셜 루틴 확인
 - 2026-12-07 AI 활용과 영어 세션 진행 방식
 - 2026-12-07 월요일 일과와 다이어리 정리
@@ -58,7 +43,7 @@ What does your daughter usually do after school, and what are you gonna do in yo
 이번 세션 끝에 1분 답을 받아 check에 적는다: "Tell me about your typical weekday."
 
 ■ 세션 끝에 할 일
-MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: sessions/2026-12-08-2.json
+MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: sessions/2026-12-08-3.json
 알려진 패턴 id: ing, gonna, s3, my, dreams, keep-ing, article, word, past-tense, did-base, question-order
 새 실수는 짧은 영어 id(소문자)와 rule(한국어 한 줄)을 함께 적는다.
 사용자가 영어로 한 말은 said에 빠짐없이 말한 순서대로 들은 그대로 적는다(따라 말한 문장, Yes·Okay 같은 한두 단어 대답은 뺀다. 주소와 아이 학교·학원 이름만 "her school"처럼 바꾼다). Claude가 다음 날 아침 더 나은 영어로 다듬어 페이지에 올린다.
