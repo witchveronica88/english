@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-08",
+  "minutes": 12,
+  "mode": "drive",
+  "topic": "비 오는 날 모과차, 모닝스페셜 루틴 확인",
+  "reviews": {},
+  "mistakes": [
+    { "pattern": "word", "wrong": "You need to speak in English this this section.", "right": "You need to speak in English in this session.", "ko": "이 세션에서는 영어로 말해야 해." },
+    { "pattern": "past-tense", "rule": "이미 마신 것은 과거형 drank를 쓴다", "cat": "grammar", "wrong": "Today I drink a cup of hot tea.", "right": "Today I drank a cup of hot tea.", "ko": "오늘 따뜻한 차 한 잔을 마셨어." },
+    { "pattern": "word", "wrong": "Actually I made myself the mogacha.", "right": "Actually, I made the quince tea myself.", "ko": "사실 모과차는 내가 직접 만들었어." },
+    { "pattern": "did-base", "rule": "did 뒤에는 동사원형을 쓴다", "cat": "grammar", "wrong": "I did enjoyed it.", "right": "I did enjoy it.", "ko": "정말 맛있게 마셨어." },
+    { "pattern": "word", "wrong": "I can feel the warmness from there.", "right": "I can feel the warmth from it.", "ko": "그 차에서 따뜻함이 느껴져." },
+    { "pattern": "word", "wrong": "It's kind of just normal conversation.", "right": "This isn't just normal conversation.", "ko": "이건 그냥 일반 대화가 아니야." },
+    { "pattern": "question-order", "rule": "의문문은 조동사를 주어 앞에 둔다", "cat": "grammar", "wrong": "How I feel when I said aloud?", "right": "How did I feel when I said it aloud?", "ko": "소리 내어 말했을 때 기분이 어땠냐고?" },
+    { "pattern": "word", "wrong": "You want me to speak rainy morning feeling again?", "right": "You want me to talk about the rainy morning feeling again?", "ko": "비 오는 아침 기분 얘기를 또 하자는 거야?" }
+  ],
+  "used": [],
+  "said": [
+    { "q": "Hello", "t": "Hello Peony." },
+    { "q": "Greeting in Korean", "t": "Oh yeah but I strictly said. You need to speak in English this this section." },
+    { "q": "How is your morning going?", "t": "Ah, so parts are good. Uh today is a rainy day, so it's quite chilly and" },
+    { "q": "Tea on a rainy day?", "t": "I'm right now I'm driving." },
+    { "q": "Keep it brief while driving", "t": "Okay, we can speak right now." },
+    { "q": "Warm tea to warm up?", "t": "Uh today I drink. I drunk drunk. I drink I did drink a cup of cup of tea. Hot tea." },
+    { "q": "What kind of tea?", "t": "Uh actually I made myself the mogacha. I don't know how to speak in English, but boba is a yellow fruit. With this very it has very good smell and we in the winter in Korea we into the we chop the moga and then mix it with sugar and we save it for a month. And then we can eat. With hot water." },
+    { "q": "Quince tea is cozy", "t": "I did enjoyed it. But actually, I made it just two weeks ago, so the taste is not the best, but still I can I can feel the smell and then I can feel the warmness from there." },
+    { "q": "Welcome back", "t": "Actually I finished my piece and then we I think we have to speak more about English. Actually I gave you some kind of direction from the cloud and we made some routines. Do you understand?" },
+    { "q": "Does the routine feel right?", "t": "Oh yeah. Actually I think you need to give some kind of question." },
+    { "q": "Go ahead with your question", "t": "No, no, no, no, it's it's it's kind of user user and just normal conversation, but you already made some morning special routine, right? You just find some article and then you summarized it and then you made question, right? Have you checked the GitHub?" },
+    { "q": "How did that feel to say out loud?", "t": "How I feel when I said aloud? I mean, what?" },
+    { "q": "How did it feel?", "t": "What should I feel? I don't understand." },
+    { "q": "How did it actually feel?", "t": "Just just one sentence that I just followed you. I feel nothing." },
+    { "q": "Keep the calm rainy morning feeling", "t": "You want me to speak rainy morning? Feeling again? We just did, right?" },
+    { "q": "Sit with it a moment", "t": "Okay. Let's talk later." }
+  ],
+  "check": null,
+  "summary": "운전 중 비 오는 날과 직접 만든 모과차 이야기. 모닝스페셜 루틴과 GitHub 브리프를 확인했는지 물었고, 오늘 브리프와 마이클 케인 방송분 노트가 준비된 것을 확인했다. 브리프 복습과 월간 점검은 하지 못한 채 통화가 끝났다.",
+  "next": "브리프 복습 gonna, s3, my부터 하고 모닝스페셜 12/8 주제로 대화하기"
+}
