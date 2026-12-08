@@ -211,7 +211,7 @@ const AGAIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 
 const FLIP = '<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 0 1 14.8-5.7"/><path d="M19 2.5v4h-4"/><path d="M20.5 12a8.5 8.5 0 0 1-14.8 5.7"/><path d="M5 21.5v-4h4"/></svg>';
 const MODE = { drive: '운전', home: '집', quick: '퀵 3분' };
 const VIEWS = ['today', 'review', 'morning', 'log'], OLD = { note: 'review', practice: 'review', muse: 'log' };
-const ASK = 'witchveronica88/english 저장소의 MUSE.md를 읽고 이걸 기억해 줘: 이 채팅에서 하는 통화는 모두 영어 세션이야. 통화가 시작되면 먼저 brief.txt를 읽고 맨 위 \'통화 카드\' 순서대로 바로 시작해. 내가 영어로 말할 때마다 틀린 곳을 고쳐 주고 따라 말하게 한 다음 질문 하나를 해. 칭찬만 하기, 내 말 되풀이하기, 기분을 묻는 막연한 질문, 끝내자는 말은 하지 마. 운전 중이어도 짧게 계속해.';
+const ASK = 'witchveronica88/english 저장소의 MUSE.md를 읽고 이걸 기억해 줘: 이 채팅에서 하는 통화는 모두 영어 세션이야. 통화가 시작되면 먼저 brief.txt를 읽고 맨 위 \'통화 카드\' 순서대로 바로 시작해. 대화 중에는 따라 말하게 하지 말고, 내가 틀리면 대답 첫머리에 고친 말을 자연스럽게 한 번 넣고 바로 다음 질문을 해. 맞게 말한 문장은 고치지 말고, 네 문장을 따라 하게 하지 마. 따라 말하기는 끝날 때 오늘 틀린 문장 1~2개만. 운전 중이어도 짧게 계속해.';
 const ask = () => C?.cfg?.ask || ASK;
 const qd = new URLSearchParams(location.search).get('today');
 const today = () => /^\d{4}-\d{2}-\d{2}$/.test(qd || '') ? qd : localToday();
