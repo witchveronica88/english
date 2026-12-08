@@ -200,5 +200,177 @@
         "why": "잘못 알려 준 방향은 'the wrong directions', '뭘 고치면 좋을지'는 'what can be improved'."
       }
     ]
+  },
+  {
+    "date": "2026-12-08",
+    "files": [
+      "sessions/2026-12-08.json",
+      "sessions/2026-12-08-2.json"
+    ],
+    "items": [
+      {
+        "q": "Greeting in Korean",
+        "said": "Oh yeah but I strictly said. You need to speak in English this this section.",
+        "better": "But I said it clearly. You need to speak English **in this session**.",
+        "ko": "근데 분명히 말했잖아. 이 세션에서는 영어로 말해야 해.",
+        "why": "대화 한 번은 session(section은 글이나 장소의 한 부분), 그 안에서는 'in this session'.",
+        "key": true
+      },
+      {
+        "q": "Warm tea to warm up?",
+        "said": "Uh today I drink. I drunk drunk. I drink I did drink a cup of cup of tea. Hot tea.",
+        "better": "Today I **drank** a cup of hot tea.",
+        "ko": "오늘 따뜻한 차 한 잔을 마셨어.",
+        "why": "이미 마신 차는 과거형 drank.",
+        "key": true
+      },
+      {
+        "q": "What kind of tea?",
+        "said": "Uh actually I made myself the mogacha. I don't know how to speak in English, but boba is a yellow fruit. With this very it has very good smell and we in the winter in Korea we into the we chop the moga and then mix it with sugar and we save it for a month. And then we can eat. With hot water.",
+        "better": "Actually, I made the **quince tea** myself. **Quince** is a yellow fruit with a really nice smell.",
+        "ko": "사실 모과차는 내가 직접 만들었어. 모과는 향이 아주 좋은 노란 과일이야.",
+        "why": "모과는 영어로 quince, 모과차는 quince tea.",
+        "key": true
+      },
+      {
+        "q": "Quince tea is cozy",
+        "said": "I did enjoyed it. But actually, I made it just two weeks ago, so the taste is not the best, but still I can I can feel the smell and then I can feel the warmness from there.",
+        "better": "I **did enjoy** it. I made it just two weeks ago, so the taste **isn't at its best** yet.",
+        "ko": "정말 맛있게 마셨어. 2주 전에 만들어서 아직 맛이 제대로 들진 않았어.",
+        "why": "did 뒤에는 동사원형 enjoy, '아직 맛이 제대로 안 들었다'는 'isn't at its best yet'."
+      },
+      {
+        "q": "Quince tea is cozy",
+        "said": "I did enjoyed it. But actually, I made it just two weeks ago, so the taste is not the best, but still I can I can feel the smell and then I can feel the warmness from there.",
+        "better": "But I can still smell it, and I can feel the **warmth** from it.",
+        "ko": "그래도 향이 나고, 그 차에서 따뜻함이 느껴져.",
+        "why": "'따뜻함'은 warmth(warmness는 거의 쓰지 않아요)."
+      },
+      {
+        "q": "Welcome back",
+        "said": "Actually I finished my piece and then we I think we have to speak more about English. Actually I gave you some kind of direction from the cloud and we made some routines. Do you understand?",
+        "better": "I gave you some directions **through Claude**, and we **set up** some routines.",
+        "ko": "Claude를 통해 지시를 좀 줬고, 우리 루틴을 몇 개 만들었어.",
+        "why": "루틴이나 방식을 갖추는 건 'set up', '~을 통해'는 through."
+      },
+      {
+        "q": "Go ahead with your question",
+        "said": "No, no, no, no, it's it's it's kind of user user and just normal conversation, but you already made some morning special routine, right? You just find some article and then you summarized it and then you made question, right? Have you checked the GitHub?",
+        "better": "You **found** an article, summarized it, and made questions, right? **Have you checked** GitHub?",
+        "ko": "기사를 찾아서 요약하고 질문을 만들었지? GitHub 확인했어?",
+        "why": "이미 한 일은 과거형 found로 맞추고, 확인했는지 묻는 말은 'Have you checked ~?'."
+      },
+      {
+        "q": "How did that feel to say out loud?",
+        "said": "How I feel when I said aloud? I mean, what?",
+        "better": "**How did I feel** when I said it out loud? **What do you mean?**",
+        "ko": "소리 내어 말했을 때 기분이 어땠냐고? 무슨 뜻이야?",
+        "why": "의문문은 How + did + 주어 + 동사 순서, 되묻는 말은 'What do you mean?'.",
+        "key": true
+      },
+      {
+        "q": "Keep the calm rainy morning feeling",
+        "said": "You want me to speak rainy morning? Feeling again? We just did, right?",
+        "better": "You want me to **talk about** the rainy morning feeling again? We just did, right?",
+        "ko": "비 오는 아침 기분 얘기를 또 하자고? 방금 했잖아.",
+        "why": "'~에 대해 이야기하다'는 'talk about'."
+      },
+      {
+        "q": "How has your afternoon been?",
+        "said": "Uh that's good. I want to a knitting club which is my hobby club I been in that knitting club for about I guess a seven years. So everyone is very friendly and we know each other so every Tuesday it's my healing time.",
+        "better": "I **went** to my knitting club. **I've been in** that club for about seven years.",
+        "ko": "뜨개모임에 다녀왔어. 그 모임에 7년쯤 다녔어.",
+        "why": "다녀온 일은 과거형 went, 지금까지 계속 다닌 건 'I've been in'.",
+        "key": true
+      },
+      {
+        "q": "Pattern used before?",
+        "said": "It's very new and actually my group starts together two months ago but I didn't finish yet. Everyone else finished their work but for me it's not my type because I don't like crochet that much. So it took long time to finish. But I'm almost there. I think I can finish my crochet project this month.",
+        "better": "My group **started** two months ago, but I **haven't finished** yet.",
+        "ko": "우리 모임은 두 달 전에 시작했는데, 나는 아직 못 끝냈어.",
+        "why": "두 달 전 일은 과거형 started, '아직 못 끝냈다'는 'haven't finished yet'."
+      },
+      {
+        "q": "What will you pair it with?",
+        "said": "I am making my summer sweater with a bright blue color so I guess just jean and some white white sleeveless will be perfectly fit.",
+        "better": "I'm making it in bright blue, so I guess **jeans** and a white sleeveless top will be **a perfect match**.",
+        "ko": "밝은 파란색으로 만들고 있어서, 청바지랑 흰 민소매면 딱 어울릴 것 같아.",
+        "why": "청바지는 늘 jeans, 옷끼리 잘 어울리는 건 'a perfect match'."
+      },
+      {
+        "q": "Excited to wear it?",
+        "said": "Yeah, but I am nearer, so it's been ten years that I'm making my it's been ten years that I've made my clothes.",
+        "better": "**I've been making** my own clothes **for ten years**.",
+        "ko": "내 옷을 직접 만든 지 10년 됐어.",
+        "why": "'~한 지 10년 됐다'는 'I've been ~ing for ten years'."
+      },
+      {
+        "q": "What made you start knitting?",
+        "said": "I don't know. I think my grandmother taught me how to do knitting. And since then I don't know. Some people doesn't like knitting but for me it's it's really good even though I am very easygoing person and I like to go out and I'm not that shy girl. But still I like knitting. I believe most of knitters are a little bit not easygoing. I mean I mean they are good but they usually don't like to be E person. Do you know MBTI? Yeah most of my group most of people in my knitting club they are I type. But I am only one who has E.",
+        "better": "Some people **don't** like knitting, but I love it, even though I'm a very **outgoing** person.",
+        "ko": "뜨개질을 안 좋아하는 사람도 있지만, 나는 정말 좋아. 아주 활발한 성격인데도.",
+        "why": "people은 여럿이라 don't, 밖에 나가길 좋아하는 활발한 성격은 outgoing(easygoing은 느긋한).",
+        "key": true
+      },
+      {
+        "q": "Do they tease you?",
+        "said": "No, they don't teaching me. They just want me to they just I don't know. They are always said, oh you are very exciting and you are very energetic and you are a little bit different. It's quite weird that you do some knitting here. Yeah, it's I think their reactions.",
+        "better": "No, they don't **tease** me. They always **say** I'm very energetic.",
+        "ko": "아니, 놀리지 않아. 다들 늘 내가 에너지가 넘친대.",
+        "why": "놀리다는 tease, 늘 하는 말은 현재형 say."
+      },
+      {
+        "q": "Do you like standing out?",
+        "said": "Oh yeah, sometimes it's good because I don't know. They are usually they are listener. Listeners. So I can speak when I have some trouble and I can easily speak with them because they are very good listener. But sometimes I feel I need to be more energetic or I need to do something for them. I I think I have to say more. I and I have to give them some information more. And I have to show my experience. more. That's my I don't know. How to say?",
+        "better": "They're usually good **listeners**, so I can easily **talk to them** when I have trouble.",
+        "ko": "다들 잘 들어 줘서, 힘든 일이 있으면 쉽게 털어놓을 수 있어.",
+        "why": "여러 사람이니 listeners, 고민을 털어놓는 건 'talk to them'."
+      },
+      {
+        "q": "Do you like standing out?",
+        "said": "Oh yeah, sometimes it's good because I don't know. They are usually they are listener. Listeners. So I can speak when I have some trouble and I can easily speak with them because they are very good listener. But sometimes I feel I need to be more energetic or I need to do something for them. I I think I have to say more. I and I have to give them some information more. And I have to show my experience. more. That's my I don't know. How to say?",
+        "better": "I feel like I should **share my experience** more. I don't know **how to put it**.",
+        "ko": "내 경험을 더 나눠야 할 것 같아. 뭐라고 말해야 할지 모르겠네.",
+        "why": "경험을 나누는 건 'share my experience', '뭐라고 해야 할지'는 'how to put it'.",
+        "key": true
+      },
+      {
+        "q": "What do you learn from them?",
+        "said": "Well, I I didn't think about that but I I believe I can learn something from them. They are they are very they are usually have very life with routine. When they are sad or they feel they have some trouble they are thinking. with knitting or they don't think with knitting. I so I think the hobby I learn from them that hobby is very important. Because when the day is good or bad, you can you can count on something. Not on people but something that you love.",
+        "better": "**Whether** the day is good or bad, you can **count on** something you love, not people.",
+        "ko": "하루가 좋든 나쁘든, 사람 말고 좋아하는 무언가에 기댈 수 있어.",
+        "why": "'좋든 나쁘든'은 'whether ~ or ~', 기대다는 'count on'."
+      },
+      {
+        "q": "Freedom with summer sleeves?",
+        "said": "But for this summer sleeves, this is together project. I mean, we have agreement that we start same project and then we are decide to finish it finish the project all together. But you know I I couldn't make it. I mean, I didn't make it. So I I am just I left behind and then try to finish by myself. Because everyone else is just finished finished. So this is quite. I don't know this I feel now I have to do this so this this project is not that happy.",
+        "better": "We **decided** to finish the project all together, but I **fell behind**.",
+        "ko": "다 같이 끝내기로 했는데, 나만 뒤처졌어.",
+        "why": "정한 일은 과거형 decided, 뒤처지다는 'fall behind'(과거 fell behind).",
+        "key": true
+      },
+      {
+        "q": "Open brief?",
+        "said": "Uh no, I actually I don't know who is Michael Caine.",
+        "better": "I don't know **who Michael Caine is**.",
+        "ko": "마이클 케인이 누군지 몰라.",
+        "why": "문장 안에 든 의문사 뒤는 주어 + 동사 순서(who he is)."
+      },
+      {
+        "q": "Check card three",
+        "said": "Uh I like Brad Pitt. He is my favorite. Uh a few months ago he opened the movie. about the F1. And it's my favorite.",
+        "better": "His F1 movie **came out** a few months ago, and it's my favorite.",
+        "ko": "몇 달 전에 그의 F1 영화가 개봉했는데, 내가 제일 좋아하는 영화야.",
+        "why": "영화가 개봉하다는 'come out'(과거 came out)."
+      },
+      {
+        "q": "Watched F1 movie?",
+        "said": "Oh, I mean, two are so different so I cannot compare it. But still, Brad Pitt is now I think he's in 60s, but his shape is still gorgeous.",
+        "better": "Brad Pitt is **in his 60s** now, but he's still **in great shape**.",
+        "ko": "브래드 피트는 이제 60대인데, 여전히 몸이 멋져.",
+        "why": "나이대는 'in his 60s', 몸매가 좋다는 'in great shape'.",
+        "key": true
+      }
+    ]
   }
 ]

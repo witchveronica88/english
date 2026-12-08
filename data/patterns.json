@@ -55,5 +55,26 @@
       { "en": "I **filled in** the form at the front desk.", "ko": "안내 데스크에서 서류를 작성했어." },
       { "en": "Let me check my **schedule** for this week.", "ko": "이번 주 일정 좀 확인해 볼게." }
     ]
+  },
+  {
+    "id": "past-tense", "name": "지난 일은 과거형", "rule": "이미 한 일(오늘 아침, 두 달 전 등)은 과거형 동사를 쓴다 (drank, went, started)", "cat": "grammar", "tip": "I drank, I went, we started",
+    "drills": [
+      {"en": "This morning I **drank** a cup of quince tea.", "ko": "오늘 아침에 모과차 한 잔을 마셨어."},
+      {"en": "I **went** to my knitting club on Tuesday.", "ko": "화요일에 뜨개모임에 다녀왔어."}
+    ]
+  },
+  {
+    "id": "did-base", "name": "did 뒤 동사원형", "rule": "did 뒤에는 동사원형을 쓴다 (I did enjoy it, Did you watch it?)", "cat": "grammar", "tip": "I did enjoy, did you see",
+    "drills": [
+      {"en": "I **did enjoy** the tea.", "ko": "그 차 정말 맛있게 마셨어."},
+      {"en": "**Did** you **watch** the F1 movie?", "ko": "F1 영화 봤어?"}
+    ]
+  },
+  {
+    "id": "question-order", "name": "의문문 어순", "rule": "의문사 의문문은 의문사 + 조동사(do·did·is) + 주어 + 동사 순서로 쓴다", "cat": "grammar", "tip": "How did I feel? What do you mean?",
+    "drills": [
+      {"en": "How **did I** feel when I said it?", "ko": "그 말 했을 때 내 기분이 어땠냐고?"},
+      {"en": "What time **does the** club start?", "ko": "모임은 몇 시에 시작해?"}
+    ]
   }
 ]
