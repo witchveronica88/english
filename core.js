@@ -318,35 +318,32 @@ export function makeBrief(c, today, file) {
   let mo = cfg.kid ? null : c.morning.at(-1);
   if (mo && (mo.date < addDays(today, -3) || c.sessions.some(s => s.date >= mo.date && s.topic.includes('모닝스페셜') && s.topic.includes(short(mo.date))))) mo = null;
   // 통화 카드(엄마 몫): 통화마다 이 몇 줄대로 진행한다. 음성 통화에서는 긴 안내보다 맨 위의 짧은 순서를 따르기 쉽다.
+  // 세션은 회화만 한다: 스몰토크 2분 → 모닝스페셜 주제 1분 → 이야기할 질문(최대 3개)에 남은 시간을 고르게. 복습 문장(한국어 뜻 → 영어)은 사용자가 페이지 카드로 한다.
   if (!cfg.kid) {
-    const q = m?.question?.en;
-    L.push('', '■ 통화 카드 · 통화마다 이 순서대로. 영어로 자연스럽게, 사용자가 많이 말하게 한다. 아래 항목들은 이 순서에 쓸 재료다');
-    L.push('1. 첫 마디 "15 minutes. Let\'s start." 하고 바로 2번');
-    // 시간 배분: 복습 한 개에 1분쯤, 모닝스페셜 주제 알리기(들었는지, 리텔링) 2분, 남은 시간을 이야기할 질문(최대 3개)에 고르게 나눈다
-    const r = c.due.length, qs = mo ? mo.questions.filter(x => x.en).slice(0, 3) : [];
-    // 복습은 뮤즈가 그대로 읽을 말로 준다. 한국어 뜻을 영어로 옮겨 읽으면 정답을 미리 알려 주게 되므로 뜻은 한국어 그대로.
-    const N = '①②③④⑤';
-    if (r) {
-      L.push(`2. 복습 ${r}개 (0~${r}분): 항목마다 따옴표 안을 그대로 말하고(한국어는 한국어 그대로, 영어로 옮기지 않는다) 사용자가 영어로 말할 때까지 기다린다. 정답을 먼저 말하지 않는다`);
-      c.due.forEach((p, i) => { const e = p.pick || {}; L.push(e.ko ? `   ${N[i] || i + 1} "In English, please. ${e.ko}" (정답: ${sentence(e.en)})` : `   ${N[i] || i + 1} (뜻 없음) 정답 문장을 쓰게 되는 짧은 질문을 영어로 한다 (정답: ${sentence(e.en)})`); });
-      L.push('   규칙이 맞으면 "Good." 하고 바로 다음 항목. 틀리면 정답을 한 번만 말하고 바로 다음 항목. 다시 말하게 하지 않는다');
-    } else L.push('2. 복습 없음: 바로 3번');
+    const q = m?.question?.en, qs = mo ? mo.questions.filter(x => x.en).slice(0, 3) : [], t0 = 2;
+    L.push('', '■ 통화 카드 · 통화마다 이 순서대로. 영어로 자연스럽게, 사용자가 많이 말하게 한다. 복습 문장을 묻거나 따라 말하게 하지 않는다(문장 연습은 사용자가 페이지 카드로 한다)');
+    L.push(`1. 스몰토크 (0~${t0}분): 첫 마디 "Hi! 15 minutes today." 하고 지금이나 오늘 하루를 묻는 구체적인 질문 하나(예: "What have you been up to this morning?"). 꼬리 질문 한두 개로 2~3번 주고받고 2번으로. 차·날씨처럼 지난 대화 이야기로 길게 머물지 않는다`);
     if (mo && qs.length) {
-      const t = r + 2, at = k => t + Math.round(k * (SESSION_MIN - t) / qs.length);
-      L.push(`3. 대화 (${r}~${SESSION_MIN}분): 아래 시간에 맞춰 이야기할 질문을 하나씩 한다. 질문마다 대답에 이어지는 꼬리 질문(왜, 언제, 누구와, 예를 들면)을 2~3개 하고, 그 질문의 시간이 되면 자연스럽게 다음 질문으로 넘어간다. 시각을 알 수 없으면 질문마다 주고받기 3번쯤`);
-      L.push(`   ${r}~${t}분 "${sentence(mo.topic.en || mo.title)} Did you listen to it?" Home 모드면 들은 내용을 2~3문장으로 말해 보게 한다(안 들었으면 '요지'를 쉬운 영어로 들려주고 자기 말로)`);
+      const t = t0 + 1, at = k => t + Math.round(k * (SESSION_MIN - t) / qs.length);
+      L.push(`2. 대화 (${t0}~${SESSION_MIN}분): 아래 시간에 맞춰 질문을 하나씩 한다. 질문마다 대답에 이어지는 꼬리 질문(왜, 언제, 누구와, 예를 들면)을 2~3개 하고, 그 질문의 시간이 되면 자연스럽게 다음 질문으로 넘어간다. 시각을 알 수 없으면 질문마다 주고받기 3번쯤`);
+      L.push(`   ${t0}~${t}분 "${sentence(mo.topic.en || mo.title)} Did you listen to it?" 들었으면 한두 문장으로 말해 보게 하고, 안 들었으면 '요지'를 쉬운 영어 두 문장으로 들려주고 바로 첫 질문`);
       qs.forEach((x, k) => L.push(`   ${at(k)}~${at(k + 1)}분 ${sentence(x.en)}`));
-    } else L.push(mo ? `3. 대화 (${r}~${SESSION_MIN}분): "${sentence(mo.topic.en || mo.title)} Did you listen to it?" → 그 주제에 대한 생각이나 경험을 하나씩`
-      : q ? `3. 대화 (${r}~${SESSION_MIN}분): '오늘 질문' "${sentence(q)}"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 예를 들면)을 하나씩` : `3. 대화 (${r}~${SESSION_MIN}분): 사용자의 하루에 대한 구체적인 질문을 하나씩`);
-    L.push('4. 대화 중에는 따라 말하게 하지 않는다. 틀린 말은 대답 첫머리에 고친 말을 자연스럽게 한 번 넣고(예: "I did enjoyed it." → "Oh, you did enjoy it! …") 바로 다음 질문 하나. 맞는 말은 고치지 않고, 뮤즈의 문장을 따라 하게 하지 않는다. 막연한 질문이나 끝내자는 말 없이, 운전 중이어도 짧게 이어 간다');
-    L.push('5. 따라 말하기는 하지 않는다(고친 문장은 사용자가 페이지 카드로 연습한다). "Say it again", "Repeat after me", "Now you say it", "Say it in English" 뒤에 영어 문장 붙이기는 쓰지 않는다. 15분에 "Time\'s up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다');
+    } else L.push(mo ? `2. 대화 (${t0}~${SESSION_MIN}분): "${sentence(mo.topic.en || mo.title)} Did you listen to it?" → 그 주제에 대한 생각이나 경험을 하나씩`
+      : q ? `2. 대화 (${t0}~${SESSION_MIN}분): '오늘 질문' "${sentence(q)}"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 누구와, 예를 들면)을 하나씩` : `2. 대화 (${t0}~${SESSION_MIN}분): 사용자의 하루에 대한 구체적인 질문을 하나씩`);
+    L.push('3. 틀린 말은 대답 첫머리에 고친 말을 자연스럽게 한 번 넣고(예: "I did enjoyed it." → "Oh, you did enjoy it! …") 바로 다음 질문 하나. 맞는 말은 고치지 않는다. 막연한 질문이나 끝내자는 말 없이, 운전 중이어도 짧게 이어 간다');
+    L.push('4. "Say it again", "Repeat after me", "Now you say it", "Say it in English"는 쓰지 않는다. 15분에 "Time\'s up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다');
   }
-  L.push('', `■ 오늘 복습 (이 순서로, 최대 ${cfg.reviewCap || 3}개) · 하나씩: '뜻'을 한국어로 읽어 주고 영어로 말하게 한다. 규칙을 먼저 설명하지 않는다`);
-  L.push('판정은 문장을 똑같이 외웠는지가 아니라 그 규칙을 맞게 썼는지로 한다.');
+  if (cfg.kid) {
+    L.push('', `■ 오늘 복습 (이 순서로, 최대 ${cfg.reviewCap || 3}개) · 하나씩: '뜻'을 한국어로 읽어 주고 영어로 말하게 한다. 규칙을 먼저 설명하지 않는다`);
+    L.push('판정은 문장을 똑같이 외웠는지가 아니라 그 규칙을 맞게 썼는지로 한다.');
+  } else {
+    L.push('', `■ 대화 중에 볼 규칙 (최대 ${cfg.reviewCap || 3}개) · 따로 묻거나 연습시키지 않는다. 사용자가 대화에서 이 규칙이 걸리는 말을 하면 처음 그 말로 판정해 reviews에 O(맞게 씀)·X(틀림)를 적는다. 나오지 않은 규칙은 적지 않는다`);
+  }
   if (!c.due.length) L.push(`- 없음${c.upcoming[0] ? ` (다음 복습 ${c.upcoming[0].next}: ${c.upcoming[0].id})` : ''}`);
   c.due.forEach((p, i) => {
     const e = p.pick || {};
     L.push(`${i + 1}. [${p.id}] ${p.rule}`);
+    if (!cfg.kid) { L.push(`   예: ${sentence(e.en)}`); return; } // 엄마 몫은 묻지 않으니 규칙과 맞게 쓴 예만
     if (e.ko) L.push(`   뜻: ${e.ko}`);
     L.push(`   ✓ ${sentence(e.en)}`);
     if (e.wrong) L.push(`   (전에 이렇게 틀림: ${sentence(e.wrong)})`);
@@ -370,7 +367,7 @@ export function makeBrief(c, today, file) {
     if (mo.topic.en) L.push(`주제: ${mo.topic.en}${mo.topic.ko ? ` / ${mo.topic.ko}` : ''}`);
     if (mo.summary.length) L.push(`요지: ${mo.summary.map(x => sentence(x.en)).join(' ')}`);
     if (mo.expressions.length) { L.push('표현 (1~2개를 써 보게 이끈다):'); mo.expressions.forEach(e => L.push(`- ${e.term}${e.meaning ? ` (${e.meaning})` : ''}${e.en ? `: ${sentence(e.en)}` : ''}`)); }
-    if (mo.questions.some(x => x.en)) L.push('이야기할 질문: 통화 카드 3번(시간 배분과 함께)');
+    if (mo.questions.some(x => x.en)) L.push('이야기할 질문: 통화 카드 2번(시간 배분과 함께)');
   }
   // 최근 대화 주제: 세션마다 같은 이야기를 되풀이하지 않게
   const tops = c.sessions.slice(-5).reverse().filter(s => s.topic);
