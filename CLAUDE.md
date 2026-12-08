@@ -65,6 +65,7 @@
 1. `git pull --rebase origin main` 후 `node scripts/build.js`. `!`나 `✗`로 시작하는 줄이 없으면 아무것도 하지 않고 끝낸다(커밋 없음).
 2. 있으면 아래 '매일 아침' 2번만 한다(엄마·아이 몫 모두, 아이는 6번의 다른 점대로): 새 패턴, 빠진 `ko`, 발음 칸, 모닝스페셜 노트 경고, 다듬은 말. 자료(3번), 코치 노트(4번), 점검(5번)은 아침에 한다.
 3. '매일 아침' 7번처럼 확인하고 커밋(`세션 정리 YYYY-MM-DD`) → `git pull --rebase origin main` → `git push origin main`.
+   - main의 가장 최근 빌드·배포가 실패(GitHub 쪽 일시 오류가 가끔 있다)로 끝나 있으면 `gh api -X POST repos/witchveronica88/english/actions/workflows/pages.yml/dispatches -f ref=main`로 한 번 새로 돌린다. 같은 실행을 다시 돌리는 rerun은 배포 묶음이 겹쳐 또 실패하니 쓰지 않는다. '매일 아침'도 같다.
 4. 사용자가 정할 일이라 고칠 수 없는 경고는 그대로 두고 요약에 적는다.
 
 ## 매일 아침 (예약 작업)
