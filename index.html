@@ -391,7 +391,7 @@ function say(text, slow) {
 
 /* ── 모닝스페셜: 사용자가 붙여 넣은 EBS 모닝스페셜 본문을 읽고 듣는다. 카드로 만들지 않는다.
       본문은 저작권이 있어 저장소에 올리지 않고 이 기기에만 둔다(최근 14일치). 영어 줄은 누르면 읽어 주고, 전체 듣기는 차례로 읽는다.
-      '뮤즈에게 줄 글 복사'로 뮤즈 채팅에 붙여 넣으면 그날 대화 주제가 된다(MUSE.md). 붙여 넣은 글에 주소가 있으면 EBS 열기. ── */
+      뮤즈는 모닝스페셜을 직접 찾아 읽고 그날 대화 주제로 쓴다(MUSE.md). 붙여 넣은 글에 주소가 있으면 EBS 열기. ── */
 const MSK = 'en.ms', MS_KEEP = 14;
 let msDay = null, msEdit = false, msSlow = false, msPlaying = false;
 const HAN = '\u3131-\u318E\uAC00-\uD7A3';
@@ -412,7 +412,6 @@ function drawMorning() {
     const url = e.text.match(/https?:\/\/[^\s<>"']+/)?.[0], edit = '<button class="btn" type="button" data-ms="edit">본문 고치기</button>';
     body = `<div class="msctl"><button class="btn pri" type="button" data-ms="play">${SAY}<span>${msPlaying ? '멈춤' : '전체 듣기'}</span></button><button class="btn" type="button" data-ms="slow" aria-pressed="${msSlow}">천천히</button></div>
       <div class="mstext">${msLines(e.text).map(x => x.en ? `<button class="ml" type="button" data-line="${esc(x.en)}" lang="en">${esc(x.l)}</button>` : `<p class="mk">${esc(x.l)}</p>`).join('')}</div>
-      <div class="row" style="grid-template-columns:1fr"><button class="btn" type="button" data-ms="copy">뮤즈에게 줄 글 복사</button></div>
       <div class="row"${url ? '' : ' style="grid-template-columns:1fr"'}>${url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">EBS 열기</a>` : ''}${edit}</div>`;
   }
   $('v-morning').innerHTML = `<h1 class="vt">모닝스페셜${d !== T ? ` · ${short(d)}` : ''}</h1><div class="card">${body}</div>
@@ -564,7 +563,6 @@ document.addEventListener('click', e => {
   else if (t.dataset.ms === 'slow') { msSlow = !msSlow; t.setAttribute('aria-pressed', String(msSlow)); }
   else if (t.dataset.ms === 'save') msSave();
   else if (t.dataset.ms === 'edit') { msHalt(); msEdit = true; drawMorning(); $('msIn')?.focus(); }
-  else if (t.dataset.ms === 'copy') { const all = readLS(MSK, {}), d = msDay && all[msDay] ? msDay : T; if (all[d]) copy(`[모닝스페셜 ${d}] 오늘 대화 주제\n${all[d].text}`, '복사 완료'); }
   else if (t.dataset.msDay) { msHalt(); msDay = t.dataset.msDay === T ? null : t.dataset.msDay; msEdit = false; drawMorning(); window.scrollTo(0, 0); }
   else if (t.dataset.say) say(t.dataset.say, t.hasAttribute('data-slow'));
   else if (t.dataset.copy === 'brief') copy(makeBrief(C, T, nextFile(B, T)), '브리프 복사 완료');

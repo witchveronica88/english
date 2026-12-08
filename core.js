@@ -308,7 +308,7 @@ export function makeBrief(c, today, file) {
       L.push('', `■ 오늘 표현 (${m.date}) · 대화에서 쓰게 이끈다`);
       m.expressions.forEach(e => L.push(`- ${e.term} (${e.meaning})${e.en ? `: ${sentence(e.en)}` : ''}${e.ko ? ` / ${e.ko}` : ''}`));
     }
-    if (m.question?.en) L.push('', `■ 오늘 질문 · ${cfg.kid ? '' : '모닝스페셜이 없으면 '}대화를 이 질문으로 연다`, `${m.question.en}${m.question.ko ? ` / ${m.question.ko}` : ''}${m.question.hint ? ` (답할 때 써 보기: ${m.question.hint})` : ''}`);
+    if (m.question?.en) L.push('', `■ 오늘 질문 · ${cfg.kid ? '' : '모닝스페셜을 쉬는 날 '}대화를 이 질문으로 연다`, `${m.question.en}${m.question.ko ? ` / ${m.question.ko}` : ''}${m.question.hint ? ` (답할 때 써 보기: ${m.question.hint})` : ''}`);
     if (m.question?.answer) L.push(`예시 답 (${cfg.kid ? '아이' : '사용자'}가 막히거나 Korean 신호를 줄 때만): ${sentence(m.question.answer.en)}`);
   }
   if (cfg.monthlyQuestion) {
