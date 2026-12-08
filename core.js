@@ -302,6 +302,20 @@ export function makeBrief(c, today, file) {
   const L = [], cfg = c.cfg, last = c.sessions.at(-1), m = c.material;
   L.push(`[${cfg.briefTitle || '영어 세션 브리프'}] ${today} (${wd(today)}) 기준`);
   L.push(last ? `지난 세션 ${last.date} · ${last.minutes}분 / 지금까지 ${c.sessions.length}회 · ${c.minutes}분 / 이번 주 ${c.weekCount}${c.goal ? `/${c.goal.perWeek}` : ''}회${cfg.kid ? ` / 먼저 하자고 한 날 ${c.asked}회` : ''}` : '아직 세션 기록 없음');
+  // 오늘 모닝스페셜: 뮤즈가 아침에 올린 노트. 오늘 것이 없으면(주말·휴일) 사흘 안의 가장 최근 것. 그 방송분으로 이미 이야기했으면 쓰지 않는다.
+  let mo = cfg.kid ? null : c.morning.at(-1);
+  if (mo && (mo.date < addDays(today, -3) || c.sessions.some(s => s.date >= mo.date && s.topic.includes('모닝스페셜') && s.topic.includes(short(mo.date))))) mo = null;
+  // 통화 카드(엄마 몫): 통화마다 이 몇 줄대로 진행한다. 음성 통화에서는 긴 안내보다 맨 위의 짧은 순서를 따르기 쉽다.
+  if (!cfg.kid) {
+    const q = m?.question?.en;
+    L.push('', '■ 통화 카드 · 통화마다 이 순서 그대로 한다. 인사·잡담 없이 영어로만. 아래 항목들은 이 순서에 쓸 재료다');
+    L.push('1. 첫 마디 "15 minutes. Let\'s start." 하고 바로 2번. 운전 중이라고 하면 짧게 묻고 짧게 고치며 계속한다(멈추거나 끝내자고 하지 않는다)');
+    L.push(c.due.length ? `2. 복습 ${c.due.length}개: '오늘 복습' 순서로 하나씩, ✓ 문장을 말하게 되는 짧은 질문을 준다` : '2. 복습 없음: 바로 3번');
+    L.push(mo ? `3. 대화: "${sentence(mo.topic.en || mo.title)} Did you listen to it?" → '오늘 모닝스페셜'의 이야기할 질문을 하나씩 → 표현 1~2개를 써 보게 한다`
+      : q ? `3. 대화: '오늘 질문' "${sentence(q)}"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 예를 들면)을 하나씩` : '3. 대화: 사용자의 하루에 대한 구체적인 질문을 하나씩');
+    L.push('4. 사용자가 말할 때마다: 틀린 곳이 있으면 고친 문장을 들려주고 "Repeat after me." → 따라 하면 다음 질문 하나. 내 말은 2문장 안쪽. 칭찬만 하기, 사용자 말 되풀이하기, "How did that feel?" 같은 막연한 질문, 끝내자는 말은 하지 않는다. 사용자가 다른 이야기를 꺼내면 그 이야기로 교정하며 이어 가다가 질문 목록으로 돌아온다');
+    L.push('5. 13분쯤 오늘 고친 문장 1~2개를 다시 말하게 하고, 15분에 "Time\'s up!" 하고 기록을 저장한다');
+  }
   L.push('', `■ 오늘 복습 (이 순서로, 최대 ${cfg.reviewCap || 3}개) · ${cfg.kid ? "하나씩: '뜻'을 한국어로 읽어 주고 영어로 말하게 한다" : "하나씩: ✓ 문장을 말하게 되는 짧은 영어 상황이나 질문을 준다. '뜻'은 참고만 하고 한국어로 읽어 주지 않는다"}. 규칙을 먼저 설명하지 않는다`);
   L.push('판정은 문장을 똑같이 외웠는지가 아니라 그 규칙을 맞게 썼는지로 한다.');
   if (!c.due.length) L.push(`- 없음${c.upcoming[0] ? ` (다음 복습 ${c.upcoming[0].next}: ${c.upcoming[0].id})` : ''}`);
@@ -323,9 +337,7 @@ export function makeBrief(c, today, file) {
     L.push('', `■ 다시 써 볼 말 (${rw.date} 세션에서 다듬은 말) · 대화에서 자연스럽게 쓰게 이끈다. 쓰면 그 표현(: 앞)을 used에 적는다`);
     ks.forEach(x => { const b = [...x.better.matchAll(/\*\*(.+?)\*\*/g)].map(v => v[1].trim()); L.push(`- ${b.length ? `${b.join(', ')}: ` : ''}${sentence(x.better)}${x.ko ? ` / ${x.ko}` : ''}`); });
   }
-  // 오늘 모닝스페셜: 뮤즈가 아침에 올린 노트. 오늘 것이 없으면(주말·휴일) 사흘 안의 가장 최근 것. 그 방송분으로 이미 이야기했으면 넣지 않는다.
-  const mo = cfg.kid ? null : c.morning.at(-1);
-  if (mo && mo.date >= addDays(today, -3) && !c.sessions.some(s => s.date >= mo.date && s.topic.includes('모닝스페셜') && s.topic.includes(short(mo.date)))) {
+  if (mo) {
     L.push('', `■ 오늘 모닝스페셜 (${short(mo.date)} 방송${mo.title ? ` · ${mo.title}` : ''}) · 이 주제로 대화한다. topic은 '모닝스페셜 ${short(mo.date)}: 주제'${mo.url ? ` · 원문 ${mo.url}` : ''}`);
     if (mo.topic.en) L.push(`주제: ${mo.topic.en}${mo.topic.ko ? ` / ${mo.topic.ko}` : ''}`);
     if (mo.summary.length) L.push(`요지: ${mo.summary.map(x => sentence(x.en)).join(' ')}`);
