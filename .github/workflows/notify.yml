@@ -4,9 +4,10 @@ name: 새 기록 알림
 # 토큰(저장소 Secrets의 CLAUDE_ROUTINE_TOKEN)은 claude.ai/code/routines에서 그 작업에 API 트리거를 더할 때 받는다.
 # 토큰이 없으면 아무것도 하지 않는다(매시간 확인이 대신 정리한다).
 on:
-  push:
-    branches: [main]
-    paths: ['sessions/**', 'kid/sessions/**', 'morning/**']
+  # push 알림은 그 예약 작업에 저장소를 붙여 시험한 뒤 켠다(지금은 손으로 시험만)
+  # push:
+  #   branches: [main]
+  #   paths: ['sessions/**', 'kid/sessions/**', 'morning/**']
   workflow_dispatch:
 
 permissions: {}
@@ -24,9 +25,7 @@ jobs:
           R=$(curl -sS -w '\n%{http_code}' -X POST "https://api.anthropic.com/v1/claude_code/routines/$ROUTINE/fire" \
             -H "Authorization: Bearer $TOKEN" \
             -H "anthropic-version: 2023-06-01" \
-            -H "anthropic-beta: experimental-cc-routine-2026-04-01" \
-            -H "Content-Type: application/json" \
-            -d '{"text": "뮤즈가 저장소에 새 기록을 올렸다(GitHub 알림). 지금 정리한다."}')
+            -H "anthropic-beta: experimental-cc-routine-2026-04-01")
           code=$(printf '%s' "$R" | tail -n1); body=$(printf '%s' "$R" | sed '$d')
           echo "HTTP $code"; printf '%s\n' "$body" | grep -o '"claude_code_session_url":"[^"]*"' || printf '%s\n' "$body"
           [ "$code" = 200 ]
