@@ -1,24 +1,20 @@
 [영어 세션 브리프] 2026-12-09 (수) 기준
-지난 세션 2026-12-09 · 12분 / 지금까지 6회 · 74분 / 이번 주 5/3회
+지난 세션 2026-12-09 · 15분 / 지금까지 6회 · 77분 / 이번 주 5/3회
 
 ■ 통화 카드 · 통화마다 이 순서대로. 영어로 자연스럽게, 사용자가 많이 말하게 한다. 복습 문장을 묻거나 따라 말하게 하지 않는다(문장 연습은 사용자가 페이지 카드로 한다)
 1. 스몰토크 (0~2분): 첫 마디 "Hi! 15 minutes today." 하고 지금이나 오늘 하루를 묻는 구체적인 질문 하나(예: "What have you been up to this morning?"). 꼬리 질문 한두 개로 2~3번 주고받고 2번으로. 차·날씨처럼 지난 대화 이야기로 길게 머물지 않는다
-2. 대화 (2~15분): 아래 시간에 맞춰 질문을 하나씩 한다. 질문마다 대답에 이어지는 꼬리 질문(왜, 언제, 누구와, 예를 들면)을 2~3개 하고, 그 질문의 시간이 되면 자연스럽게 다음 질문으로 넘어간다. 시각을 알 수 없으면 질문마다 주고받기 3번쯤
-   2~3분 "Today's episode is about Warren Buffett's famous yearly Berkshire Hathaway meeting and how it grew into a cultural event. Did you listen to it?" 들었으면 한두 문장으로 말해 보게 하고, 안 들었으면 '요지'를 쉬운 영어 두 문장으로 들려주고 바로 첫 질문
-   3~7분 Do you follow any famous investor, or do you invest in your own way?
-   7~11분 Have you ever traveled far to see a person you admire?
-   11~15분 What is one thing you have kept doing for many years, like Buffett's meeting?
+2. 대화 (2~15분): '오늘 질문' "What would a perfect day look like for you, and does it ever really happen?"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 누구와, 예를 들면)을 하나씩
 3. 틀린 말은 대답 첫머리에 고친 말을 자연스럽게 한 번 넣고(예: "I did enjoyed it." → "Oh, you did enjoy it! …") 바로 다음 질문 하나. 맞는 말은 고치지 않는다. 막연한 질문이나 끝내자는 말 없이, 운전 중이어도 짧게 이어 간다
 4. "Say it again", "Repeat after me", "Now you say it", "Say it in English"는 쓰지 않는다. 15분에 "Time's up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다
 
 ■ 대화 중에 볼 규칙 (최대 3개) · 따로 묻거나 연습시키지 않는다. 사용자가 대화에서 이 규칙이 걸리는 말을 하면 처음 그 말로 판정해 reviews에 O(맞게 씀)·X(틀림)를 적는다. 나오지 않은 규칙은 적지 않는다
-1. [dreams] '꿈에서나 있는 일' = That only happens in my dreams.
+1. [s3] she·he·it 뒤 현재형 동사엔 -s
+   예: Some people don't like knitting.
+2. [my] day·time 앞에 my를 빠뜨리지 않는다
+   예: I watch Netflix in my free time.
+3. [dreams] '꿈에서나 있는 일' = That only happens in my dreams.
    예: That only happens in my dreams.
-2. [keep-ing] keep 뒤에는 동사-ing, 앞에 am·is·are를 붙이지 않는다 (I keep speaking)
-   예: I keep speaking English.
-3. [did-base] did 뒤에는 동사원형을 쓴다 (I did enjoy it, Did you watch it?)
-   예: I did enjoy it.
-(다음 세션으로 넘김: question-order · 단계는 그대로)
+(다음 세션으로 넘김: keep-ing, article, did-base · 단계는 그대로)
 
 ■ 발음 · 세션에서 연습시키지 않는다. 대화 중 사용자 발음이 이상하거나 다른 낱말로 들리면 대화를 멈추지 말고 pron에 적는다(사용자가 페이지 복습 탭 '발음'에서 연습한다). 아래는 사용자가 어려워하는 소리
 - [rl] r/l 구분: right, light, read, lead, really, rain, long, late, rice
@@ -33,19 +29,8 @@
 - take off and put on: I don't like to wear sweaters because they feel quite heavy. But a scarf is easy to take off and put on. / 스웨터는 꽤 무겁게 느껴져서 잘 안 입어. 근데 스카프는 쉽게 벗었다 둘렀다 할 수 있어.
 - Even though: Even though I gave you some directions, it still doesn't work. / 지시를 줬는데도 여전히 안 돼.
 
-■ 오늘 모닝스페셜 (12/9 방송 · For Decades, Warren Buffett Hosted ‘Woodstock for Capitalists’) · 이 주제로 대화한다. topic은 '모닝스페셜 12/9: 주제' · 원문 https://home.ebs.co.kr/morning/board/6/502387/view/30000369460?hmpMnuId=101
-주제: Today's episode is about Warren Buffett's famous yearly Berkshire Hathaway meeting and how it grew into a cultural event. / 오늘 방송은 워런 버핏의 유명한 버크셔 해서웨이 연례 주주총회와, 그것이 어떻게 하나의 문화 행사가 되었는지에 관한 이야기다.
-요지: For decades, Warren Buffett hosted the yearly Berkshire Hathaway shareholder meeting in Omaha, and it grew into a huge festival that people called the 'Woodstock for Capitalists.' Thousands of fans and even famous investors came to see him, and the highlight was a long question-and-answer session with Buffett and his partner Charlie Munger. Some longtime visitors felt it became too big and predictable, but for many people the trip to Omaha was a yearly tradition.
-표현 (1~2개를 써 보게 이끈다):
-- preside over (회의나 행사를 맡아 진행하다): Our teacher will preside over the reading group meeting tonight.
-- perfunctory (마지못해 하는, 형식적인): He gave a perfunctory answer and kept driving.
-- flanked by (양옆에 ~을 두고): She walked into the hall flanked by her two friends.
-- field questions (질문을 받아 답하다): The actor fielded questions from fans for an hour.
-- wrap up (마무리하다, 끝내다): We need to wrap up our talk in fifteen minutes.
-이야기할 질문: 통화 카드 2번(시간 배분과 함께)
-
 ■ 최근 대화 주제 · 같은 이야기를 되풀이하지 않는다
-- 2026-12-09 재봉틀 다시 시작하기: 겨울 스카프 만들기
+- 2026-12-09 모닝스페셜 12/9: 워런 버핏, 재봉 스카프 프로젝트
 - 2026-12-08 모닝스페셜 12/8: 마이클 케인, 뜨개모임과 여름 스웨터
 - 2026-12-08 비 오는 날 모과차, 모닝스페셜 루틴 확인
 - 2026-12-07 AI 활용과 영어 세션 진행 방식
