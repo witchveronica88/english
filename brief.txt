@@ -1,5 +1,5 @@
 [영어 세션 브리프] 2026-12-09 (수) 기준
-지난 세션 2026-12-08 · 15분 / 지금까지 5회 · 62분 / 이번 주 4/3회
+지난 세션 2026-12-09 · 12분 / 지금까지 6회 · 74분 / 이번 주 5/3회
 
 ■ 통화 카드 · 통화마다 이 순서대로. 영어로 자연스럽게, 사용자가 많이 말하게 한다. 복습 문장을 묻거나 따라 말하게 하지 않는다(문장 연습은 사용자가 페이지 카드로 한다)
 1. 스몰토크 (0~2분): 첫 마디 "Hi! 15 minutes today." 하고 지금이나 오늘 하루를 묻는 구체적인 질문 하나(예: "What have you been up to this morning?"). 꼬리 질문 한두 개로 2~3번 주고받고 2번으로. 차·날씨처럼 지난 대화 이야기로 길게 머물지 않는다
@@ -12,13 +12,13 @@
 4. "Say it again", "Repeat after me", "Now you say it", "Say it in English"는 쓰지 않는다. 15분에 "Time's up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다
 
 ■ 대화 중에 볼 규칙 (최대 3개) · 따로 묻거나 연습시키지 않는다. 사용자가 대화에서 이 규칙이 걸리는 말을 하면 처음 그 말로 판정해 reviews에 O(맞게 씀)·X(틀림)를 적는다. 나오지 않은 규칙은 적지 않는다
-1. [s3] she·he·it 뒤 현재형 동사엔 -s
-   예: Some people don't like knitting.
-2. [my] day·time 앞에 my를 빠뜨리지 않는다
-   예: I watch Netflix in my free time.
-3. [dreams] '꿈에서나 있는 일' = That only happens in my dreams.
+1. [dreams] '꿈에서나 있는 일' = That only happens in my dreams.
    예: That only happens in my dreams.
-(다음 세션으로 넘김: keep-ing, word, article, past-tense, did-base, question-order · 단계는 그대로)
+2. [keep-ing] keep 뒤에는 동사-ing, 앞에 am·is·are를 붙이지 않는다 (I keep speaking)
+   예: I keep speaking English.
+3. [did-base] did 뒤에는 동사원형을 쓴다 (I did enjoy it, Did you watch it?)
+   예: I did enjoy it.
+(다음 세션으로 넘김: question-order · 단계는 그대로)
 
 ■ 발음 · 세션에서 연습시키지 않는다. 대화 중 사용자 발음이 이상하거나 다른 낱말로 들리면 대화를 멈추지 말고 pron에 적는다(사용자가 페이지 복습 탭 '발음'에서 연습한다). 아래는 사용자가 어려워하는 소리
 - [rl] r/l 구분: right, light, read, lead, really, rain, long, late, rice
@@ -26,16 +26,12 @@
 - [teen] fifteen·fifty 구분: fifteen, fifty, thirteen, thirty, fourteen, forty
 - [daughter] daughter 발음: daughter
 
-■ 다시 써 볼 말 (2026-12-08 세션에서 다듬은 말) · 대화에서 자연스럽게 쓰게 이끈다. 쓰면 그 표현(: 앞)을 used에 적는다
-- in this session: But I said it clearly. You need to speak English in this session. / 근데 분명히 말했잖아. 이 세션에서는 영어로 말해야 해.
-- drank: Today I drank a cup of hot tea. / 오늘 따뜻한 차 한 잔을 마셨어.
-- quince tea, Quince: Actually, I made the quince tea myself. Quince is a yellow fruit with a really nice smell. / 사실 모과차는 내가 직접 만들었어. 모과는 향이 아주 좋은 노란 과일이야.
-- How did I feel, What do you mean?: How did I feel when I said it out loud? What do you mean? / 소리 내어 말했을 때 기분이 어땠냐고? 무슨 뜻이야?
-- went, I've been in: I went to my knitting club. I've been in that club for about seven years. / 뜨개모임에 다녀왔어. 그 모임에 7년쯤 다녔어.
-- don't, outgoing: Some people don't like knitting, but I love it, even though I'm a very outgoing person. / 뜨개질을 안 좋아하는 사람도 있지만, 나는 정말 좋아. 아주 활발한 성격인데도.
-- share my experience, how to put it: I feel like I should share my experience more. I don't know how to put it. / 내 경험을 더 나눠야 할 것 같아. 뭐라고 말해야 할지 모르겠네.
-- decided, fell behind: We decided to finish the project all together, but I fell behind. / 다 같이 끝내기로 했는데, 나만 뒤처졌어.
-- in his 60s, in great shape: Brad Pitt is in his 60s now, but he's still in great shape. / 브래드 피트는 이제 60대인데, 여전히 몸이 멋져.
+■ 다시 써 볼 말 (2026-12-09 세션에서 다듬은 말) · 대화에서 자연스럽게 쓰게 이끈다. 쓰면 그 표현(: 앞)을 used에 적는다
+- to school, what I did: This morning I drove my daughter to school and went to my office. After that, I don't know what I did. / 오늘 아침에 딸을 학교에 데려다주고 사무실에 갔어. 그다음엔 뭘 했는지 모르겠어.
+- haven't used, or so: I haven't used my sewing machine for a while. I think it's been a year or so. / 한동안 재봉틀을 안 썼어. 1년쯤 된 것 같아.
+- use it up, workshop: I have plenty of fabric, so I have to use it up before I close my workshop. / 천이 많아서 공방을 닫기 전에 다 써야 해.
+- take off and put on: I don't like to wear sweaters because they feel quite heavy. But a scarf is easy to take off and put on. / 스웨터는 꽤 무겁게 느껴져서 잘 안 입어. 근데 스카프는 쉽게 벗었다 둘렀다 할 수 있어.
+- Even though: Even though I gave you some directions, it still doesn't work. / 지시를 줬는데도 여전히 안 돼.
 
 ■ 오늘 모닝스페셜 (12/9 방송 · For Decades, Warren Buffett Hosted ‘Woodstock for Capitalists’) · 이 주제로 대화한다. topic은 '모닝스페셜 12/9: 주제' · 원문 https://home.ebs.co.kr/morning/board/6/502387/view/30000369460?hmpMnuId=101
 주제: Today's episode is about Warren Buffett's famous yearly Berkshire Hathaway meeting and how it grew into a cultural event. / 오늘 방송은 워런 버핏의 유명한 버크셔 해서웨이 연례 주주총회와, 그것이 어떻게 하나의 문화 행사가 되었는지에 관한 이야기다.
@@ -49,11 +45,11 @@
 이야기할 질문: 통화 카드 2번(시간 배분과 함께)
 
 ■ 최근 대화 주제 · 같은 이야기를 되풀이하지 않는다
+- 2026-12-09 재봉틀 다시 시작하기: 겨울 스카프 만들기
 - 2026-12-08 모닝스페셜 12/8: 마이클 케인, 뜨개모임과 여름 스웨터
 - 2026-12-08 비 오는 날 모과차, 모닝스페셜 루틴 확인
 - 2026-12-07 AI 활용과 영어 세션 진행 방식
 - 2026-12-07 월요일 일과와 다이어리 정리
-- 2026-12-04 오늘 하루 · 운전하며 딸 픽업, 넷플릭스 드라마
 
 ■ 오늘 질문 · 모닝스페셜을 쉬는 날 대화를 이 질문으로 연다
 What would a perfect day look like for you, and does it ever really happen? / 너한테 완벽한 하루는 어떤 모습이야? 그런 날이 실제로 있기는 해? (답할 때 써 보기: day 앞 my, she 뒤 동사 -s, '꿈에서나 있는 일')
@@ -63,8 +59,8 @@ What would a perfect day look like for you, and does it ever really happen? / �
 이번 세션 끝에 1분 답을 받아 check에 적는다: "Tell me about your typical weekday."
 
 ■ 세션 끝에 할 일
-MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: sessions/2026-12-09.json
-알려진 패턴 id: ing, gonna, s3, my, dreams, keep-ing, article, word, past-tense, did-base, question-order
+MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: sessions/2026-12-09-2.json
+알려진 패턴 id: ing, gonna, s3, my, dreams, keep-ing, article, word, past-tense, did-base, question-order, embedded-q, perfect
 새 실수는 짧은 영어 id(소문자)와 rule(한국어 한 줄)을 함께 적는다.
 사용자가 영어로 한 말은 said에 빠짐없이 말한 순서대로 들은 그대로 적는다(따라 말한 문장, Yes·Okay 같은 한두 단어 대답은 뺀다. 주소와 아이 학교·학원 이름만 "her school"처럼 바꾼다). Claude가 다음 날 아침 더 나은 영어로 다듬어 페이지에 올린다.
 발음이 이상하거나 다른 낱말로 들린 곳은 pron에 { "word": 낱말, "heard": 들린 소리, "t": 그 말, "id": 위 발음 칸 id(있으면) }로 적는다. 확실하지 않으면 heard에 "불확실".
