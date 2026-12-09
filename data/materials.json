@@ -34,5 +34,17 @@
         "ko": "내 완벽한 하루엔 딸은 늦잠을 자고 나는 혼자 바다로 드라이브를 가. 근데 그건 꿈에서나 있는 일이야!"
       }
     }
+  },
+  {
+    "date": "2026-12-10",
+    "question": {
+      "en": "Where are you thinking about going this winter, and what does your daughter say about it?",
+      "ko": "이번 겨울에 어디 가 볼까 생각 중이야? 딸은 그 얘기에 뭐라고 해?",
+      "hint": "about 뒤 동사-ing, she 뒤 동사 -s, '꿈에서나 있는 일'",
+      "answer": {
+        "en": "I'm thinking about **going** to Hokkaido with my daughter this winter. She **says** that only happens **in my dreams**!",
+        "ko": "이번 겨울엔 딸이랑 홋카이도에 갈까 생각 중이야. 딸은 그건 꿈에서나 있는 일이래!"
+      }
+    }
   }
 ]
