@@ -295,6 +295,9 @@ export function checkMorning(raw, file) {
   };
   if (!m.topic.en && !m.summary.length) err.push('topic이나 summary가 없어요');
   if (!m.expressions.length) warn.push('expressions가 없어요');
+  // 요지는 뮤즈 말로 3~4문장. 길면 원문을 문단마다 옮긴 것에 가까워진다(공개 저장소, 저작권). 자세한 설명은 채팅에서만.
+  const sum = m.summary.map(x => x.en).join(' '), sn = sum.split(/(?<=[.?!]['"’”)]?)\s+/).filter(Boolean).length;
+  if (sn > 4 || sum.length > 900) warn.push(`summary(요지)가 ${sn}문장 ${sum.length}자로 길어요(뮤즈 말로 3~4문장, 900자 안쪽으로 줄이기)`);
   [m.topic, ...m.summary, ...m.expressions, ...m.questions].forEach(x => { if (x.en && !x.ko) warn.push(`ko(뜻)가 없는 문장: ${x.en.slice(0, 40)}`); });
   return { err, warn, m: err.length ? null : m };
 }
@@ -327,9 +330,9 @@ export function makeCall(c, today, file) {
   const L = [`[오늘 통화 카드] ${today} (${wd(today)}) · 이번 통화는 이 카드대로 해. brief.txt보다 이 카드가 먼저야.`];
   L.push('1. "Hi! 15 minutes today." 하고 오늘 하루를 묻는 질문 하나. 두 번 주고받으면 바로 2번으로.');
   if (Q.length > 1) {
-    L.push('2. 아래 질문을 차례로 하나씩 해. 질문마다 내 대답에 이어 꼬리 질문을 두 개 하고(세 번 주고받기) 다음 질문으로 넘어가. 내가 다른 이야기를 해도 세 번 주고받으면 다음 질문으로 가.');
+    L.push('2. 아래 질문을 차례로 하나씩 해. 질문마다 내 대답에 이어 꼬리 질문을 두 개 하고(세 번 주고받기) 다음 질문으로 넘어가. 내가 다른 이야기를 해도 세 번 주고받으면 다음 질문으로 가. 내가 "Next question"이라고 하면 바로 다음 질문.');
     Q.forEach((x, i) => L.push(`   Q${i + 1}. ${x}`));
-    const gist = mo.summary.map(x => sentence(x.en)).join(' ').split(/(?<=[.?!])\s+/).slice(0, 2).join(' '); // 요지는 두 문장까지
+    const gist = mo.summary.map(x => sentence(x.en)).join(' ').split(/(?<=[.?!]['"’”)]?)\s+/).slice(0, 2).join(' '); // 요지는 두 문장까지
     if (gist) L.push(`   (Q1에 안 들었다고 하면 이 요지를 들려주고 Q2로: ${gist})`);
   } else if (Q.length) L.push(`2. 이 질문으로 대화해: ${Q[0]} 내 대답에 이어 꼬리 질문(왜, 언제, 누구와, 예를 들면)을 하나씩 해.`);
   else L.push('2. 내 하루에 대한 구체적인 질문을 하나씩 해. 한 이야기로 세 번 주고받으면 다른 질문으로 넘어가.');
