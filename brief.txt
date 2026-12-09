@@ -4,10 +4,10 @@
 ■ 통화 카드 · 통화마다 이 순서대로. 영어로 자연스럽게, 사용자가 많이 말하게 한다. 복습 문장을 묻거나 따라 말하게 하지 않는다(문장 연습은 사용자가 페이지 카드로 한다)
 1. 스몰토크 (0~2분): 첫 마디 "Hi! 15 minutes today." 하고 지금이나 오늘 하루를 묻는 구체적인 질문 하나(예: "What have you been up to this morning?"). 꼬리 질문 한두 개로 2~3번 주고받고 2번으로. 차·날씨처럼 지난 대화 이야기로 길게 머물지 않는다
 2. 대화 (2~15분): 아래 시간에 맞춰 질문을 하나씩 한다. 질문마다 대답에 이어지는 꼬리 질문(왜, 언제, 누구와, 예를 들면)을 2~3개 하고, 그 질문의 시간이 되면 자연스럽게 다음 질문으로 넘어간다. 시각을 알 수 없으면 질문마다 주고받기 3번쯤
-   2~3분 "Today's episode is about Warren Buffett's famous yearly Berkshire Hathaway meeting and how it grew into a cultural event. Did you listen to it?" 들었으면 한두 문장으로 말해 보게 하고, 안 들었으면 '요지'를 쉬운 영어 두 문장으로 들려주고 바로 첫 질문
-   3~7분 Do you follow any famous investor, or do you invest in your own way?
-   7~11분 Have you ever traveled far to see a person you admire?
-   11~15분 What is one thing you have kept doing for many years, like Buffett's meeting?
+   2~3분 "Today's episode is about hotels offering bunk beds as a cheaper choice. Did you listen to it?" 들었으면 한두 문장으로 말해 보게 하고, 안 들었으면 '요지'를 쉬운 영어 두 문장으로 들려주고 바로 첫 질문
+   3~7분 Do you think bunk beds are a good idea for adults?
+   7~11분 Would you share one hotel room with your friends on a trip?
+   11~15분 When did you last jump on a good deal?
 3. 틀린 말은 대답 첫머리에 고친 말을 자연스럽게 한 번 넣고(예: "I did enjoyed it." → "Oh, you did enjoy it! …") 바로 다음 질문 하나. 맞는 말은 고치지 않는다. 막연한 질문이나 끝내자는 말 없이, 운전 중이어도 짧게 이어 간다
 4. "Say it again", "Repeat after me", "Now you say it", "Say it in English"는 쓰지 않는다. 15분에 "Time's up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다
 
@@ -33,15 +33,14 @@
 - take off and put on: I don't like to wear sweaters because they feel quite heavy. But a scarf is easy to take off and put on. / 스웨터는 꽤 무겁게 느껴져서 잘 안 입어. 근데 스카프는 쉽게 벗었다 둘렀다 할 수 있어.
 - Even though: Even though I gave you some directions, it still doesn't work. / 지시를 줬는데도 여전히 안 돼.
 
-■ 오늘 모닝스페셜 (12/9 방송 · For Decades, Warren Buffett Hosted ‘Woodstock for Capitalists’) · 이 주제로 대화한다. topic은 '모닝스페셜 12/9: 주제' · 원문 https://home.ebs.co.kr/morning/board/6/502387/view/30000369460?hmpMnuId=101
-주제: Today's episode is about Warren Buffett's famous yearly Berkshire Hathaway meeting and how it grew into a cultural event. / 오늘 방송은 워런 버핏의 유명한 버크셔 해서웨이 연례 주주총회와, 그것이 어떻게 하나의 문화 행사가 되었는지에 관한 이야기다.
-요지: For decades, Warren Buffett hosted the yearly Berkshire Hathaway shareholder meeting in Omaha, and it grew into a huge festival that people called the 'Woodstock for Capitalists.' Thousands of fans and even famous investors came to see him, and the highlight was a long question-and-answer session with Buffett and his partner Charlie Munger. Some longtime visitors felt it became too big and predictable, but for many people the trip to Omaha was a yearly tradition.
+■ 오늘 모닝스페셜 (12/10 방송 · Who Gets the Top Bunk? More Hotels Are Offering Guests a Cheaper Sleeping Choice.) · 이 주제로 대화한다. topic은 '모닝스페셜 12/10: 주제' · 원문 https://home.ebs.co.kr/morning/board/6/502387/view/30000369561?hmpMnuId=101
+주제: Today's episode is about hotels offering bunk beds as a cheaper choice.
+요지: Today's story was about bunk beds in hotels and on cruise ships. Hotels started to offer rooms with bunk beds for groups of friends. A family paid $400 for a room for four in Napa Valley. Sharing one room saves money and keeps the group together.
 표현 (1~2개를 써 보게 이끈다):
-- preside over (회의나 행사를 맡아 진행하다): Our teacher will preside over the reading group meeting tonight.
-- perfunctory (마지못해 하는, 형식적인): He gave a perfunctory answer and kept driving.
-- flanked by (양옆에 ~을 두고): She walked into the hall flanked by her two friends.
-- field questions (질문을 받아 답하다): The actor fielded questions from fans for an hour.
-- wrap up (마무리하다, 끝내다): We need to wrap up our talk in fifteen minutes.
+- jump on it: I saw a cheap room and jumped on it right away.
+- split up: We do not have to split up at the hotel.
+- kill time: We killed time at the pool while we waited.
+- top bunk: My daughter always wants the top bunk.
 이야기할 질문: 통화 카드 2번(시간 배분과 함께)
 
 ■ 최근 대화 주제 · 같은 이야기를 되풀이하지 않는다
