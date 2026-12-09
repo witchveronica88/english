@@ -1,141 +1,146 @@
 {
   "date": "2026-12-09",
-  "minutes": 12,
+  "minutes": 15,
   "mode": "home",
-  "topic": "재봉틀 다시 시작하기: 겨울 스카프 만들기",
+  "topic": "모닝스페셜 12/9: 워런 버핏, 재봉 스카프 프로젝트",
   "reviews": {
-    "s3": "X",
-    "my": "O"
+    "gonna": "O"
   },
   "mistakes": [
     {
-      "pattern": "article",
-      "wrong": "This morning I drove my daughter to the school.",
-      "right": "This morning I drove my daughter to school.",
-      "ko": "오늘 아침에 딸을 학교에 데려다줬어."
+      "pattern": "word",
+      "wrong": "I drove my daughter to the school.",
+      "right": "I drove my daughter to school.",
+      "ko": "딸을 학교에 데려다줬어."
     },
     {
-      "pattern": "embedded-q",
-      "rule": "I don't know 같은 말 뒤 의문사절은 의문사 + 주어 + 동사 순서 (what I did)",
+      "pattern": "question-order",
+      "rule": "의문문은 조동사를 주어 앞에 둔다",
       "cat": "grammar",
-      "wrong": "And then I don't know what did I do.",
-      "right": "And then I don't know what I did.",
-      "ko": "그러고 나서 뭘 했는지 모르겠어."
+      "wrong": "I don't know what did I do.",
+      "right": "I don't know what I did.",
+      "ko": "내가 뭘 했는지 모르겠어."
     },
     {
       "pattern": "word",
-      "wrong": "I wrote some diary and organized some stuff.",
-      "right": "I wrote in my diary and organized some stuff.",
-      "ko": "일기를 쓰고 물건을 좀 정리했어."
-    },
-    {
-      "pattern": "perfect",
-      "rule": "지금까지 이어진 기간(for a while, for a year)은 have + 과거분사 (I haven't used it)",
-      "cat": "grammar",
-      "wrong": "I didn't use sewing machine for a while.",
-      "right": "I haven't used the sewing machine for a while.",
-      "ko": "한동안 재봉틀을 안 썼어."
+      "wrong": "I think the making scarf is quite easy and useful.",
+      "right": "I think making a scarf is quite easy and useful.",
+      "ko": "스카프 만들기는 꽤 쉽고 쓸모 있다고 생각해."
     },
     {
       "pattern": "word",
-      "wrong": "I think it's been a year or some.",
-      "right": "I think it's been a year or so.",
-      "ko": "1년쯤 된 것 같아."
-    },
-    {
-      "pattern": "article",
-      "wrong": "So I am looking for some easy project that I can start with.",
-      "right": "So I am looking for an easy project that I can start with.",
-      "ko": "그래서 시작하기 쉬운 프로젝트를 찾고 있어."
-    },
-    {
-      "pattern": "article",
-      "wrong": "Right now it's winter, so I think the making scarf is quite easy and useful.",
-      "right": "Right now it's winter, so I think making a scarf is quite easy and useful.",
-      "ko": "지금은 겨울이라 스카프 만들기가 꽤 쉽고 쓸모 있을 것 같아."
+      "wrong": "I have plenty of fabrics, so I have to use it.",
+      "right": "I have plenty of fabric, so I have to use it.",
+      "ko": "원단이 많아서 써야 해."
     },
     {
       "pattern": "word",
-      "wrong": "Anyway, I went on my space.",
-      "right": "Anyway, I went to my space.",
-      "ko": "아무튼 내 작업실에 갔어."
-    },
-    {
-      "pattern": "word",
-      "wrong": "I mean I can use scarf every every seasons.",
-      "right": "I mean I can use scarves in every season.",
-      "ko": "스카프는 사계절 내내 쓸 수 있어."
+      "wrong": "I can use scarf every every seasons.",
+      "right": "I can use a scarf in every season.",
+      "ko": "스카프는 모든 계절에 쓸 수 있어."
     },
     {
       "pattern": "past-tense",
-      "wrong": "I mean yesterday I talk about the knitting.",
-      "right": "I mean yesterday I talked about knitting.",
-      "ko": "어제 뜨개질 이야기를 했잖아."
+      "rule": "어제 이야기는 과거형 talked를 쓴다",
+      "cat": "grammar",
+      "wrong": "Yesterday I talk about the knitting.",
+      "right": "Yesterday I talked about knitting.",
+      "ko": "어제 뜨개질 이야기를 했어."
     },
     {
       "pattern": "word",
-      "wrong": "But scarf is easy to just take off and take on.",
-      "right": "But a scarf is easy to just take off and put on.",
-      "ko": "근데 스카프는 쉽게 벗었다 둘렀다 할 수 있어."
+      "wrong": "Scarf is easy to just take off and take on.",
+      "right": "A scarf is easy to take off and put on.",
+      "ko": "스카프는 벗고 쓰기 쉬워."
     },
     {
-      "pattern": "article",
-      "wrong": "Oh, this time I just want to use some sewing machine.",
-      "right": "Oh, this time I just want to use my sewing machine.",
-      "ko": "이번엔 그냥 재봉틀을 쓰고 싶어."
-    },
-    {
-      "pattern": "s3",
-      "wrong": "But sometimes the colorful fabric is more give me more energy.",
-      "right": "But sometimes colorful fabric gives me more energy.",
-      "ko": "근데 가끔은 알록달록한 천이 기운을 더 줘."
+      "pattern": "word",
+      "wrong": "Sometimes the colorful fabric is more give me more energy.",
+      "right": "Sometimes colorful fabric gives me more energy.",
+      "ko": "때로는 화려한 원단이 내게 더 에너지를 줘."
     },
     {
       "pattern": "word",
       "wrong": "I want someone to give someone some good impression that I care myself.",
-      "right": "I want to give someone a good impression that I take care of myself.",
-      "ko": "나를 잘 가꾼다는 좋은 인상을 주고 싶어."
+      "right": "I want to give people a good impression that I take care of myself.",
+      "ko": "내가 나를 잘 챙긴다는 좋은 인상을 주고 싶어."
     },
     {
       "pattern": "word",
-      "wrong": "I can use it in formal moment or I can wear in my daily life.",
-      "right": "I can wear it on formal occasions or in my daily life.",
-      "ko": "격식 있는 자리에도, 평소에도 할 수 있어."
-    },
-    {
-      "pattern": "article",
-      "wrong": "For today it's about the Warren Buffett.",
-      "right": "For today it's about Warren Buffett.",
-      "ko": "오늘은 워런 버핏 이야기야."
-    },
-    {
-      "pattern": "word",
-      "wrong": "I mean even though I gave you some directions, but still it doesn't work.",
-      "right": "I mean even though I gave you some directions, it still doesn't work.",
-      "ko": "지시를 줬는데도 여전히 안 돼."
+      "wrong": "I can use it in formal moment.",
+      "right": "I can use it in formal moments.",
+      "ko": "격식 있는 자리에서도 쓸 수 있어."
     }
   ],
-  "used": ["went"],
+  "used": [],
   "said": [
-    { "q": "Start", "t": "Let's speak in English." },
-    { "q": "How has your morning been so far?", "t": "Let's start." },
-    { "q": "What have you been up to this morning?", "t": "Oh, this morning I drove my car, I drove my daughter to the school. And I went, I went to my office. And then I don't know what did I do. I wrote some diary and organized some stuff. And I was looking for some project. I mean the sewing project. I didn't use sewing machine for a while. I think it's been a year or some. So I think I'm gonna be rusty if I don't use it anymore. So I am looking for some easy project that I can start with." },
-    { "q": "What easy sewing idea feels most inviting right now?", "t": "Right now it's winter, so I think the making scarf is quite easy and useful. I have plenty of fabrics, so I have to use it before I close my office. I mean, I don't know how to say gongbang in English. Atelier maybe. But atelier is too heavy word for just for just a space. Anyway, I went on my space I have plenty of fabrics, so I have to use it. So I am looking for some project easy but use a lot of fabric so that I can just use every my so I can use my materials." },
-    { "q": "One long scarf from one fabric, or piece several together?", "t": "Well, I think I can make just one long scarf from lots of fabrics. I mean, I don't have to combine the small things because I have plenty of fabrics." },
-    { "q": "Which fabric are you thinking of using first?", "t": "I guess the thick fabric would be better because this is winter. But still I'm gonna use the thin for the summer and fall or even for the spring. I mean I can use scarf every every seasons." },
-    { "q": "Do you have a thick fabric in mind for this first one?", "t": "Yes. I mean yesterday I talk about the knitting. I usually made scarf with knitting. Because I I don't like to wear sweater because I feel like it's quite heavy. But scarf is easy to just take off and take on. And then it's very good for fashion. I mean, even though I like my favorite I like to wear just basic items, but still with scarf, I can do more for fashion." },
-    { "q": "A knit like your others, or sewing this time?", "t": "Oh, this time I just want to do some use some sewing machine." },
-    { "q": "What color are you leaning toward?", "t": "What color? Most of the time just toned down colors will be just fine because I can use it anywhere. But sometimes the colorful fabric is more give me more energy." },
-    { "q": "Which mood do you want this scarf to bring you?", "t": "With mood. I don't know. When I need to be more formal or I need to be more fashionable or I want someone to give give someone some good impression that I care myself." },
-    { "q": "Formal moments, or everyday confidence?", "t": "These days it doesn't matter. I can use it in formal moment or I can do I can wear in my daily life." },
-    { "q": "Ready to start with that thick fabric soon?", "t": "I think I'm gonna be more, yeah, I'm gonna be ready soon." },
-    { "q": "I'll let you sit with that idea for a bit.", "t": "We didn't do anything." },
-    { "q": "Does that feel like enough for today?", "t": "Oh, you read brief today. Do you need to do something?" },
-    { "q": "Today's brief is about Michael Caine. Want to hear about it?", "t": "No, no, no, no. For today it's about the Warren Buffett." },
-    { "q": "Would you like to hear one idea from it before we finish?", "t": "You have a problem. You cannot speak very well. I mean I even though I gave you some directions, but still it doesn't work. I don't know why." }
+    {
+      "q": "Morning greeting",
+      "t": "Let's speak in English."
+    },
+    {
+      "q": "Start card",
+      "t": "Uh let's start."
+    },
+    {
+      "q": "What have you been up to this morning?",
+      "t": "Oh This morning I drove my car I drove my daughter to the school. And I went I went to my office. And then I don't know what did I do. I wrote some diary and organized some stuff. And I was looking for some project. I mean the sewing project. I didn't use sewing machine for a while. I think it's been a year or some. So I think I'm gonna be rusty if I don't use it anymore. So I am looking for some easy project that I can start with."
+    },
+    {
+      "q": "What easy sewing idea?",
+      "t": "Right now it's winter, so I think the making scarf is quite easy and useful. I have plenty of fabrics, so I have to use it before I close my office. I mean, I don't know how to say gongbang in English. Atelier maybe. But atelier is too heavy word for just for just a space. Anyway, I went on my space I have plenty of fabrics, so I have to use it. So I am looking for some project easy but use a lot of fabric so that I can just use every my so I can use my materials."
+    },
+    {
+      "q": "One long scarf or pieces?",
+      "t": "Well, I think I can make just one long scarf from lots of fabrics. I mean, I don't have to combine the small things because I have plenty of fabrics."
+    },
+    {
+      "q": "Which fabric first?",
+      "t": "I guess the thick fabric would be better because this is winter. But still I'm gonna use the thin for the summer and fall or even for the spring. I mean I can use scarf every every seasons."
+    },
+    {
+      "q": "Thick fabric in mind?",
+      "t": "Yes. I mean yesterday I talk about the knitting. I usually made scarf with knitting. Because I I don't like to wear sweater because I feel like it's quite heavy. But scarf is easy to just take off and take on. And then it's very good for fashion. I mean, even though I like my favorite I like to wear just basic items, but still with scarf, I can do more for fashion."
+    },
+    {
+      "q": "Knit or sewing?",
+      "t": "Oh, this time I just want to do some use some sewing machine."
+    },
+    {
+      "q": "What color?",
+      "t": "What color? Most of the time just toned down colors will be just fine because I can use it anywhere. But sometimes the colorful fabric is more give me more energy."
+    },
+    {
+      "q": "Which mood?",
+      "t": "With mood. I don't know. When I need to be more formal or I need to be more fashionable or I want someone to give give someone some good impression that I care myself."
+    },
+    {
+      "q": "Formal or everyday?",
+      "t": "These days it doesn't matter. I can use it in formal moment or I can do I can wear in my daily life."
+    },
+    {
+      "q": "Ready to start soon?",
+      "t": "I think I'm gonna be more yeah I'm gonna be ready soon."
+    },
+    {
+      "q": "Sit with idea",
+      "t": "We didn't do anything."
+    },
+    {
+      "q": "Enough for today?",
+      "t": "Oh you read brief today. Do you need to do something?"
+    },
+    {
+      "q": "Michael Caine brief",
+      "t": "No, no, no, no. For today it's about the Warren Buffett."
+    },
+    {
+      "q": "Warren Buffett idea",
+      "t": "Okay. You have a problem. You cannot speak very well. I mean I even though I gave you some directions, but still it doesn't work. I don't know why."
+    }
   ],
   "pron": [],
   "check": null,
-  "summary": "재봉틀을 1년 만에 다시 쓰려고 겨울 스카프를 만들 계획을 이야기했다. 뮤즈가 어제 브리프(마이클 케인)를 읽어 모닝스페셜(워런 버핏)과 통화 카드 질문으로 넘어가지 못했고 저장도 하지 않았다. 사용자가 통화 내용을 붙여 줘서 Claude가 기록으로 남겼다.",
-  "next": "통화 카드 질문을 순서대로 하나씩 하기"
+  "summary": "딸을 학교에 데려다주고 공방에서 일 년 만에 재봉틀을 쓰려고 쉬운 스카프 프로젝트를 찾는 이야기. 원단을 공방 정리 전에 써야 하고, 스웨터보다 벗고 쓰기 쉬운 스카프를 기본 옷차림의 포인트로 좋아한다고 했다. 오늘 브리프가 워런 버핏인데 마이클 케인으로 잘못 말해 지적받았다.",
+  "next": "통화 카드 순서대로 스몰토크 2번, 질문마다 3번 주고받고 다음 질문으로 넘어가기"
 }
