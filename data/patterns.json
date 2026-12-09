@@ -76,5 +76,19 @@
       {"en": "How **did I** feel when I said it?", "ko": "그 말 했을 때 내 기분이 어땠냐고?"},
       {"en": "What time **does the** club start?", "ko": "모임은 몇 시에 시작해?"}
     ]
+  },
+  {
+    "id": "embedded-q", "name": "문장 속 의문사 어순", "rule": "I don't know·I wonder 같은 말 뒤의 의문사절은 의문사 + 주어 + 동사 순서로 쓴다 (what I did)", "cat": "grammar", "tip": "I don't know what I did. I wonder where she went.",
+    "drills": [
+      {"en": "I don't know **what I did** this morning.", "ko": "오늘 아침에 뭘 했는지 모르겠어."},
+      {"en": "I can't remember **where I put** my fabric.", "ko": "천을 어디에 뒀는지 기억이 안 나."}
+    ]
+  },
+  {
+    "id": "perfect", "name": "지금까지 이어진 기간", "rule": "지금까지 이어진 기간(for a while, for a year)은 have + 과거분사로 쓴다 (I haven't used it for a year)", "cat": "grammar", "tip": "I haven't used it for a while. I've been in the club for seven years.",
+    "drills": [
+      {"en": "I **haven't used** my sewing machine for a year.", "ko": "1년 동안 재봉틀을 안 썼어."},
+      {"en": "**I've been** in the knitting club for seven years.", "ko": "뜨개모임에 7년째 다니고 있어."}
+    ]
   }
 ]

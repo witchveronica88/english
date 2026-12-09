@@ -372,5 +372,95 @@
         "key": true
       }
     ]
+  },
+  {
+    "date": "2026-12-09",
+    "files": [
+      "sessions/2026-12-09.json"
+    ],
+    "items": [
+      {
+        "q": "What have you been up to this morning?",
+        "said": "This morning I drove my car I drove my daughter to the school. And I went I went to my office. And then I don't know what did I do.",
+        "better": "This morning I drove my daughter **to school** and went to my office. After that, I don't know **what I did**.",
+        "ko": "오늘 아침에 딸을 학교에 데려다주고 사무실에 갔어. 그다음엔 뭘 했는지 모르겠어.",
+        "why": "학교에 데려다줄 때는 the 없이 to school, '뭘 했는지'는 what + 주어 + 동사(what I did).",
+        "key": true
+      },
+      {
+        "q": "What have you been up to this morning?",
+        "said": "I didn't use sewing machine for a while. I think it's been a year or some. So I think I'm gonna be rusty if I don't use it anymore.",
+        "better": "I **haven't used** my sewing machine for a while. I think it's been a year **or so**.",
+        "ko": "한동안 재봉틀을 안 썼어. 1년쯤 된 것 같아.",
+        "why": "지금까지 한동안 안 했다는 haven't used(have + 과거분사), '~쯤'은 or so.",
+        "key": true
+      },
+      {
+        "q": "What easy sewing idea feels most inviting?",
+        "said": "Right now it's winter, so I think the making scarf is quite easy and useful.",
+        "better": "Right now it's winter, so I think **making a scarf** is quite easy and useful.",
+        "ko": "지금은 겨울이라 스카프 만들기가 꽤 쉽고 쓸모 있을 것 같아.",
+        "why": "'스카프 만들기'는 making a scarf: -ing 앞에 the를 붙이지 않고, 스카프 하나 앞엔 a."
+      },
+      {
+        "q": "What easy sewing idea feels most inviting?",
+        "said": "I have plenty of fabrics, so I have to use it before I close my office. I mean, I don't know how to say gongbang in English. Atelier maybe.",
+        "better": "I have plenty of fabric, so I have to **use it up** before I close my **workshop**.",
+        "ko": "천이 많아서 공방을 닫기 전에 다 써야 해.",
+        "why": "공방은 workshop, 남김없이 다 쓰다는 use up.",
+        "key": true
+      },
+      {
+        "q": "Which fabric are you thinking of using first?",
+        "said": "But still I'm gonna use the thin for the summer and fall or even for the spring. I mean I can use scarf every every seasons.",
+        "better": "I'm gonna use **the thin ones** for spring, summer, and fall. I mean, I can wear scarves **in every season**.",
+        "ko": "얇은 건 봄, 여름, 가을에 쓸 거야. 스카프는 사계절 내내 할 수 있거든.",
+        "why": "앞에서 말한 천은 the thin ones, every 뒤에는 단수 명사(every season)."
+      },
+      {
+        "q": "Do you have a thick fabric in mind?",
+        "said": "Yes. I mean yesterday I talk about the knitting. I usually made scarf with knitting.",
+        "better": "Yesterday I **talked about** knitting. I usually **make** scarves by knitting.",
+        "ko": "어제 뜨개질 이야기를 했잖아. 나는 보통 스카프를 떠서 만들어.",
+        "why": "어제 한 일은 과거형 talked, 늘 하는 일은 현재형 make."
+      },
+      {
+        "q": "Do you have a thick fabric in mind?",
+        "said": "Because I I don't like to wear sweater because I feel like it's quite heavy. But scarf is easy to just take off and take on.",
+        "better": "I don't like to wear sweaters because they feel quite heavy. But a scarf is easy to **take off and put on**.",
+        "ko": "스웨터는 꽤 무겁게 느껴져서 잘 안 입어. 근데 스카프는 쉽게 벗었다 둘렀다 할 수 있어.",
+        "why": "몸에 걸치다는 put on, 벗다는 take off(take on은 '일을 맡다').",
+        "key": true
+      },
+      {
+        "q": "What color are you leaning toward?",
+        "said": "Most of the time just toned down colors will be just fine because I can use it anywhere. But sometimes the colorful fabric is more give me more energy.",
+        "better": "Most of the time, toned-down colors are just fine because I can wear them anywhere. But sometimes colorful fabric **gives** me more energy.",
+        "ko": "대부분은 차분한 색이면 충분해. 어디에나 할 수 있으니까. 그래도 가끔은 알록달록한 천이 기운을 더 줘.",
+        "why": "천(it) 하나가 주어인 현재형 동사엔 -s(gives)."
+      },
+      {
+        "q": "Which mood do you want this scarf to bring you?",
+        "said": "When I need to be more formal or I need to be more fashionable or I want someone to give give someone some good impression that I care myself.",
+        "better": "I want to give people **the impression** that I **take care of myself**.",
+        "ko": "내가 나를 잘 가꾼다는 인상을 주고 싶어.",
+        "why": "'~라는 인상을 주다'는 give people the impression that, 나를 잘 가꾸다는 take care of myself."
+      },
+      {
+        "q": "Formal moments, or everyday confidence?",
+        "said": "These days it doesn't matter. I can use it in formal moment or I can do I can wear in my daily life.",
+        "better": "These days it doesn't matter. I can wear it **on formal occasions** or in my daily life.",
+        "ko": "요즘은 상관없어. 격식 있는 자리에도, 평소에도 할 수 있어.",
+        "why": "격식 있는 자리는 formal occasions, 그런 자리에서는 on."
+      },
+      {
+        "q": "Would you like to hear one idea from it?",
+        "said": "You have a problem. You cannot speak very well. I mean I even though I gave you some directions, but still it doesn't work.",
+        "better": "**Even though** I gave you some directions, it still doesn't work.",
+        "ko": "지시를 줬는데도 여전히 안 돼.",
+        "why": "even though(~인데도)를 쓰면 뒤에 but을 또 붙이지 않는다.",
+        "key": true
+      }
+    ]
   }
 ]
