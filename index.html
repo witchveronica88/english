@@ -132,7 +132,7 @@ del{color:var(--red);text-decoration-thickness:2px}
 .ml{display:block;width:100%;padding:7px 8px;border:0;border-radius:10px;background:none;text-align:left;font:400 18px/1.5 "IBM Plex Serif",Georgia,serif;color:var(--ink);overflow-wrap:anywhere;word-break:keep-all}
 .ml.on{background:var(--penbg);color:var(--pen)}
 .mk{margin:0;padding:0 8px 6px;font-size:15px;line-height:1.5;color:var(--mute);word-break:keep-all}
-/* 복습 탭: 문장·발음 두 칸. 발음 카드는 앞면에 영어 문장(소리 칸 이름 위에), 뒷면에 소리 내는 법 */
+/* 복습 탭: 문장·발음 두 칸. 발음 카드는 뒤집지 않는 한 장: 소리 칸 이름, 영어 문장, 뜻, 소리 내는 법 */
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:560px;margin:0 auto 16px;padding:4px;border-radius:14px;background:var(--sf)}
 .seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:10px;background:none;color:var(--mute);font-weight:600;font-size:16px}
 .seg button[aria-selected=true]{background:light-dark(#fff,var(--sf2));color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
@@ -140,6 +140,9 @@ del{color:var(--red);text-decoration-thickness:2px}
 .seg button[aria-selected=true] b{background:var(--penbg);color:var(--pen)}
 .face .lab{font-size:14px;font-weight:600;color:var(--pen);word-break:keep-all}
 .face .tipl{font-size:16px;line-height:1.6;word-break:keep-all}
+.pcard{display:grid;min-height:clamp(250px,42vh,370px);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.pcard .face{padding-bottom:28px}
+.pcard .tipl{align-self:stretch;margin-top:2px;padding-top:14px;border-top:1px solid var(--line)}
 /* 기록 */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal .h{font-size:13px;color:var(--mute);text-align:center}
@@ -210,7 +213,7 @@ import { compile, checkSession, parseLoose, makeBrief, nextFile, sentence, local
 // 한 묶음 카드 수. 한 장에 15~20초쯤: 오늘 4분 안쪽, 복습 5분 안쪽.
 const TODAY_CARDS = 15;
 const REVIEW_CARDS = 15, NEW_CARDS = 10; // 복습은 하루 15장까지, 그 가운데 처음 보는 카드는 10장까지
-const PRON_CARDS = 10, PRON_NEW = 5; // 발음은 하루 10장까지, 그 가운데 처음 보는 카드는 5장까지
+const PRON_CARDS = 10; // 발음은 하루 10장까지
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -230,9 +233,9 @@ let B, C, pasted = null, cur = 'today';
 const readLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 // 맞힘·틀림 기록(이 기기에만): { 문장: { b 단계, due 다음 볼 날, last 마지막으로 본 날, ok } }. 다음 볼 날 계산은 core.js(gradeCard).
-// 발음 카드는 같은 문장이라도 따로 판정하므로 기록도 따로(en.psrs).
-const SRS = 'en.srs', PSRS = 'en.psrs', RTAB = 'en.rtab';
-let S = readLS(SRS, {}), P = readLS(PSRS, {});
+const SRS = 'en.srs', RTAB = 'en.rtab';
+let S = readLS(SRS, {});
+try { localStorage.removeItem('en.psrs'); } catch {} // 예전 발음 카드 맞힘·틀림 기록
 let rtab = readLS(RTAB, 'review') === 'pron' ? 'pron' : 'review'; // 복습 탭에서 보던 칸: review 문장, pron 발음
 const act = () => cur === 'review' ? rtab : cur; // 지금 화면의 카드 묶음
 
@@ -266,13 +269,10 @@ function cardHtml(it) {
     <span class="face back" aria-hidden="true"><span class="en${n > 240 ? ' xxl' : n > 150 ? ' xl' : n > 60 ? ' l' : ''}" lang="en">${d ? d.r : bold(whole(it.en))}</span>${it.why ? `<span class="why">${esc(it.why)}</span>` : ''}</span>
   </span></button>`;
 }
-// 발음 카드: 앞면은 소리 칸 이름, 영어 문장(그 소리는 굵게), 뜻. 소리 내어 읽어 보고 뒤집으면 소리 내는 법. 듣기로 견주어 보고 맞힘·틀림.
+// 발음 카드: 뒤집지 않고 한 장에 다. 소리 칸 이름, 영어 문장(그 소리는 굵게), 뜻, 소리 내는 법. 듣기로 견주어 보며 따라 말한다.
 function pronHtml(it) {
-  const n = sentence(it.en).length, en = `<span class="en${n > 150 ? ' xl' : n > 60 ? ' l' : ''}" lang="en">${bold(whole(it.en))}</span>`;
-  return `<button class="cardbtn" type="button"><span class="card3d">
-    <span class="face front"><span class="lab">${esc(it.lab)}</span>${en}${it.ko ? `<span class="why">${esc(it.ko)}</span>` : ''}${FLIP}</span>
-    <span class="face back" aria-hidden="true"><span class="lab">${esc(it.lab)}</span>${en}${it.why ? `<span class="tipl">${esc(it.why)}</span>` : ''}</span>
-  </span></button>`;
+  const n = sentence(it.en).length;
+  return `<div class="pcard"><div class="face"><span class="lab">${esc(it.lab)}</span><span class="en${n > 150 ? ' xl' : n > 60 ? ' l' : ''}" lang="en">${bold(whole(it.en))}</span>${it.ko ? `<span class="why">${esc(it.ko)}</span>` : ''}${it.why ? `<span class="tipl">${esc(it.why)}</span>` : ''}</div></div>`;
 }
 const nav = (k, off = false) => `<button class="nav${k > 0 ? ' next' : ''}" type="button" data-nav="${k}" aria-label="${k > 0 ? '다음 카드' : '앞 카드'}"${off ? ' disabled' : ''}>${ARROW[k]}</button>`;
 const sayBtns = en => { const s = esc(sentence(en)); return `<button class="sb" type="button" data-say="${s}" aria-label="듣기">${SAY}</button><button class="sb" type="button" data-say="${s}" data-slow>천천히</button>`; };
@@ -312,7 +312,8 @@ function drawDeck(name, dir = 0) {
       ${n ? `<div class="ctrl">${nav(-1)}<button class="again" type="button" data-again>${AGAIN}다시 보기</button></div>` : ''}`;
   } else {
     const it = d.cards[d.i];
-    el.innerHTML = `${bar}<div class="stage${anim}">${cardHtml(it)}</div><div class="ctrl">${nav(-1, d.i === 0)}${gradeBtn(0)}${sayBtns(it.en)}${gradeBtn(1)}${nav(1)}</div>`;
+    const g = name !== 'pron'; // 발음 카드는 맞힘·틀림 없이 넘기기만
+    el.innerHTML = `${bar}<div class="stage${anim}">${cardHtml(it)}</div><div class="ctrl">${nav(-1, d.i === 0)}${g ? gradeBtn(0) : ''}${sayBtns(it.en)}${g ? gradeBtn(1) : ''}${nav(1)}</div>`;
   }
   if (n && from !== at) { const pr = el.querySelector('.prog'); void pr.offsetWidth; pr.style.setProperty('--p', at * 100 + '%'); }
 }
@@ -336,9 +337,9 @@ function flip(btn) {
 function grade(ok) {
   if (today() !== T) { render(); return; } // 자정을 넘겼으면 새 날 묶음으로
   const a = act(), d = M[a], it = d?.cards?.[d.i]; if (!it) return;
+  if (a === 'pron') return;
   const k = same(it.en);
-  if (a === 'pron') { P = readLS(PSRS, {}); P[k] = gradeCard(P[k], ok, T); writeLS(PSRS, P); }
-  else { S = readLS(SRS, {}); S[k] = gradeCard(S[k], ok, T); writeLS(SRS, S); } // 다른 창에서 누른 것도 살린다
+  S = readLS(SRS, {}); S[k] = gradeCard(S[k], ok, T); writeLS(SRS, S); // 다른 창에서 누른 것도 살린다
   d.res ||= {}; if (!(k in d.res)) d.res[k] = ok ? 1 : 0;
   if (!ok && d.cards.filter(c => same(c.en) === k).length < 2) d.cards.push(it);
   move(1);
@@ -390,17 +391,22 @@ function refill(old, pool, st, cap, fresh, skip = []) {
   const add = cardDeck(pool.filter(it => !no.has(same(it.en))), st, T, cap - uniq(prev), fresh - uniq(prev.filter(c => c.n)));
   return [...prev, ...add.map(it => st[same(it.en)] ? it : { ...it, n: 1 })];
 }
-// 발음: 뮤즈가 대화 중 알아챈 소리(config.weaknesses의 칸과 연습 문장, Claude가 아침에 채운다). 최근에 걸린 칸의 문장부터.
+// 발음: 뮤즈가 대화 중 알아챈 소리(config.weaknesses의 칸과 연습 문장, Claude가 채운다). 맞힘·틀림 없이 하루 10장.
+// 최근 7일에 걸린 소리의 문장 먼저(최근 것부터), 남는 자리는 나머지 문장을 날마다 돌아가며.
 function pronPool() {
   const ws = C.weak.filter(w => w.drills.length).map((w, k) => ({ w, k }))
     .sort((a, b) => (a.w.last === b.w.last ? a.k - b.k : a.w.last < b.w.last ? 1 : -1)).map(x => x.w);
-  return deck(ws.flatMap(w => w.drills.map(d => ({ pron: 1, lab: w.label, en: d.en, ko: d.ko, why: w.tip }))), Infinity);
+  const all = deck(ws.flatMap(w => w.drills.map(d => ({ pron: 1, lab: w.label, en: d.en, ko: d.ko, why: w.tip, last: w.last }))), Infinity);
+  if (all.length <= PRON_CARDS) return all;
+  const wk = addDays(T, -7), now = all.filter(c => c.last > wk), rest = all.filter(c => !(c.last > wk));
+  const off = rest.length ? Math.floor(Date.parse(T) / 864e5) % rest.length : 0;
+  return [...now, ...rest.slice(off), ...rest.slice(0, off)].slice(0, PRON_CARDS);
 }
 function drawReview() {
   const pool = reviewPool(), tk = M.today.cards.map(c => same(c.en));
   setDeck('review', sigOf(pool) + hash(tk.join('|')), old => refill(old, pool, S, REVIEW_CARDS, NEW_CARDS, tk), '복습 카드 없음');
   const pp = pronPool();
-  setDeck('pron', sigOf(pp) + hash(pp.map(c => c.lab).join('|')), old => refill(old, pp, P, PRON_CARDS, PRON_NEW), '발음 카드 없음');
+  setDeck('pron', sigOf(pp) + hash(pp.map(c => c.lab).join('|')), () => pp, '발음 카드 없음');
   drawRtab();
 }
 // 복습 탭 위 두 칸: 문장(고친 문장·배운 문장·다듬은 말)과 발음. 고른 칸은 이 기기에 남긴다.
@@ -564,7 +570,7 @@ function route() {
 }
 // 밀어서 넘기기: 왼쪽으로 밀면 다음 카드, 오른쪽으로 밀면 앞 카드. 밀고 난 뒤의 탭은 뒤집기로 치지 않는다.
 let sx = null, sy = 0, swiped = false;
-document.addEventListener('pointerdown', e => { if (e.target.closest('.cardbtn,.endcard')) { sx = e.clientX; sy = e.clientY; } else sx = null; });
+document.addEventListener('pointerdown', e => { if (e.target.closest('.cardbtn,.pcard,.endcard')) { sx = e.clientX; sy = e.clientY; } else sx = null; });
 document.addEventListener('pointercancel', () => { sx = null; });
 document.addEventListener('pointerup', e => {
   if (sx === null) return;
@@ -612,7 +618,7 @@ function watch() { until = Date.now() + 10 * 60e3; timer ||= setInterval(refresh
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { watch(); refresh(); } });
 
 function render() {
-  T = today(); C = compile(B, T); S = readLS(SRS, {}); P = readLS(PSRS, {});
+  T = today(); C = compile(B, T); S = readLS(SRS, {});
   $('chip').textContent = `이번 주 ${C.weekCount}${C.goal ? `/${C.goal.perWeek}` : '회'}`;
   drawToday(); drawReview(); drawLog();
   if (!msPlaying) drawMorning(); // 새 노트가 올라오거나 날이 바뀌면 다시 그린다
