@@ -314,7 +314,7 @@ export function nextFile(b, date) {
 // 뮤즈가 세션 시작 때 읽는 브리프 (brief.txt, 페이지의 '브리프 복사')
 const SESSION_MIN = 15; // 엄마 세션 길이(분). 통화 카드의 시간 배분 기준
 // 오늘 모닝스페셜: 뮤즈가 아침에 올린 노트(엄마 몫). 오늘 것이 없으면(주말·휴일) 사흘 안의 가장 최근 것. 그 방송분으로 이미 이야기했으면 쓰지 않는다.
-function morningFor(c, today) {
+export function morningFor(c, today) {
   const mo = c.cfg.kid ? null : c.morning.at(-1);
   if (!mo || mo.date < addDays(today, -3) || c.sessions.some(s => s.date >= mo.date && s.topic.includes('모닝스페셜') && s.topic.includes(short(mo.date)))) return null;
   return mo;

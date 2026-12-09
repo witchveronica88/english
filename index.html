@@ -112,7 +112,7 @@ del{color:var(--red);text-decoration-thickness:2px}
 .gr{min-width:76px;height:52px;border-radius:14px;border:0;padding:0 14px;font-weight:700;font-size:16px}
 .gr.no{background:var(--redbg);color:var(--red)}
 .gr.yes{background:var(--cover);color:#fff}
-.deck:not(.flipped) .gr,.deck.flipped .nav{display:none}
+.deck:not(.flipped) .gr,.deck.flipped:not(.nog) .nav{display:none}
 @media(max-width:350px){.ctrl{gap:8px}.gr{min-width:64px}}
 .again{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:var(--cover);color:#fff;font-weight:600;font-size:16px}
 .again svg{width:20px;height:20px}
@@ -139,7 +139,12 @@ del{color:var(--red);text-decoration-thickness:2px}
 .seg button[aria-selected=true]{background:light-dark(#fff,var(--sf2));color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .seg b{min-width:1.6em;padding:0 7px;border-radius:999px;background:var(--sf2);color:var(--mute);font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums}
 .seg button[aria-selected=true] b{background:var(--penbg);color:var(--pen)}
-.face .lab{font-size:14px;font-weight:600;color:var(--pen);word-break:keep-all}
+.face .lab,.face .kind{font-size:14px;font-weight:600;color:var(--pen);word-break:keep-all}
+.face .kind{padding:2px 10px;border-radius:999px;background:var(--penbg)}
+.back .kind{background:var(--paper)}
+.gap{display:inline-block;width:var(--w);height:1.05em;margin:0 1px;vertical-align:-.15em;border-bottom:2px solid var(--pen)}
+.face .was{font:400 16px/1.5 "IBM Plex Serif",serif;color:var(--mute);overflow-wrap:anywhere}
+.face .en.bad{text-decoration:underline wavy var(--red) 1px;text-underline-offset:6px;text-decoration-skip-ink:none}
 .face .tipl{font-size:16px;line-height:1.6;word-break:keep-all}
 .pcard{display:grid;min-height:clamp(250px,42vh,370px);touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .pcard .face{padding-bottom:28px}
@@ -209,10 +214,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menl
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
-import { compile, checkSession, parseLoose, makeBrief, makeCall, nextFile, sentence, localToday, md, wd, short, monday, addDays, cardKey, gradeCard, cardDeck } from './core.js';
+import { compile, checkSession, parseLoose, makeBrief, makeCall, morningFor, nextFile, sentence, localToday, md, wd, short, monday, addDays, cardKey, gradeCard, cardDeck } from './core.js';
 
-// 한 묶음 카드 수. 한 장에 15~20초쯤: 오늘 4분 안쪽, 복습 5분 안쪽.
-const TODAY_CARDS = 15;
+// 한 묶음 카드 수. 한 장에 15~20초쯤: 오늘(통화 전 빈칸 채우기) 2~3분, 복습 5분 안쪽.
+const TODAY_CARDS = 8;
 const REVIEW_CARDS = 15, NEW_CARDS = 10; // 복습은 하루 15장까지, 그 가운데 처음 보는 카드는 10장까지
 const PRON_CARDS = 10; // 발음은 하루 10장까지
 const $ = id => document.getElementById(id);
@@ -243,15 +248,33 @@ const act = () => cur === 'review' ? rtab : cur; // 지금 화면의 카드 묶�
 // 틀린 문장과 고친 문장을 단어 단위로 비교: 빠진 곳은 빨간 줄, 고친 곳은 파란 밑줄
 const words = s => s.split(/\s+/).filter(Boolean);
 const bare = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
-function diff(a, b) {
-  const A = words(a), Z = words(b), n = A.length, m = Z.length;
-  const L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+function keep(A, Z) { // 두 문장에서 그대로 둔 낱말 자리(LCS)
+  const n = A.length, m = Z.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = bare(A[i]) === bare(Z[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
   const ka = new Set(), kz = new Set();
   for (let i = 0, j = 0; i < n && j < m;) {
     if (bare(A[i]) === bare(Z[j])) { ka.add(i); kz.add(j); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
   }
+  return { ka, kz };
+}
+function diff(a, b) {
+  const A = words(a), Z = words(b), { ka, kz } = keep(A, Z);
   return { w: A.map((t, i) => ka.has(i) ? esc(t) : `<del>${esc(t)}</del>`).join(' '), r: Z.map((t, j) => kz.has(j) ? esc(t) : `<mark>${esc(t)}</mark>`).join(' ') };
+}
+// 빈칸으로 가릴 곳: 굵게(**) 한 곳. 없으면 틀린 문장과 견주어 고친 낱말. 가릴 곳이 없거나 문장의 절반을 넘으면 빈칸 카드로 만들지 않는다.
+function gapsOf(it) {
+  const en = whole(it.en);
+  if (/\*\*(.+?)\*\*/.test(en)) return en;
+  if (!it.wrong) return null;
+  const Z = words(sentence(it.en)), { kz } = keep(words(sentence(it.wrong)), Z), n = Z.length - kz.size;
+  if (!n || n > Z.length / 2) return null;
+  return Z.map((t, j) => kz.has(j) ? t : `**${t}**`).join(' ').replace(/\*\* \*\*/g, ' ');
+}
+const gapHtml = g => esc(g).replace(/\*\*(.+?)\*\*/g, (_, x) => x.split(/\s+/).map(w => { const t = w.match(/^(.*?)([.,?!]*)$/); return `<span class="gap" style="--w:${Math.max(2, t[1].length) * 0.62}em"></span>${t[2]}`; }).join(' '));
+// 복습 카드 모양: 한국어 → 영어(ko), 빈칸 채우기(gap), 틀린 곳 고치기(fix). 문장과 날짜로 정해서 그날 안에서는 그대로, 날마다 바뀐다.
+function kindOf(it) {
+  const ks = ['ko']; if (gapsOf(it)) ks.push('gap'); if (it.wrong) ks.push('fix');
+  return ks[parseInt(hash(same(it.en) + T), 36) % ks.length];
 }
 // 표시용 문장: 첫 글자 대문자, 끝에 마침표 (**표현** 굵게 표시는 남긴다)
 function whole(v) { const t = String(v ?? '').trim(); if (!t) return t; const u = t[0].toUpperCase() + t.slice(1); return /[.?!…"')]$/.test(u.replace(/\*+$/, '')) ? u : u + '.'; }
@@ -263,11 +286,30 @@ const problemsBox = () => C.problems.length ? `<details class="warn"><summary>�
       탭하면 뒤집힌다(소리는 듣기 버튼으로만). 고친 문장은 고친 곳에 밑줄(틀렸던 문장은 내지 않는다). ── */
 function cardHtml(it) {
   if (it.pron) return pronHtml(it);
+  if (it.k === 'gap' && gapsOf(it)) return gapCard(it);
+  if (it.k === 'fix' && it.wrong) return fixCard(it);
   const d = it.wrong ? diff(sentence(it.wrong), sentence(it.en)) : null, n = sentence(it.en).length, k = it.ko.length;
   // 한 말을 그대로 살린 긴 카드는 글자와 여백을 줄여 작은 폰에서도 버튼이 가리지 않게
   return `<button class="cardbtn${k > 140 || n > 240 ? ' long' : ''}" type="button"><span class="card3d">
     <span class="face front">${it.ask ? `<span class="ask" lang="en">${esc(it.ask)}</span>` : ''}<span class="ko${k > 140 ? ' xxl' : k > 90 ? ' xl' : k > 36 ? ' l' : ''}">${esc(it.ko)}</span>${FLIP}</span>
     <span class="face back" aria-hidden="true"><span class="en${n > 240 ? ' xxl' : n > 150 ? ' xl' : n > 60 ? ' l' : ''}" lang="en">${d ? d.r : bold(whole(it.en))}</span>${it.why ? `<span class="why">${esc(it.why)}</span>` : ''}</span>
+  </span></button>`;
+}
+// 빈칸 채우기: 앞은 한국어 뜻과 배울 곳을 가린 영어 문장, 뒤는 다 보인 문장(배울 곳 굵게)과 한 줄 설명
+const enSize = n => n > 240 ? ' xxl' : n > 150 ? ' xl' : n > 60 ? ' l' : '';
+function gapCard(it) {
+  const g = gapsOf(it), n = sentence(it.en).length;
+  return `<button class="cardbtn" type="button"><span class="card3d">
+    <span class="face front"><span class="kind">빈칸 채우기</span>${it.ask ? `<span class="ask" lang="en">${esc(it.ask)}</span>` : ''}<span class="en${enSize(n)}" lang="en">${gapHtml(g)}</span><span class="why">${esc(it.ko)}</span>${FLIP}</span>
+    <span class="face back" aria-hidden="true"><span class="en${enSize(n)}" lang="en">${bold(g)}</span>${it.why ? `<span class="why">${esc(it.why)}</span>` : ''}</span>
+  </span></button>`;
+}
+// 틀린 곳 고치기: 앞은 내가 틀렸던 영어 문장과 뜻, 뒤는 고친 문장(고친 곳 밑줄)
+function fixCard(it) {
+  const d = diff(sentence(it.wrong), sentence(it.en)), n = sentence(it.en).length;
+  return `<button class="cardbtn" type="button"><span class="card3d">
+    <span class="face front"><span class="kind">틀린 곳 고치기</span><span class="en bad${enSize(n)}" lang="en">${esc(whole(it.wrong))}</span><span class="why">${esc(it.ko)}</span>${FLIP}</span>
+    <span class="face back" aria-hidden="true"><span class="was" lang="en">${d.w}</span><span class="en${enSize(n)}" lang="en">${d.r}</span>${it.why ? `<span class="why">${esc(it.why)}</span>` : ''}</span>
   </span></button>`;
 }
 // 발음 카드: 뒤집지 않고 한 장에 다. 소리 칸 이름, 영어 문장(그 소리는 굵게), 뜻, 소리 내는 법. 듣기로 견주어 보며 따라 말한다.
@@ -306,14 +348,14 @@ function drawDeck(name, dir = 0) {
   const d = M[name], n = d.cards.length, el = $('deck-' + name), anim = dir > 0 ? ' in-next' : dir < 0 ? ' in-prev' : '';
   const at = n ? Math.min(d.i, n) / n : 0, from = dir && d.at != null ? d.at : at; d.at = at;
   const bar = n ? prog(d.i, n, from) : '';
-  el.classList.remove('flipped');
+  el.classList.remove('flipped'); el.classList.toggle('nog', name !== 'review'); // 맞힘·틀림이 없는 묶음은 뒤집어도 앞·다음 그대로
   if (d.i >= n) {
     const r = Object.values(d.res || {}), o = r.filter(Boolean).length;
     el.innerHTML = `${bar}<div class="stage${anim}"><div class="endcard">${n ? `<span class="ok">${CHECK}</span><p>${uniq(d.cards)}장 완료</p>${r.length ? `<div class="tags"><span class="tag o">맞힘 ${o}</span><span class="tag x">틀림 ${r.length - o}</span></div>` : ''}` : `<p>${esc(d.empty)}</p>`}</div></div>
       ${n ? `<div class="ctrl">${nav(-1)}<button class="again" type="button" data-again>${AGAIN}다시 보기</button></div>` : ''}`;
   } else {
     const it = d.cards[d.i];
-    const g = name !== 'pron'; // 발음 카드는 맞힘·틀림 없이 넘기기만
+    const g = name === 'review'; // 오늘(통화 전 빈칸 채우기)과 발음 카드는 맞힘·틀림 없이 넘기기만
     el.innerHTML = `${bar}<div class="stage${anim}">${cardHtml(it)}</div><div class="ctrl">${nav(-1, d.i === 0)}${g ? gradeBtn(0) : ''}${sayBtns(it.en)}${g ? gradeBtn(1) : ''}${nav(1)}</div>`;
   }
   if (n && from !== at) { const pr = el.querySelector('.prog'); void pr.offsetWidth; pr.style.setProperty('--p', at * 100 + '%'); }
@@ -357,30 +399,24 @@ function deck(list, max, seen = new Set()) {
 const qCards = m => { const q = m?.question, a = q?.answer; return a?.en ? [{ ask: q.en ? sentence(q.en) : '', ko: a.ko, en: a.en, why: q.hint, date: m.date }] : []; };
 const rwCards = r => r.items.map(x => ({ ko: x.ko, en: x.better, why: x.why, key: x.key, date: r.date }));
 const pickCard = p => ({ ko: p.pick.ko, en: p.pick.en, wrong: p.pick.wrong, why: p.name });
-// 맞힘·틀림 기록으로 볼 날이 된 카드(처음 보는 카드 포함). 졸업한 카드는 내지 않는다.
-const isDue = it => { const s = S[same(it.en)]; return !s || (!!s.due && s.due <= T); };
 
-/* ── 오늘: 세션 전에는 오늘 복습할 패턴 문장 → 지난 세션 다듬은 말의 꼭 익힐 말(볼 날이 된 것만) → 오늘 질문의 예시 답.
-      세션 뒤에는 그날 배운 문장과 고친 문장. ── */
+/* ── 오늘: 다음 통화 준비. 지난 세션 다듬은 말의 꼭 익힐 말(통화 카드 '이 말을 쓰게 이끌어') → 오늘 볼 규칙의 문장
+      → 모닝스페셜이 없는 날은 오늘 질문의 예시 답. 모두 빈칸 채우기, 맞힘·틀림 없이. 통화에서 틀린 말은 복습 카드로 간다. ── */
 function todayRaw() {
-  const c = C;
-  if (c.todaySessions.length) {
-    const cards = deck([...c.todayLearned.map(l => ({ ko: l.ko, en: l.en })), ...c.todayFixes.map(f => ({ ko: f.ko, en: f.right, wrong: f.wrong, why: f.name }))], TODAY_CARDS);
-    if (cards.length) return cards;
-  }
-  const keys = c.rewrites[0] ? rwCards(c.rewrites[0]).filter(x => x.key) : [];
-  return deck([...c.due.map(pickCard), ...keys, ...qCards(c.material)], TODAY_CARDS);
+  const c = C, keys = c.rewrites[0] ? rwCards(c.rewrites[0]).filter(x => x.key) : [];
+  return deck([...keys, ...c.due.map(pickCard), ...(morningFor(c, T) ? [] : qCards(c.material))], TODAY_CARDS)
+    .map(it => ({ ...it, k: gapsOf(it) ? 'gap' : 'ko' }));
 }
 function drawToday() {
-  const c = C, raw = todayRaw(), min = c.todaySessions.reduce((a, s) => a + (s.minutes || 0), 0);
-  setDeck('today', sigOf(raw), () => raw.filter(it => !it.key || isDue(it)), '오늘 카드 없음');
-  $('head-today').innerHTML = `${problemsBox()}<h1 class="vt">${c.todaySessions.length ? `오늘 세션 · ${min}분` : `오늘 말할 문장 ${uniq(M.today.cards)}개`}</h1>
+  const raw = todayRaw();
+  setDeck('today', sigOf(raw), () => raw, '오늘 카드 없음');
+  $('head-today').innerHTML = `${problemsBox()}<h1 class="vt">오늘 말할 문장 ${uniq(M.today.cards)}개</h1>
     <div class="row callrow"><button class="btn" type="button" data-copy="call">통화 카드 복사</button></div>`;
 }
 
 /* ── 복습: 내가 한 말에서 나온 문장(고친 문장, 영어로 배운 문장, 다듬은 말)만. 데이터가 늘어도 하루 15장.
       맞힘·틀림 기록으로 볼 날이 된 카드(오래 밀린 것부터) → 남는 자리에 처음 보는 카드 10장까지(최근 세션부터, 꼭 익힐 말 → 고친 문장 → 나머지).
-      오늘 카드에 나온 문장은 뺀다. ── */
+      카드 모양(한국어 → 영어, 빈칸 채우기, 틀린 곳 고치기)은 문장마다 날마다 바뀐다. ── */
 function reviewPool() {
   const c = C;
   const ex = c.patterns.flatMap(p => p.examples.map(e => ({ ko: e.ko, en: e.right, wrong: e.wrong, why: p.id === 'say' ? '' : p.name, date: e.date || '', r: 1 })));
@@ -405,8 +441,8 @@ function pronPool() {
   return [...now, ...rest.slice(off), ...rest.slice(0, off)].slice(0, PRON_CARDS);
 }
 function drawReview() {
-  const pool = reviewPool(), tk = M.today.cards.map(c => same(c.en));
-  setDeck('review', sigOf(pool) + hash(tk.join('|')), old => refill(old, pool, S, REVIEW_CARDS, NEW_CARDS, tk), '복습 카드 없음');
+  const pool = reviewPool();
+  setDeck('review', sigOf(pool), old => refill(old, pool, S, REVIEW_CARDS, NEW_CARDS).map(it => it.k ? it : { ...it, k: kindOf(it) }), '복습 카드 없음');
   const pp = pronPool();
   setDeck('pron', sigOf(pp) + hash(pp.map(c => c.lab).join('|')), () => pp, '발음 카드 없음');
   drawRtab();
