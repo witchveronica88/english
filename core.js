@@ -310,13 +310,41 @@ export function nextFile(b, date) {
 
 // 뮤즈가 세션 시작 때 읽는 브리프 (brief.txt, 페이지의 '브리프 복사')
 const SESSION_MIN = 15; // 엄마 세션 길이(분). 통화 카드의 시간 배분 기준
+// 오늘 모닝스페셜: 뮤즈가 아침에 올린 노트(엄마 몫). 오늘 것이 없으면(주말·휴일) 사흘 안의 가장 최근 것. 그 방송분으로 이미 이야기했으면 쓰지 않는다.
+function morningFor(c, today) {
+  const mo = c.cfg.kid ? null : c.morning.at(-1);
+  if (!mo || mo.date < addDays(today, -3) || c.sessions.some(s => s.date >= mo.date && s.topic.includes('모닝스페셜') && s.topic.includes(short(mo.date)))) return null;
+  return mo;
+}
+
+// 짧은 통화 카드(엄마 몫): 사용자가 통화 직전에 뮤즈 채팅창에 붙여넣는다. 음성 통화는 긴 브리프(파일)보다 채팅창에 방금 들어온
+// 몇 줄을 잘 따르고, 예전에 읽은 브리프를 다시 쓰는 일도 막는다. 시각을 볼 수 없으니 시간 대신 주고받는 횟수로 넘어간다.
+export function makeCall(c, today, file) {
+  const mo = morningFor(c, today), q = c.material?.question?.en, Q = [];
+  if (mo) { Q.push(`${sentence(mo.topic.en || mo.title)} Did you listen to it?`); mo.questions.filter(x => x.en).slice(0, 3).forEach(x => Q.push(sentence(x.en))); }
+  else if (q) Q.push(sentence(q));
+  const rw = c.rewrites[0], ks = rw ? rw.items.filter(x => x.key).map(x => x.better.match(/\*\*(.+?)\*\*/)?.[1].trim()).filter(Boolean).slice(0, 4) : [];
+  const L = [`[오늘 통화 카드] ${today} (${wd(today)}) · 이번 통화는 이 카드대로 해. brief.txt보다 이 카드가 먼저야.`];
+  L.push('1. "Hi! 15 minutes today." 하고 오늘 하루를 묻는 질문 하나. 두 번 주고받으면 바로 2번으로.');
+  if (Q.length > 1) {
+    L.push('2. 아래 질문을 차례로 하나씩 해. 질문마다 내 대답에 이어 꼬리 질문을 두 개 하고(세 번 주고받기) 다음 질문으로 넘어가. 내가 다른 이야기를 해도 세 번 주고받으면 다음 질문으로 가.');
+    Q.forEach((x, i) => L.push(`   Q${i + 1}. ${x}`));
+    const gist = mo.summary.map(x => sentence(x.en)).join(' ').split(/(?<=[.?!])\s+/).slice(0, 2).join(' '); // 요지는 두 문장까지
+    if (gist) L.push(`   (Q1에 안 들었다고 하면 이 요지를 들려주고 Q2로: ${gist})`);
+  } else if (Q.length) L.push(`2. 이 질문으로 대화해: ${Q[0]} 내 대답에 이어 꼬리 질문(왜, 언제, 누구와, 예를 들면)을 하나씩 해.`);
+  else L.push('2. 내 하루에 대한 구체적인 질문을 하나씩 해. 한 이야기로 세 번 주고받으면 다른 질문으로 넘어가.');
+  L.push('3. 내가 틀리면 대답 첫머리에 고친 말을 자연스럽게 한 번만 넣고 바로 다음 질문. 따라 말하게 하지 마. 영어로만, 한 번에 1~2문장.');
+  if (ks.length) L.push(`4. 기회가 되면 내가 이 말을 쓰게 이끌어: ${ks.join(', ')}`);
+  const rv = c.due.map(p => `${p.id}(${p.name})`).join(', ');
+  L.push(`${ks.length ? 5 : 4}. ${Q.length > 1 ? `Q${Q.length}까지 끝나거나 ` : ''}15분이 되면 "Time's up!" 하고, 묻지 말고 바로 기록을 ${file}에 저장해(MUSE.md 형식. said에 내 말 전부, 틀린 문장은 mistakes에 빠짐없이${rv ? `, reviews는 ${rv}만` : ''}).`);
+  return L.join('\n');
+}
+
 export function makeBrief(c, today, file) {
   const L = [], cfg = c.cfg, last = c.sessions.at(-1), m = c.material;
   L.push(`[${cfg.briefTitle || '영어 세션 브리프'}] ${today} (${wd(today)}) 기준`);
   L.push(last ? `지난 세션 ${last.date} · ${last.minutes}분 / 지금까지 ${c.sessions.length}회 · ${c.minutes}분 / 이번 주 ${c.weekCount}${c.goal ? `/${c.goal.perWeek}` : ''}회${cfg.kid ? ` / 먼저 하자고 한 날 ${c.asked}회` : ''}` : '아직 세션 기록 없음');
-  // 오늘 모닝스페셜: 뮤즈가 아침에 올린 노트. 오늘 것이 없으면(주말·휴일) 사흘 안의 가장 최근 것. 그 방송분으로 이미 이야기했으면 쓰지 않는다.
-  let mo = cfg.kid ? null : c.morning.at(-1);
-  if (mo && (mo.date < addDays(today, -3) || c.sessions.some(s => s.date >= mo.date && s.topic.includes('모닝스페셜') && s.topic.includes(short(mo.date))))) mo = null;
+  const mo = morningFor(c, today);
   // 통화 카드(엄마 몫): 통화마다 이 몇 줄대로 진행한다. 음성 통화에서는 긴 안내보다 맨 위의 짧은 순서를 따르기 쉽다.
   // 세션은 회화만 한다: 스몰토크 2분 → 모닝스페셜 주제 1분 → 이야기할 질문(최대 3개)에 남은 시간을 고르게. 복습 문장(한국어 뜻 → 영어)은 사용자가 페이지 카드로 한다.
   if (!cfg.kid) {
