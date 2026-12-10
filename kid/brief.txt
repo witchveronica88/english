@@ -1,4 +1,4 @@
-[아이 영어 세션 브리프] 2026-12-10 (목) 기준
+[아이 영어 세션 브리프] 2026-12-11 (금) 기준
 아직 세션 기록 없음
 
 ■ 오늘 복습 (이 순서로, 최대 2개) · 하나씩: '뜻'을 한국어로 읽어 주고 영어로 말하게 한다. 규칙을 먼저 설명하지 않는다
@@ -15,7 +15,7 @@ What do you usually do after school? / 너는 학교 끝나고 보통 뭐 해? (
 예시 답 (아이가 막히거나 Korean 신호를 줄 때만): I usually go home and have a snack after school.
 
 ■ 세션 끝에 할 일
-kid/MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: kid/sessions/2026-12-10.json
+kid/MUSE.md 형식의 JSON 기록을 만든다. 파일 이름: kid/sessions/2026-12-11.json
 알려진 패턴 id: past, s3, be, say
 새 실수는 짧은 영어 id(소문자)와 rule(한국어 한 줄)을 함께 적는다.
 
