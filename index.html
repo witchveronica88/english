@@ -474,7 +474,7 @@ function say(text, slow) {
   speechSynthesis.speak(utter(text, slow));
 }
 
-/* ── 모닝스페셜: 뮤즈가 평일 아침마다 올리는 노트(morning/*.json: 제목, 주제, 요지, 표현, 이야기할 질문. 뮤즈가 자기 말로 쓴 것)를
+/* ── 모닝스페셜: 뮤즈가 평일 아침마다 올리는 노트(morning/*.json: 제목, 주제, 요지, 표현, 이야기할 질문. 뮤즈가 자기 말로 쓴 영어만)를
       읽고 듣는다. 본문 원문과 음성은 저작권이 있어 저장소에 두지 않고 EBS 열기로 본다. 카드로 만들지 않는다.
       오늘 노트가 없으면(주말, 올라오기 전) 가장 최근 노트. 지난 노트는 접힌 칸에서 고른다. ── */
 let msDay = null, msSlow = false, msPlaying = false;
@@ -488,7 +488,7 @@ function drawMorning() {
   const body = !e ? '<div class="card"><p class="mk">노트 없음</p></div>' : `<div class="msctl"><button class="btn pri" type="button" data-ms="play">${SAY}<span>${msPlaying ? '멈춤' : '전체 듣기'}</span></button><button class="btn" type="button" data-ms="slow" aria-pressed="${msSlow}">천천히</button></div>
     ${msCard(e.title ? `<span lang="en">${esc(e.title)}</span>` : '주제', msLine(e.topic))}
     ${msCard('요지', e.summary.map(msLine).join(''))}
-    ${msCard('표현', e.expressions.map(x => `<p class="mt"><b lang="en">${esc(x.term)}</b>${esc(x.meaning)}</p>${msLine(x)}`).join(''))}
+    ${msCard('표현', e.expressions.map(x => `<p class="mt"><b lang="en">${esc(x.term)}</b></p>${msLine(x)}`).join(''))}
     ${msCard('이야기할 질문', e.questions.map(msLine).join(''))}
     ${e.url ? `<div class="row" style="grid-template-columns:1fr"><a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener">EBS 열기</a></div>` : ''}`;
   $('v-morning').innerHTML = `<h1 class="vt">모닝스페셜${d && d !== T ? ` · ${short(d)}` : ''}</h1>${body}

@@ -277,28 +277,39 @@ function normMat(m) {
   };
 }
 
+// 문장 나누기: 마침표·물음표 뒤에서 나누되 U.S.·Mr. 같은 줄임말 뒤에서는 나누지 않는다
+const ABBR = /(?:\b(?:[A-Za-z]\.){2,}|\b(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|Mt|vs|etc)\.)['"’”)]?$/;
+export function sentences(t) {
+  const out = [];
+  for (const p of String(t ?? '').split(/(?<=[.?!]['"’”)]?)\s+/)) {
+    if (!p) continue;
+    if (out.length && ABBR.test(out.at(-1))) out[out.length - 1] += ' ' + p; else out.push(p);
+  }
+  return out;
+}
+
 // 모닝스페셜 노트 (morning/YYYY-MM-DD.json, 뮤즈가 평일 아침에 쓴다): 제목, 주제, 요지, 표현, 이야기할 질문, 원문 주소.
 // 뮤즈가 자기 말로 쓴 것만 둔다(본문 원문은 저작권이 있어 저장소에 두지 않는다). 형식이 틀리면 err, 빠진 것은 warn.
+// 영어만 쓴다(사용자가 정함). 한국어 칸(ko, meaning)이 있어도 읽지 않고, 빠졌다고 경고하지 않는다(Claude가 채우지 않게).
 export function checkMorning(raw, file) {
   const err = [], warn = [];
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { err: ['JSON 객체가 아니에요'], warn, m: null };
   const date = str(raw.date), want = (file.match(/(\d{4}-\d{2}-\d{2})\.json$/) || [])[1];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) err.push('date가 YYYY-MM-DD가 아니에요');
   else if (want && want !== date) warn.push(`date(${date})가 파일 이름과 달라요`);
-  const pair = x => (x && typeof x === 'object' ? { en: str(x.en), ko: str(x.ko) } : { en: str(x), ko: '' });
+  const pair = x => ({ en: str(x && typeof x === 'object' ? x.en : x) });
   const list = v => (Array.isArray(v) ? v : []).map(pair).filter(x => x.en);
   const m = {
     date, url: /^https:\/\/\S+$/.test(str(raw.url)) ? str(raw.url) : '', title: str(raw.title), topic: pair(raw.topic),
     summary: list(raw.summary),
-    expressions: (Array.isArray(raw.expressions) ? raw.expressions : []).map(e => ({ term: str(e?.term), meaning: str(e?.meaning), en: str(e?.en), ko: str(e?.ko) })).filter(e => e.term),
+    expressions: (Array.isArray(raw.expressions) ? raw.expressions : []).map(e => ({ term: str(e?.term), en: str(e?.en) })).filter(e => e.term),
     questions: list(raw.questions),
   };
   if (!m.topic.en && !m.summary.length) err.push('topic이나 summary가 없어요');
   if (!m.expressions.length) warn.push('expressions가 없어요');
   // 요지는 뮤즈 말로 3~4문장. 길면 원문을 문단마다 옮긴 것에 가까워진다(공개 저장소, 저작권). 자세한 설명은 채팅에서만.
-  const sum = m.summary.map(x => x.en).join(' '), sn = sum.split(/(?<=[.?!]['"’”)]?)\s+/).filter(Boolean).length;
+  const sum = m.summary.map(x => x.en).join(' '), sn = sentences(sum).length;
   if (sn > 4 || sum.length > 900) warn.push(`summary(요지)가 ${sn}문장 ${sum.length}자로 길어요(뮤즈 말로 3~4문장, 900자 안쪽으로 줄이기)`);
-  [m.topic, ...m.summary, ...m.expressions, ...m.questions].forEach(x => { if (x.en && !x.ko) warn.push(`ko(뜻)가 없는 문장: ${x.en.slice(0, 40)}`); });
   return { err, warn, m: err.length ? null : m };
 }
 
@@ -332,7 +343,7 @@ export function makeCall(c, today, file) {
   if (Q.length > 1) {
     L.push('2. 아래 질문을 차례로 하나씩 해. 질문마다 내 대답에 이어 꼬리 질문을 두 개 하고(세 번 주고받기) 다음 질문으로 넘어가. 내가 다른 이야기를 해도 세 번 주고받으면 다음 질문으로 가. 내가 "Next question"이라고 하면 바로 다음 질문.');
     Q.forEach((x, i) => L.push(`   Q${i + 1}. ${x}`));
-    const gist = mo.summary.map(x => sentence(x.en)).join(' ').split(/(?<=[.?!]['"’”)]?)\s+/).slice(0, 2).join(' '); // 요지는 두 문장까지
+    const gist = sentences(mo.summary.map(x => sentence(x.en)).join(' ')).slice(0, 2).join(' '); // 요지는 두 문장까지
     if (gist) L.push(`   (Q1에 안 들었다고 하면 이 요지를 들려주고 Q2로: ${gist})`);
   } else if (Q.length) L.push(`2. 이 질문으로 대화해: ${Q[0]} 내 대답에 이어 꼬리 질문(왜, 언제, 누구와, 예를 들면)을 하나씩 해.`);
   else L.push('2. 내 하루에 대한 구체적인 질문을 하나씩 해. 한 이야기로 세 번 주고받으면 다른 질문으로 넘어가.');
@@ -395,9 +406,9 @@ export function makeBrief(c, today, file) {
   }
   if (mo) {
     L.push('', `■ 오늘 모닝스페셜 (${short(mo.date)} 방송${mo.title ? ` · ${mo.title}` : ''}) · 이 주제로 대화한다. topic은 '모닝스페셜 ${short(mo.date)}: 주제'${mo.url ? ` · 원문 ${mo.url}` : ''}`);
-    if (mo.topic.en) L.push(`주제: ${mo.topic.en}${mo.topic.ko ? ` / ${mo.topic.ko}` : ''}`);
+    if (mo.topic.en) L.push(`주제: ${mo.topic.en}`);
     if (mo.summary.length) L.push(`요지: ${mo.summary.map(x => sentence(x.en)).join(' ')}`);
-    if (mo.expressions.length) { L.push('표현 (1~2개를 써 보게 이끈다):'); mo.expressions.forEach(e => L.push(`- ${e.term}${e.meaning ? ` (${e.meaning})` : ''}${e.en ? `: ${sentence(e.en)}` : ''}`)); }
+    if (mo.expressions.length) { L.push('표현 (1~2개를 써 보게 이끈다):'); mo.expressions.forEach(e => L.push(`- ${e.term}${e.en ? `: ${sentence(e.en)}` : ''}`)); }
     if (mo.questions.some(x => x.en)) L.push('이야기할 질문: 통화 카드 2번(시간 배분과 함께)');
   }
   // 최근 대화 주제: 세션마다 같은 이야기를 되풀이하지 않게

@@ -130,28 +130,29 @@
 ## 4. 매일 아침: 모닝스페셜 노트 (예약 작업)
 평일 새벽 6시(한국 시간) 사용자가 채팅을 시작하지 않아도 예약 작업으로 한다. 그날 방송분 글은 보통 전날 밤에 올라온다. 페이지 '모닝스페셜' 탭과 그날 세션 브리프의 '오늘 모닝스페셜'이 이 노트로 만들어진다.
 1. EBS 모닝스페셜 게시판(home.ebs.co.kr/morning/board/6/502387)에서 오늘(한국 시간) 방송분 글을 찾아 읽는다. 오늘 글이 없으면(주말·휴일, 아직 안 올라옴) 아무것도 저장하지 않는다.
-2. 아래 형식과 '노트 쓰는 법'대로 JSON을 만든다. **본문 문장을 옮기지 않는다.** 본문은 저작권이 있고 저장소는 공개다. 제목과 표현(낱말·짧은 구)만 그대로 쓰고, 주제·요지·연습 문장·질문은 뮤즈가 자기 말로 쓴다.
+2. 아래 형식과 '노트 쓰는 법'대로 JSON을 만든다. **영어만 쓴다.** 한국어 칸(`ko`, `meaning`)은 만들지 않고, 한글은 한 글자도 넣지 않는다. **본문 문장을 옮기지 않는다.** 본문은 저작권이 있고 저장소는 공개다. 제목과 표현(낱말·짧은 구)만 그대로 쓰고, 주제·요지·연습 문장·질문은 뮤즈가 자기 말로 쓴다.
 3. 저장소 `main` 브랜치에 새 파일 `morning/YYYY-MM-DD.json`(방송 날짜)으로 저장한다. 커밋 메시지는 `모닝스페셜 YYYY-MM-DD`. 같은 이름의 파일이 이미 있으면 저장하지 않는다. 다른 파일은 건드리지 않는다.
-4. 저장에 승인이 필요하면 사용자에게 승인을 부탁한다.
+4. 저장한 뒤 그 파일을 저장소에서 다시 읽어 한글이 한 글자도 없는지 확인한다. 있으면 그 칸을 지워 같은 파일로 한 번 더 저장하고(커밋 메시지 `모닝스페셜 YYYY-MM-DD 한국어 제거`), 다시 읽어 확인한 뒤 보고한다.
+5. 저장에 승인이 필요하면 사용자에게 승인을 부탁한다.
 
 ```json
 {
   "date": "2026-12-08",
   "url": "https://home.ebs.co.kr/morning/board/6/502387/view/...",
   "title": "Small Talk at the Bus Stop",
-  "topic": { "en": "Today's episode is about starting small talk with people you don't know.", "ko": "오늘 방송은 모르는 사람과 가볍게 대화를 시작하는 이야기예요." },
+  "topic": { "en": "Today's episode is about starting small talk with people you don't know." },
   "summary": [
-    { "en": "Today's story was about small talk.", "ko": "오늘 이야기는 가벼운 대화에 관한 거였어요." },
-    { "en": "Two neighbors talked about the weather at a bus stop.", "ko": "두 이웃이 버스 정류장에서 날씨 이야기를 했어요." },
-    { "en": "Then they found out they both like hiking.", "ko": "그러다 둘 다 등산을 좋아한다는 걸 알게 됐어요." }
+    { "en": "Today's story was about small talk." },
+    { "en": "Two neighbors talked about the weather at a bus stop." },
+    { "en": "Then they found out they both like hiking." }
   ],
   "expressions": [
-    { "term": "break the ice", "meaning": "어색함을 깨다", "en": "I asked about her weekend to **break the ice**.", "ko": "어색함을 깨려고 그녀의 주말에 대해 물어봤어요." }
+    { "term": "break the ice", "en": "I asked about her weekend to **break the ice**." }
   ],
   "questions": [
-    { "en": "Do you think small talk is important?", "ko": "가벼운 대화가 중요하다고 생각해요?" },
-    { "en": "How do you start a conversation with other parents at pickup?", "ko": "픽업할 때 다른 학부모와 어떻게 대화를 시작해요?" },
-    { "en": "What do you say to break the ice with a new person?", "ko": "처음 만난 사람과 어색함을 깰 때 뭐라고 말해요?" }
+    { "en": "Do you think small talk is important?" },
+    { "en": "How do you start a conversation with other parents at pickup?" },
+    { "en": "What do you say to break the ice with a new person?" }
   ]
 }
 ```
@@ -160,10 +161,12 @@
 | `date` | 방송 날짜 `YYYY-MM-DD` (파일 이름과 같게) |
 | `url` | 그날 게시판 글 주소 (페이지 'EBS 열기'로 원문과 음성을 연다) |
 | `title` | 방송 제목 |
-| `topic` | 메인 이야기의 주제 한 문장(15단어 안쪽), `en`과 `ko` |
-| `summary` | 요지 3~4문장(900자 안쪽), 각 `en`과 `ko`. 뮤즈가 자기 말로 쓴 줄거리. 사용자가 리텔링할 때 따라 말할 본보기 |
-| `expressions` | 핵심 표현 3~5개. `term` 표현, `meaning` 짧은 한국어 뜻, `en` 그 표현을 쓴 연습 문장(뮤즈가 만든 문장, 표현은 `**굵게**`), `ko` 그 뜻 |
-| `questions` | 세션에서 이야기할 질문 3개, 각 `en`과 `ko` |
+| `topic` | 메인 이야기의 주제 한 문장(15단어 안쪽), `en` |
+| `summary` | 요지 3~4문장(900자 안쪽), 각 `en`. 뮤즈가 자기 말로 쓴 줄거리. 사용자가 리텔링할 때 따라 말할 본보기 |
+| `expressions` | 핵심 표현 3~5개. `term` 표현, `en` 그 표현을 쓴 연습 문장(뮤즈가 만든 문장, 표현은 `**굵게**`) |
+| `questions` | 세션에서 이야기할 질문 3개, 각 `en` |
+
+모닝스페셜 노트에는 `ko`와 `meaning` 칸이 없다. 세션 기록(위 3절)의 `ko`와 헷갈리지 않는다.
 
 ### 노트 쓰는 법
 노트는 원문 정리가 아니라 사용자가 세션에서 **입으로 말해 볼 거리**다. 사용자 수준은 짧은 문장을 이어 말하는 정도이고, 집중 패턴은 브리프 '대화 중에 볼 규칙'에 있다.
@@ -179,7 +182,7 @@
 - 위에 없는 항목은 만들지 않는다. 사진은 올리지 않는다.
 
 ## 꼭 지킬 것
-- `sessions/`와 `morning/`에 새 파일을 추가하는 것 말고는 저장소의 어떤 파일도 고치거나 지우지 않는다. 지난 파일도 고치지 않는다.
+- `sessions/`와 `morning/`에 새 파일을 추가하는 것 말고는 저장소의 어떤 파일도 고치거나 지우지 않는다. 지난 파일도 고치지 않는다. 예외: 방금 저장한 모닝스페셜 노트에 한글이 남아 있을 때 지워 다시 저장하는 것(4절 4번).
 - EBS 모닝스페셜 본문 문장은 어떤 파일에도 옮겨 적지 않는다(제목과 표현만 그대로).
 - 지어내지 않는다. 확실하지 않은 것은 적지 않는다. 발음 판정이 불확실하면 메모에 '불확실'이라고 쓴다.
 - 뮤즈가 한 말은 적지 않는다(`said`의 `q`에 짧게만). 사용자가 한 말은 `said`에 빠짐없이 적는다.
