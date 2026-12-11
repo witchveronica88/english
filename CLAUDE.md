@@ -1,5 +1,10 @@
 # 영어 말하기: Claude 관리 안내
 
+## 이 채팅창
+- 채팅 이름: 🔤 english
+- 맡는 것: 북마크 '공부 › 은영 영어'(https://witchveronica88.github.io/english/), '공부' 폴더의 아이 영어(이름은 공개 저장소라 적지 않는다, https://witchveronica88.github.io/english/kid/). 저장소 witchveronica88/english
+- 이 저장소 일은 이 채팅에서 한다.
+
 사용자 본인의 영어 회화 공부 저장소. 회화는 음성 비서 '뮤즈'(Meta AI)와 하고, 정리와 자료는 Claude가 맡는다.
 아이 몫(`kid/`)도 이 저장소에서 따로 운영한다. 아이는 자기 뮤즈 채널에서 따로 세션을 하고, 매일 하지는 않는다.
 페이지: https://witchveronica88.github.io/english/ (엄마) · https://witchveronica88.github.io/english/kid/ (아이). GitHub Actions가 빌드해서 배포
