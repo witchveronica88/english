@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-15",
+  "minutes": 15,
+  "mode": "home",
+  "topic": "모닝스페셜 12/15: actors who learn real skills for roles",
+  "reviews": {
+    "s3": "X",
+    "ing": "O",
+    "gonna": "O"
+  },
+  "mistakes": [
+    {
+      "pattern": "word",
+      "wrong": "It just slipped my ears.",
+      "right": "It just went in one ear and out the other.",
+      "ko": "그냥 한 귀로 듣고 한 귀로 흘렸어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "They are trying to learn the professional skills on the role.",
+      "right": "They are trying to learn the professional skills for the role.",
+      "ko": "그들은 그 역할을 위해 전문 기술을 배우려고 해."
+    },
+    {
+      "pattern": "article",
+      "rule": "영화 제목 앞에는 the를 붙인다",
+      "cat": "grammar",
+      "wrong": "I used to like Angelina Jolie the Miss Mister.",
+      "right": "I used to like Angelina Jolie in Mr. and Mrs. Smith.",
+      "ko": "나는 미스터 & 미세스 스미스의 안젤리나 졸리를 좋아했어."
+    },
+    {
+      "pattern": "past",
+      "rule": "과거 사실은 과거형으로",
+      "cat": "grammar",
+      "wrong": "At the time that they didn't married.",
+      "right": "At the time, they weren't married.",
+      "ko": "그때는 그들이 결혼하지 않은 상태였어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "It's been a long time that I just the movie pops on my head.",
+      "right": "It's been a long time since that movie popped into my head.",
+      "ko": "그 영화가 머릿속에 떠오른 지 오래됐어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "I believe that kind of movie that movie is very good.",
+      "right": "I believe that movie is very good.",
+      "ko": "그 영화는 정말 좋다고 생각해."
+    },
+    {
+      "pattern": "word",
+      "wrong": "Tomorrow I'm gonna go to see the Doomsday.",
+      "right": "Tomorrow I'm gonna go see Doomsday.",
+      "ko": "내일 둠스데이를 보러 갈 거야."
+    },
+    {
+      "pattern": "s3",
+      "wrong": "He do whatever action he need to do.",
+      "right": "He does whatever action he needs to do.",
+      "ko": "그는 필요한 액션은 뭐든 직접 해."
+    },
+    {
+      "pattern": "word",
+      "wrong": "He meet people in sincere way.",
+      "right": "He meets people in a sincere way.",
+      "ko": "그는 사람들을 진심으로 대해."
+    },
+    {
+      "pattern": "word",
+      "wrong": "Even though how talented I am, even though I don't practice, it doesn't work.",
+      "right": "No matter how talented I am, if I don't practice, it doesn't work.",
+      "ko": "아무리 재능이 있어도 연습하지 않으면 안 돼."
+    },
+    {
+      "pattern": "word",
+      "wrong": "I can get some point just below the professionals.",
+      "right": "I can get to a point just below the professionals.",
+      "ko": "전문가 바로 아래 수준까지는 갈 수 있어."
+    },
+    {
+      "pattern": "s3",
+      "wrong": "She have to take pills every day.",
+      "right": "She has to take pills every day.",
+      "ko": "그녀는 매일 약을 먹어야 해."
+    },
+    {
+      "pattern": "s3",
+      "wrong": "She need more double the time or triple time than other students.",
+      "right": "She needs double or triple the time of other students.",
+      "ko": "그녀는 다른 학생들보다 두세 배의 시간이 필요해."
+    },
+    {
+      "pattern": "word",
+      "wrong": "I try to give her some college.",
+      "right": "I try to give her some courage.",
+      "ko": "나는 그녀에게 용기를 주려고 해."
+    },
+    {
+      "pattern": "word",
+      "wrong": "Nowadays I try to study economics.",
+      "right": "These days I'm trying to study economics.",
+      "ko": "요즘 나는 경제학을 공부하려고 해."
+    },
+    {
+      "pattern": "word",
+      "wrong": "I have a lot of loss. I lost lots of money.",
+      "right": "I have a lot of losses. I lost a lot of money.",
+      "ko": "손실이 많아. 돈을 많이 잃었어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "I want to go to field.",
+      "right": "I want to go to the field.",
+      "ko": "필드에 가고 싶어."
+    }
+  ],
+  "used": [
+    "to school"
+  ],
+  "said": [
+    {
+      "q": "Why are you speaking in Korean?",
+      "t": "Why are you speaking in Korean?"
+    },
+    {
+      "q": "How's your morning going?",
+      "t": "Oh, nothing special. I just sent you some card. Did you read it?"
+    },
+    {
+      "q": "Did you listen to it?",
+      "t": "Actually, I didn't. I tried to play the radio while I was driving my daughter to school. But it just slipped my ears. I hear it, but I didn't listen."
+    },
+    {
+      "q": "Do you want a quick rundown?",
+      "t": "Oh, but I read some morning special brief on the web page, so I know what the topic is. The actors are practicing their role. They are trying to learn the professional skills on the role."
+    },
+    {
+      "q": "Anything catch your interest?",
+      "t": "Nothing special. I used to like Angelina Jolie, the Miss Mister. It was about the session couple with Brad Pitt. At the time that they didn't married. And I was huge fan of them. But after that they got divorced and they just go where they want to go, separately."
+    },
+    {
+      "q": "Do you still watch their movies?",
+      "t": "Actually it's been a long time that I just the movie pops on my head. So maybe I should watch them again. I believe that movie is very good."
+    },
+    {
+      "q": "Maybe for your next hotel stay?",
+      "t": "Yeah, that can be. But I don't think I'm gonna go to the hotel very soon because my husband's company just reduced the bonus."
+    },
+    {
+      "q": "A movie at home?",
+      "t": "Yes. I think that's why nowadays I am quite interested in movies. Tomorrow I'm gonna go to see the Doomsday from Marvel Studio. And then day after tomorrow I'm gonna watch the Dune three."
+    },
+    {
+      "q": "Popcorn?",
+      "t": "I don't like popcorn. I am not a popcorn person. I prefer to eat butter."
+    },
+    {
+      "q": "Do you think actors should learn real skills for roles?",
+      "t": "They don't have to learn the real skills for their role. It's not mandatory, but most famous actors and stars are very different from normal people. They try really hard even though how small it is. Tom Cruise, I heard that he doesn't use any stuntman and he do whatever action he need to do, even though his age. And I heard that he's really gentleman even though there is no camera. He meet people in sincere way."
+    },
+    {
+      "q": "Have you ever practiced something for months to get better?",
+      "t": "Oh, yes. Nowadays I learned that steady practice is better than anything. Even though how talented I am, even though I don't practice, it doesn't work. I didn't know that because the talented person is just naturally born this way. But steady person, they can overcome anything. I know even though I practice climbing I cannot be a professional climber. But still, I can get some point just below the professionals. That can be done with practice even though I don't have any talent. That's what I learned nowadays."
+    },
+    {
+      "q": "Steady practice?",
+      "t": "Yeah, it sounds like a little fantasy but still. And now I have a daughter and she's studying. So I try to give her some lesson about this. My daughter has ADHD symptoms, so she have to take pills every day. And she's not good enough the others. She need more double the time or triple time than other students. So her progress is not good, I guess, but still I try to give her some college."
+    },
+    {
+      "q": "What new skill do you want to pick up next?",
+      "t": "Oh, nowadays I try to study economics. The stock price is plunging nowadays. So I have a lot of loss. I lost lots of money. And I didn't study enough about the stock market."
+    },
+    {
+      "q": "What else?",
+      "t": "And I try to practice the golf. I don't like golf, but I started it just two years ago. And I have all the equipment but I didn't practice. So my skill is not good so I couldn't go to the field. So that's why I want to do more and then I want to find my group and then want to go to field."
+    },
+    {
+      "q": "What is next?",
+      "t": "Oh, I'm curious that we are doing fine about the card. I gave you some brief card and did we do everything?"
+    }
+  ],
+  "pron": [],
+  "check": null,
+  "summary": "모닝스페셜 12/15 배우의 실제 기술 습득 주제로 Q1~Q4를 마쳤다. 꾸준한 연습의 가치와 딸에게 전하고 싶은 교훈, 경제 공부와 골프 연습 계획을 이야기했다. gonna와 ing는 맞게 썼고, she/he 뒤 동사 -s는 틀렸다.",
+  "next": "she·he·it 뒤 동사 -s를 의식해서 말하기"
+}
