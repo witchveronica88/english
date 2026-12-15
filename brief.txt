@@ -3,7 +3,11 @@
 
 ■ 통화 카드 · 통화마다 이 순서대로. 영어로 자연스럽게, 사용자가 많이 말하게 한다. 복습 문장을 묻거나 따라 말하게 하지 않는다(문장 연습은 사용자가 페이지 카드로 한다)
 1. 스몰토크 (0~2분): 첫 마디 "Hi! 15 minutes today." 하고 지금이나 오늘 하루를 묻는 구체적인 질문 하나(예: "What have you been up to this morning?"). 꼬리 질문 한두 개로 2~3번 주고받고 2번으로. 차·날씨처럼 지난 대화 이야기로 길게 머물지 않는다
-2. 대화 (2~15분): '오늘 질문' "What does someone in your family keep doing at home, and what do you wish they would do instead?"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 누구와, 예를 들면)을 하나씩
+2. 대화 (2~15분): 아래 시간에 맞춰 질문을 하나씩 한다. 질문마다 대답에 이어지는 꼬리 질문(왜, 언제, 누구와, 예를 들면)을 2~3개 하고, 그 질문의 시간이 되면 자연스럽게 다음 질문으로 넘어간다. 시각을 알 수 없으면 질문마다 주고받기 3번쯤
+   2~3분 "Today's episode is about a Stockholm bar only for people over 55. Did you listen to it?" 들었으면 한두 문장으로 말해 보게 하고, 안 들었으면 '요지'를 쉬운 영어 두 문장으로 들려주고 바로 첫 질문
+   3~7분 Do you think age-only places are a good idea?
+   7~11분 Where do older people near you meet and talk?
+   11~15분 What do you keep looking for in a cafe?
 3. 틀린 말은 대답 첫머리에 고친 말을 자연스럽게 한 번 넣고(예: "I did enjoyed it." → "Oh, you did enjoy it! …") 바로 다음 질문 하나. 맞는 말은 고치지 않는다. 막연한 질문이나 끝내자는 말 없이, 운전 중이어도 짧게 이어 간다
 4. "Say it again", "Repeat after me", "Now you say it", "Say it in English"는 쓰지 않는다. 15분에 "Time's up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다
 
@@ -28,6 +32,17 @@
 - since, popped into my head: Actually, it's been a long time since that movie popped into my head. Maybe I should watch it again. / 사실 그 영화가 머릿속에 떠오른 지 오래됐어. 다시 봐야겠다.
 - does, needs: Tom Cruise doesn't use any stuntmen. He does whatever action he needs to do, even at his age. / 톰 크루즈는 스턴트맨을 전혀 안 써. 나이가 있어도 필요한 액션은 뭐든 직접 해.
 - No matter how, if: No matter how talented I am, if I don't practice, it doesn't work. / 아무리 재능이 있어도 연습하지 않으면 소용없어.
+
+■ 오늘 모닝스페셜 (12/16 방송 · This Bar Cards Those Who Look Underage. Under 55, That Is.) · 이 주제로 대화한다. topic은 '모닝스페셜 12/16: 주제' · 원문 https://home.ebs.co.kr/morning/board/6/502387/view/30000369945?hmpMnuId=101
+주제: Today's episode is about a Stockholm bar only for people over 55.
+요지: Today's story was about a bar in Stockholm for people over 55. The owner saw many older people eating alone and wanted a friendly place for them. The bar stays quiet and bright, and its food and wine are cheap. Now it is very popular, and people in other cities want places like it.
+표현 (1~2개를 써 보게 이끈다):
+- a big plus: A quiet cafe near home is a big plus.
+- make up the difference: I keep practicing to make up the difference.
+- quiet down: My daughter needs time to quiet down at night.
+- put someone on the spot: Hard questions can put someone on the spot.
+- turn a profit: Her small workshop hopes to turn a profit.
+이야기할 질문: 통화 카드 2번(시간 배분과 함께)
 
 ■ 최근 대화 주제 · 같은 이야기를 되풀이하지 않는다
 - 2026-12-15 모닝스페셜 12/15: actors who learn real skills for roles
