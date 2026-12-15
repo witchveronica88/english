@@ -46,5 +46,17 @@
         "ko": "이번 겨울엔 딸이랑 홋카이도에 갈까 생각 중이야. 딸은 그건 꿈에서나 있는 일이래!"
       }
     }
+  },
+  {
+    "date": "2026-12-16",
+    "question": {
+      "en": "What does someone in your family keep doing at home, and what do you wish they would do instead?",
+      "ko": "가족 중에 누가 집에서 자꾸 하는 일이 있어? 대신 어떻게 해 주면 좋겠어?",
+      "hint": "keep 뒤 동사-ing, she 뒤 동사 -s, '꿈에서나 있는 일'",
+      "answer": {
+        "en": "My daughter **keeps leaving** her socks on the floor. She **says** she'll clean her room, but that only happens **in my dreams**!",
+        "ko": "딸이 자꾸 양말을 바닥에 벗어 둬. 방을 치우겠다고 말은 하는데, 그건 꿈에서나 있는 일이야!"
+      }
+    }
   }
 ]

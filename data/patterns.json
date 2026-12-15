@@ -57,7 +57,7 @@
     ]
   },
   {
-    "id": "past-tense", "name": "지난 일은 과거형", "rule": "이미 한 일(오늘 아침, 두 달 전 등)은 과거형 동사를 쓴다 (drank, went, started)", "cat": "grammar", "tip": "I drank, I went, we started",
+    "id": "past-tense", "name": "지난 일은 과거형", "rule": "이미 한 일(오늘 아침, 두 달 전 등)은 과거형 동사를 쓴다 (drank, went, started)", "cat": "grammar", "tip": "I drank, I went, we started", "aliases": ["past"],
     "drills": [
       {"en": "This morning I **drank** a cup of quince tea.", "ko": "오늘 아침에 모과차 한 잔을 마셨어."},
       {"en": "I **went** to my knitting club on Tuesday.", "ko": "화요일에 뜨개모임에 다녀왔어."}

@@ -462,5 +462,88 @@
         "key": true
       }
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "files": [
+      "sessions/2026-12-15.json"
+    ],
+    "items": [
+      {
+        "q": "Did you listen to it?",
+        "said": "Actually, I didn't. I tried to play the radio while I was driving my daughter to school. But it just slipped my ears. I hear it, but I didn't listen.",
+        "better": "I tried to play the radio while I was driving my daughter to school, but it just **went in one ear and out the other**.",
+        "ko": "딸을 학교에 데려다주면서 라디오를 틀어 봤는데, 그냥 한 귀로 듣고 한 귀로 흘렸어.",
+        "why": "들었지만 머리에 남지 않았다는 말은 went in one ear and out the other.",
+        "key": true
+      },
+      {
+        "q": "Anything catch your interest?",
+        "said": "Nothing special. I used to like Angelina Jolie, the Miss Mister. It was about the session couple with Brad Pitt. At the time that they didn't married. And I was huge fan of them. But after that they got divorced and they just go where they want to go, separately.",
+        "better": "I used to like Angelina Jolie **in Mr & Mrs Smith**. At the time, they **weren't married**.",
+        "ko": "예전에 미스터 & 미세스 스미스의 안젤리나 졸리를 좋아했어. 그때는 둘이 결혼하지 않은 상태였어.",
+        "why": "어떤 영화 속 배우는 in + 영화 제목, '결혼한 상태가 아니었다'는 weren't married.",
+        "key": true
+      },
+      {
+        "q": "Do you still watch their movies?",
+        "said": "Actually it's been a long time that I just the movie pops on my head. So maybe I should watch them again. I believe that movie is very good.",
+        "better": "Actually, it's been a long time **since** that movie **popped into my head**. Maybe I should watch it again.",
+        "ko": "사실 그 영화가 머릿속에 떠오른 지 오래됐어. 다시 봐야겠다.",
+        "why": "'~한 지 오래됐다'는 It's been a long time since + 과거형, '머릿속에 떠오르다'는 pop into my head.",
+        "key": true
+      },
+      {
+        "q": "A movie at home?",
+        "said": "Yes. I think that's why nowadays I am quite interested in movies. Tomorrow I'm gonna go to see the Doomsday from Marvel Studio. And then day after tomorrow I'm gonna watch the Dune three.",
+        "better": "Tomorrow I'm gonna **go see** Doomsday from Marvel Studios, and **the day after tomorrow** I'm gonna watch Dune 3.",
+        "ko": "내일은 마블 스튜디오의 둠스데이를 보러 가고, 모레는 듄 3를 볼 거야.",
+        "why": "'보러 가다'는 to 없이 go see, '모레'는 the day after tomorrow."
+      },
+      {
+        "q": "Do you think actors should learn real skills for roles?",
+        "said": "They don't have to learn the real skills for their role. It's not mandatory, but most famous actors and stars are very different from normal people. They try really hard even though how small it is. Tom Cruise, I heard that he doesn't use any stuntman and he do whatever action he need to do, even though his age. And I heard that he's really gentleman even though there is no camera. He meet people in sincere way.",
+        "better": "Tom Cruise doesn't use any stuntmen. He **does** whatever action he **needs** to do, even at his age.",
+        "ko": "톰 크루즈는 스턴트맨을 전혀 안 써. 나이가 있어도 필요한 액션은 뭐든 직접 해.",
+        "why": "he 뒤 현재형 동사엔 -s를 붙인다(does, needs).",
+        "key": true
+      },
+      {
+        "q": "Do you think actors should learn real skills for roles?",
+        "said": "They don't have to learn the real skills for their role. It's not mandatory, but most famous actors and stars are very different from normal people. They try really hard even though how small it is. Tom Cruise, I heard that he doesn't use any stuntman and he do whatever action he need to do, even though his age. And I heard that he's really gentleman even though there is no camera. He meet people in sincere way.",
+        "better": "I heard he's **a real gentleman** even when there's no camera, and he **meets** people sincerely.",
+        "ko": "카메라가 없을 때도 진짜 신사래. 사람들을 진심으로 대한대.",
+        "why": "신사 한 명 앞엔 a(a real gentleman), he 뒤 현재형 동사엔 -s(meets)."
+      },
+      {
+        "q": "Have you ever practiced something for months to get better?",
+        "said": "Oh, yes. Nowadays I learned that steady practice is better than anything. Even though how talented I am, even though I don't practice, it doesn't work. I didn't know that because the talented person is just naturally born this way. But steady person, they can overcome anything. I know even though I practice climbing I cannot be a professional climber. But still, I can get some point just below the professionals. That can be done with practice even though I don't have any talent. That's what I learned nowadays.",
+        "better": "**No matter how** talented I am, **if** I don't practice, it doesn't work.",
+        "ko": "아무리 재능이 있어도 연습하지 않으면 소용없어.",
+        "why": "'아무리 ~해도'는 no matter how, '~하지 않으면'은 if.",
+        "key": true
+      },
+      {
+        "q": "Steady practice?",
+        "said": "Yeah, it sounds like a little fantasy but still. And now I have a daughter and she's studying. So I try to give her some lesson about this. My daughter has ADHD symptoms, so she have to take pills every day. And she's not good enough the others. She need more double the time or triple time than other students. So her progress is not good, I guess, but still I try to give her some college.",
+        "better": "She **needs** two or three times more time than other students, but I still try to give her **courage**.",
+        "ko": "다른 학생들보다 두세 배 시간이 더 필요하지만, 그래도 용기를 주려고 해.",
+        "why": "she 뒤 현재형 동사엔 -s(needs), '용기'는 courage(college는 대학)."
+      },
+      {
+        "q": "What new skill do you want to pick up next?",
+        "said": "Oh, nowadays I try to study economics. The stock price is plunging nowadays. So I have a lot of loss. I lost lots of money. And I didn't study enough about the stock market.",
+        "better": "**These days I'm trying** to study economics. Stock prices are plunging, so I've **lost a lot of money**.",
+        "ko": "요즘 경제 공부를 하려고 해. 주가가 폭락해서 돈을 많이 잃었거든.",
+        "why": "요즘 하고 있는 일은 These days + be -ing, '돈을 많이'는 a lot of money."
+      },
+      {
+        "q": "What else?",
+        "said": "And I try to practice the golf. I don't like golf, but I started it just two years ago. And I have all the equipment but I didn't practice. So my skill is not good so I couldn't go to the field. So that's why I want to do more and then I want to find my group and then want to go to field.",
+        "better": "I have all the equipment, but I **haven't practiced**, so I **can't go out on the course** yet.",
+        "ko": "장비는 다 있는데 연습을 안 해서 아직 필드에 못 나가.",
+        "why": "지금까지 안 했다는 haven't practiced, 골프 '필드'는 영어로 the course(go out on the course)."
+      }
+    ]
   }
 ]
