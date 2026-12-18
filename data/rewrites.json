@@ -545,5 +545,108 @@
         "why": "지금까지 안 했다는 haven't practiced, 골프 '필드'는 영어로 the course(go out on the course)."
       }
     ]
+  },
+  {
+    "date": "2026-12-18",
+    "files": [
+      "sessions/2026-12-18.json"
+    ],
+    "items": [
+      {
+        "q": "What have you been up to this morning?",
+        "said": "This morning I drove my daughter to school and then I went to the gym for workout.",
+        "better": "This morning I drove my daughter to school and then I went to the gym **to work out**.",
+        "ko": "오늘 아침에 딸을 학교에 데려다주고 운동하러 헬스장에 갔어.",
+        "why": "'운동하러'는 동사 to work out. 명사로 쓰면 for a workout."
+      },
+      {
+        "q": "What have you been up to this morning?",
+        "said": "And I spent two hours in the gym and then take a shower and I went to sauna and then I just come came to my office.",
+        "better": "I spent two hours at the gym, and then I **took** a shower, went to the sauna, and **came** to my office.",
+        "ko": "헬스장에서 두 시간 보내고 샤워하고 사우나 갔다가 사무실에 왔어.",
+        "why": "지난 일을 차례로 말할 때는 동사마다 과거형(took, went, came).",
+        "key": true
+      },
+      {
+        "q": "What have you been up to this morning?",
+        "said": "Nowadays I'm trying to lose my weight, so today's lunch is gonna be couscous salad.",
+        "better": "These days I'm trying to **lose weight**, so today's lunch is gonna be couscous salad.",
+        "ko": "요즘 살 빼려고 해서 오늘 점심은 쿠스쿠스 샐러드야.",
+        "why": "'살을 빼다'는 my 없이 lose weight.",
+        "key": true
+      },
+      {
+        "q": "What have you been up to this morning?",
+        "said": "Today is Friday and Friday is my own favorite day in the week because I feel tired on every Friday and all I have been thought in the week that I want to go home and then take a rest. Tomorrow is the Saturday. And there's nothing that I need to do that's what I'm thinking on every Friday.",
+        "better": "Friday is my favorite day **of the week**. All I can think about is going home and **getting some rest**.",
+        "ko": "금요일은 일주일 중 제일 좋아하는 날이야. 집에 가서 쉬는 생각밖에 안 나.",
+        "why": "'일주일 중'은 of the week, '좀 쉬다'는 get some rest."
+      },
+      {
+        "q": "Did you listen to it?",
+        "said": "Yeah, it is amazing things, but what I was wondered during listening the episode that where are they gonna build the bridge? In America has a very long road, right? They have huge continent. And how many bridge they gonna need? It seems impossible to me.",
+        "better": "What I **was wondering** while listening was where they're gonna build the bridge. How many bridges **are they** gonna need?",
+        "ko": "들으면서 궁금했던 건 그 다리를 어디에 짓느냐였어. 다리가 몇 개나 필요할까?",
+        "why": "'궁금했던 것'은 was wondering, How many 질문은 주어 앞에 are를 둔다.",
+        "key": true
+      },
+      {
+        "q": "Do you think cities should build bridges for animals?",
+        "said": "Building a bridge is very nice gesture for animal, but I'm just curious that is it working? Just one or two bridge doesn't do their job. There should be hundred or thousands of bridge so that the animal can cross the road.",
+        "better": "Building a bridge is **a** very nice gesture for animals, but there should be **hundreds or thousands of bridges**.",
+        "ko": "다리를 놓는 건 동물을 위한 아주 좋은 행동이지만, 다리가 수백, 수천 개는 있어야 해.",
+        "why": "셀 수 있는 명사 하나는 a를 붙이고, '수백, 수천 개의'는 hundreds or thousands of + 복수형.",
+        "key": true
+      },
+      {
+        "q": "What would you ask someone who designed that crossing?",
+        "said": "I would ask them that the bridge should be a functional and practical. Because if we build a bridge in with a heavy money then we couldn't build a bridge enough many enough.",
+        "better": "I would **tell** them the bridge should be functional and practical, because if each one costs **a lot of money**, we can't build **enough bridges**.",
+        "ko": "다리는 기능적이고 실용적이어야 한다고 말할 거야. 하나에 돈이 많이 들면 다리를 충분히 못 지으니까.",
+        "why": "'~해야 한다고 말하다'는 tell, '충분한 다리'는 enough가 명사 앞(enough bridges)."
+      },
+      {
+        "q": "What would you ask someone who designed that crossing?",
+        "said": "Maybe building a fence on the road that is more convincing for me.",
+        "better": "Maybe building a fence **along** the road **is** more convincing to me.",
+        "ko": "길을 따라 울타리를 치는 게 나한테는 더 설득력 있어.",
+        "why": "'길을 따라'는 along the road, 동명사 주어 뒤에는 바로 is."
+      },
+      {
+        "q": "If you could design a crossing for your neighborhood, what would it look like?",
+        "said": "The rear cross that we just wait on the red sign and then go on the green lamp.",
+        "better": "Just a **crosswalk** where we wait **at the red light** and go on the green light.",
+        "ko": "빨간불에 기다렸다가 초록불에 건너는 그냥 횡단보도.",
+        "why": "'횡단보도'는 crosswalk, 신호등 불은 lamp가 아니라 light."
+      },
+      {
+        "q": "If you could design a crossing for your neighborhood, what would it look like?",
+        "said": "I think I'm gonna build a bridge with a module. So that the module system itself can be very cost effective and then build anywhere all over the country. And we can easily get rid of it and then rebuild it to the other places.",
+        "better": "I'd build a bridge **with modules**. A module system is cost-effective and **can be built** anywhere in the country.",
+        "ko": "나라면 모듈로 다리를 만들 거야. 모듈 방식은 비용 효율이 좋고 전국 어디에나 지을 수 있어.",
+        "why": "다리가 '지어지는' 것이라 can be built."
+      },
+      {
+        "q": "If you could design a crossing for your neighborhood, what would it look like?",
+        "said": "Does it make sense? Because if we use concrete, we have to just throw it up. If we use module system, we can easily make a part and then put together.",
+        "better": "If we use concrete, we have to **tear it down**. With a module system, we can easily make the parts and **put them together**.",
+        "ko": "콘크리트를 쓰면 부숴야 해. 모듈 방식이면 부품을 쉽게 만들어 조립할 수 있어.",
+        "why": "'허물다'는 tear down, '조립하다'는 put them together."
+      },
+      {
+        "q": "Have you ever seen wild animals near your home?",
+        "said": "I like to see the ducks in the lake. I'm getting older and I feel like I'm more moved by nature. I got impressed by the nature itself.",
+        "better": "I'm getting older, and I feel like I'm **more moved by nature** these days.",
+        "ko": "나이가 들면서 요즘은 자연에 더 감동받는 것 같아.",
+        "why": "'~에 감동받다'는 be moved by, 자연 전체를 말할 때는 the 없이 nature."
+      },
+      {
+        "q": "Tell me about your typical weekday.",
+        "said": "My typical weekday I drive my daughter to school and then usually I come to the office and then read a book and making some stuff and then after the school I moved my daughter to the academy that she takes in English or math. And during her studying time, I usually go to the gym or library.",
+        "better": "After school, I **take** my daughter to the academy **where** she studies English or math.",
+        "ko": "학교 끝나면 딸을 영어나 수학 공부하는 학원에 데려다줘.",
+        "why": "'데려다주다'는 take, 장소를 꾸밀 때는 where."
+      }
+    ]
   }
 ]
