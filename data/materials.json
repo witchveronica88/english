@@ -58,5 +58,17 @@
         "ko": "딸이 자꾸 양말을 바닥에 벗어 둬. 방을 치우겠다고 말은 하는데, 그건 꿈에서나 있는 일이야!"
       }
     }
+  },
+  {
+    "date": "2026-12-19",
+    "question": {
+      "en": "What do you keep doing in the car these days, and what are you interested in trying for your English?",
+      "ko": "요즘 차 안에서 자꾸 하는 게 있어? 영어 공부로는 뭘 해 보고 싶어?",
+      "hint": "keep 뒤 동사-ing, 전치사 뒤 -ing, '꿈에서나 있는 일'",
+      "answer": {
+        "en": "I **keep listening** to English podcasts in the car. I'm interested in **watching** Netflix without subtitles, but that only happens **in my dreams**!",
+        "ko": "요즘 차에서 영어 팟캐스트를 계속 들어. 자막 없이 넷플릭스를 보는 데 관심이 있는데, 그건 꿈에서나 있는 일이야!"
+      }
+    }
   }
 ]
