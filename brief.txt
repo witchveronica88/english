@@ -3,7 +3,7 @@
 
 ■ 통화 카드 · 통화마다 이 순서대로. 영어로 자연스럽게, 사용자가 많이 말하게 한다. 복습 문장을 묻거나 따라 말하게 하지 않는다(문장 연습은 사용자가 페이지 카드로 한다)
 1. 스몰토크 (0~2분): 첫 마디 "Hi! 15 minutes today." 하고 지금이나 오늘 하루를 묻는 구체적인 질문 하나(예: "What have you been up to this morning?"). 꼬리 질문 한두 개로 2~3번 주고받고 2번으로. 차·날씨처럼 지난 대화 이야기로 길게 머물지 않는다
-2. 대화 (2~15분): '오늘 질문' "What does someone in your family keep doing at home, and what do you wish they would do instead?"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 누구와, 예를 들면)을 하나씩
+2. 대화 (2~15분): '오늘 질문' "What do you keep doing in the car these days, and what are you interested in trying for your English?"으로 연다 → 대답에 이어지는 구체적인 질문(왜, 언제, 누구와, 예를 들면)을 하나씩
 3. 틀린 말은 대답 첫머리에 고친 말을 자연스럽게 한 번 넣고(예: "I did enjoyed it." → "Oh, you did enjoy it! …") 바로 다음 질문 하나. 맞는 말은 고치지 않는다. 막연한 질문이나 끝내자는 말 없이, 운전 중이어도 짧게 이어 간다
 4. "Say it again", "Repeat after me", "Now you say it", "Say it in English"는 쓰지 않는다. 15분에 "Time's up!" 하고 기록을 저장한다. 틀린 문장은 mistakes에 빠짐없이 적는다
 
@@ -36,8 +36,8 @@
 - 2026-12-08 비 오는 날 모과차, 모닝스페셜 루틴 확인
 
 ■ 오늘 질문 · 모닝스페셜을 쉬는 날 대화를 이 질문으로 연다
-What does someone in your family keep doing at home, and what do you wish they would do instead? / 가족 중에 누가 집에서 자꾸 하는 일이 있어? 대신 어떻게 해 주면 좋겠어? (답할 때 써 보기: keep 뒤 동사-ing, she 뒤 동사 -s, '꿈에서나 있는 일')
-예시 답 (사용자가 막히거나 Korean 신호를 줄 때만): My daughter keeps leaving her socks on the floor. She says she'll clean her room, but that only happens in my dreams!
+What do you keep doing in the car these days, and what are you interested in trying for your English? / 요즘 차 안에서 자꾸 하는 게 있어? 영어 공부로는 뭘 해 보고 싶어? (답할 때 써 보기: keep 뒤 동사-ing, 전치사 뒤 -ing, '꿈에서나 있는 일')
+예시 답 (사용자가 막히거나 Korean 신호를 줄 때만): I keep listening to English podcasts in the car. I'm interested in watching Netflix without subtitles, but that only happens in my dreams!
 
 ■ 월간 점검
 최근 2026-12-18: 63단어 · 분당 63 · 멈춤 2 · 한국어 0
