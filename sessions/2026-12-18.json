@@ -1,0 +1,258 @@
+{
+  "date": "2026-12-18",
+  "minutes": 21,
+  "mode": "home",
+  "topic": "모닝스페셜 12/18: huge wildlife crossing near Los Angeles",
+  "reviews": {
+    "s3": "O"
+  },
+  "mistakes": [
+    {
+      "pattern": "past-tense",
+      "wrong": "And then take a shower and I went to sauna and then I just come came to my office.",
+      "right": "And then I took a shower and I went to the sauna and then I just came to my office.",
+      "ko": "그리고 샤워하고 사우나에 갔다가 사무실에 왔어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "Nowadays I'm trying to lose my weight, so today's lunch is gonna be couscous salad.",
+      "right": "These days I'm trying to lose weight, so today's lunch is gonna be couscous salad.",
+      "ko": "요즘 체중을 줄이려고 해서 오늘 점심은 쿠스쿠스 샐러드야."
+    },
+    {
+      "pattern": "word",
+      "wrong": "Friday is my own favorite day in the week.",
+      "right": "Friday is my favorite day of the week.",
+      "ko": "금요일은 일주일 중 내가 가장 좋아하는 날이야."
+    },
+    {
+      "pattern": "word",
+      "wrong": "Yeah, it is amazing things.",
+      "right": "Yeah, it is an amazing thing.",
+      "ko": "응, 놀라운 일이야."
+    },
+    {
+      "pattern": "question-order",
+      "wrong": "How many bridge they gonna need?",
+      "right": "How many bridges are they gonna need?",
+      "ko": "다리가 몇 개나 필요할까?"
+    },
+    {
+      "pattern": "article",
+      "wrong": "Building a bridge is very nice gesture for animal.",
+      "right": "Building a bridge is a very nice gesture for animals.",
+      "ko": "다리를 놓는 건 동물을 위한 아주 좋은 행동이야."
+    },
+    {
+      "pattern": "word",
+      "wrong": "There should be hundred or thousand bridge.",
+      "right": "There should be hundreds or thousands of bridges.",
+      "ko": "다리가 수백, 수천 개 있어야 해."
+    },
+    {
+      "pattern": "word",
+      "wrong": "Yes, that's what I was thought thinking about.",
+      "right": "Yes, that's what I was thinking about.",
+      "ko": "응, 그게 내가 생각하던 거야."
+    },
+    {
+      "pattern": "word",
+      "wrong": "I would ask them that the bridge should be a functional and practical.",
+      "right": "I would tell them that the bridge should be functional and practical.",
+      "ko": "다리는 기능적이고 실용적이어야 한다고 말할 거야."
+    },
+    {
+      "pattern": "word",
+      "wrong": "If we build a bridge in with a heavy money then we couldn't build a bridge enough many enough.",
+      "right": "If we build a bridge with a lot of money then we couldn't build enough bridges.",
+      "ko": "돈을 많이 들여 다리를 놓으면 다리를 충분히 놓을 수 없어."
+    },
+    {
+      "pattern": "article",
+      "wrong": "They can't build enough of bridges.",
+      "right": "They can't build enough bridges.",
+      "ko": "다리를 충분히 놓을 수 없어."
+    },
+    {
+      "pattern": "article",
+      "wrong": "Especially the America is a huge land.",
+      "right": "Especially, America is a huge land.",
+      "ko": "특히 미국은 땅이 엄청 커."
+    },
+    {
+      "pattern": "article",
+      "wrong": "Maybe building a fence on the road that is more convincing for me.",
+      "right": "Maybe building a fence along the road is more convincing for me.",
+      "ko": "길가에 울타리를 치는 게 나한테는 더 설득력 있어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "So the funnel is something that we put some water into the bottle we use funnel to that we don't have to spill the water because the entering point of water bottle is very small.",
+      "right": "So a funnel is something we use when we pour water into a bottle so we don't spill the water because the opening of the water bottle is very small.",
+      "ko": "깔때기는 물병 입구가 작아서 물을 쏟지 않으려고 쓸 때 쓰는 거야."
+    },
+    {
+      "pattern": "word",
+      "wrong": "The rear cross that we just wait on the red sign and then go on the green lamp.",
+      "right": "The crosswalk where we just wait for the red light and then go on the green light.",
+      "ko": "빨간불에 기다렸다가 초록불에 건너는 횡단보도."
+    },
+    {
+      "pattern": "word",
+      "wrong": "I think I'm gonna build a bridge with a module.",
+      "right": "I think I'm gonna build a bridge with modules.",
+      "ko": "모듈로 다리를 만들 것 같아."
+    },
+    {
+      "pattern": "word",
+      "wrong": "The module system itself can be very cost effective and then build anywhere all over the country.",
+      "right": "The module system itself can be very cost-effective and then be built anywhere all over the country.",
+      "ko": "모듈 시스템 자체가 비용 효율이 좋고 전국 어디에나 만들 수 있어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "Because if we use concrete, we have to just throw it up.",
+      "right": "Because if we use concrete, we have to just tear it down.",
+      "ko": "콘크리트를 쓰면 그냥 부숴야 하니까."
+    },
+    {
+      "pattern": "word",
+      "wrong": "I live in Suwon in Korea which is city, so I have maybe I can see some dogs on the lake.",
+      "right": "I live in Suwon in Korea, which is a city, so maybe I can see some ducks on the lake.",
+      "ko": "한국 수원에 사는데 도시라서 호수에서 오리 정도는 볼 수 있어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "I'm getting older I'm getting old and I'm getting aged aged.",
+      "right": "I'm getting older.",
+      "ko": "나이가 들고 있어."
+    },
+    {
+      "pattern": "word",
+      "wrong": "I got impressed by the nature itself.",
+      "right": "I am impressed by nature itself.",
+      "ko": "자연 자체에 감동받아."
+    },
+    {
+      "pattern": "ing",
+      "wrong": "After the school I moved my daughter to the academy that she takes in English or math.",
+      "right": "After school I take my daughter to the academy where she studies English or math.",
+      "ko": "학교 끝나고 딸을 영어·수학 학원에 데려다줘."
+    },
+    {
+      "pattern": "ing",
+      "wrong": "I usually come to the office and then read a book and making some stuff.",
+      "right": "I usually come to the office and then read a book and make some stuff.",
+      "ko": "보통 사무실에 와서 책 읽고 뭔가 만들어."
+    }
+  ],
+  "used": [],
+  "said": [
+    {
+      "q": "What have you been up to this morning?",
+      "t": "This morning I drove my daughter to school and then I went to the gym for workout."
+    },
+    {
+      "q": "What have you been up to this morning?",
+      "t": "And I spent two hours in the gym and then take a shower and I went to sauna and then I just come came to my office."
+    },
+    {
+      "q": "What have you been up to this morning?",
+      "t": "Nowadays I'm trying to lose my weight, so today's lunch is gonna be couscous salad."
+    },
+    {
+      "q": "What have you been up to this morning?",
+      "t": "Today is Friday and Friday is my own favorite day in the week because I feel tired on every Friday and all I have been thought in the week that I want to go home and then take a rest. Tomorrow is the Saturday. And there's nothing that I need to do that's what I'm thinking on every Friday."
+    },
+    {
+      "q": "Did you listen to it?",
+      "t": "Yeah, it is amazing things, but what I was wondered during listening the episode that where are they gonna build the bridge? In America has a very long road, right? They have huge continent. And how many bridge they gonna need? It seems impossible to me."
+    },
+    {
+      "q": "Do you think cities should build bridges for animals?",
+      "t": "Building a bridge is very nice gesture for animal, but I'm just curious that is it working? Just one or two bridge doesn't do their job. There should be hundred or thousands of bridge so that the animal can cross the road."
+    },
+    {
+      "q": "Do you think cities should build bridges for animals?",
+      "t": "It is very nice thing but I am quite skeptical of the reality."
+    },
+    {
+      "q": "What would you ask someone who designed that crossing?",
+      "t": "I would ask them that the bridge should be a functional and practical. Because if we build a bridge in with a heavy money then we couldn't build a bridge enough many enough."
+    },
+    {
+      "q": "What would you ask someone who designed that crossing?",
+      "t": "If each one costs too much, they can't build enough of bridges to actually help animals."
+    },
+    {
+      "q": "What would you ask someone who designed that crossing?",
+      "t": "Especially the America is a huge land and their highway is so long they can't cross the road. They can't follow the road for ten days maybe."
+    },
+    {
+      "q": "What would you ask someone who designed that crossing?",
+      "t": "Maybe building a fence on the road that is more convincing for me."
+    },
+    {
+      "q": "What would you ask someone who designed that crossing?",
+      "t": "They can use fence and then the bridge together. If there is bridge, the animal couldn't know that there is a bridge so on the side of bridge there should be some kind of fence so they can bring the animals to the bridge."
+    },
+    {
+      "q": "What is funnel?",
+      "t": "So the funnel is something that we put some water into the bottle we use funnel to that we don't have to spill the water because the entering point of water bottle is very small."
+    },
+    {
+      "q": "If you could design a crossing for your neighborhood, what would it look like?",
+      "t": "The rear cross that we just wait on the red sign and then go on the green lamp."
+    },
+    {
+      "q": "If you could design a crossing for your neighborhood, what would it look like?",
+      "t": "Basically what kind of bridge or what kind of fence do I gonna build for the safe crossing? Am I right?"
+    },
+    {
+      "q": "If you could design a crossing for your neighborhood, what would it look like?",
+      "t": "I think I'm gonna build a bridge with a module. So that the module system itself can be very cost effective and then build anywhere all over the country. And we can easily get rid of it and then rebuild it to the other places."
+    },
+    {
+      "q": "If you could design a crossing for your neighborhood, what would it look like?",
+      "t": "Does it make sense? Because if we use concrete, we have to just throw it up. If we use module system, we can easily make a part and then put together."
+    },
+    {
+      "q": "Have you ever seen wild animals near your home?",
+      "t": "I live in Suwon in Korea which is city, so maybe I can see some dogs on the lake."
+    },
+    {
+      "q": "Have you ever seen wild animals near your home?",
+      "t": "I like to see the ducks in the lake. I'm getting older and I feel like I'm more moved by nature. I got impressed by the nature itself."
+    },
+    {
+      "q": "Have you ever seen wild animals near your home?",
+      "t": "I don't feel any meaningful moment, but maybe peace. Not that it doesn't have that much meaning, but still I like to be my head off the normal stuff."
+    },
+    {
+      "q": "Tell me about your typical weekday.",
+      "t": "My typical weekday I drive my daughter to school and then usually I come to the office and then read a book and making some stuff and then after the school I moved my daughter to the academy that she takes in English or math. And during her studying time, I usually go to the gym or library."
+    }
+  ],
+  "pron": [
+    {
+      "id": "rl",
+      "word": "ducks",
+      "heard": "dogs",
+      "t": "I can see some dogs on the lake."
+    }
+  ],
+  "check": {
+    "question": "Tell me about your typical weekday.",
+    "seconds": 60,
+    "transcript": "My typical weekday I I drive my daughter to school and then usually I come to the office and then read a book and making some stuff and then after the school I I moved my daughter to the academy that she she takes in English or math. And during her studying time, I usually go to the gym. or library. That's it.",
+    "pauses": 2,
+    "korean": 0,
+    "errors": {
+      "ing": 1,
+      "gonna": 0,
+      "s3": 0
+    }
+  },
+  "summary": "모닝스페셜 12/18 야생동물 횡단로 주제로 이야기했다. 미국처럼 큰 나라에서는 다리 몇 개로는 부족하고 울타리와 모듈형 다리가 낫다고 했고, 호수의 오리를 보며 느끼는 평온함도 이야기했다. 월간 점검 1분 답을 받았다.",
+  "next": "a/an과 the 구분, hundreds/thousands of 쓰기"
+}
